@@ -88,7 +88,7 @@ jobs:
           gh release create ultima-version Numilandia.apk \
             --target "${{ github.sha }}" \
             --title "Numilandia (versión ${{ github.run_number }})" \
-            --notes "APK de prueba compilado el $(date -u +'%d/%m/%Y %H:%M') UTC. Descarga Numilandia.apk abajo, en Assets." \
+            --notes "**[Descargar Numilandia.apk](https://github.com/${{ github.repository }}/releases/latest/download/Numilandia.apk)** (también está abajo, en Assets). Compilado el $(date -u +'%d/%m/%Y %H:%M') UTC." \
             --latest
 
       - uses: actions/upload-artifact@v4

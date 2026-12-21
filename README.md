@@ -18,7 +18,7 @@ Hecho con React + Vite y Capacitor para Android, la misma base que JJMusik.
 Cada cambio en la rama `main` compila un APK automáticamente y lo publica en **Releases**.
 Desde el móvil (el repositorio es público, no hace falta iniciar sesión):
 
-1. Abre `https://github.com/jAntonio38/numilandia/releases/latest/download/Numilandia.apk`
+1. Toca este enlace: **[Descargar Numilandia.apk](https://github.com/jAntonio38/numilandia/releases/latest/download/Numilandia.apk)**
    (o entra en **Releases → Numilandia (versión N) → Assets → Numilandia.apk**).
 2. Cuando termine la descarga, ábrelo y permite "instalar apps de origen desconocido" si te lo pide.
 3. Para actualizar, descarga e instala de nuevo: se instala encima y conserva el progreso.

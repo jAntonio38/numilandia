@@ -13,6 +13,11 @@ export interface Release {
 /** Novedades de cada versión, lo más nuevo arriba. El número es el de la compilación en GitHub. */
 export const CHANGELOG: Release[] = [
   {
+    version: "4",
+    date: "21 dic 2026",
+    notes: ["El enlace de descarga en GitHub ya se puede tocar (antes salía como texto)."],
+  },
+  {
     version: "3",
     date: "21 dic 2026",
     notes: [
