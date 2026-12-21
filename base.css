@@ -70,6 +70,25 @@ svg.map { display: block; width: 100%; height: auto; border-radius: 24px; }
 .chk { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 800; }
 .chk input { width: 24px; height: 24px; accent-color: var(--coral); flex: none; }
 .reset { background: var(--line); margin: 8px 0 16px; }
+.ver { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; font-weight: 800; }
+.ver span { flex: 1 1 auto; }
+.ver-btn, .ver-more { background: var(--line); }
+.ver-btn:disabled { opacity: .7; cursor: default; }
+.ver-more { min-height: 44px; font-size: 16px; margin-bottom: 4px; }
+.rel { margin: 6px 0 10px; }
+.rel span { color: var(--mute); font-size: 15px; }
+.rel ul { margin: 4px 0 0; padding-inline-start: 1.2em; }
+.rel li { margin: 2px 0; }
+
+/* aviso de versión nueva (en el inicio, para el adulto) */
+.upd { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; background: var(--card); border-radius: 20px;
+  border: 3px solid var(--gold); padding: 12px 16px; margin-bottom: 16px; }
+.upd > div:first-child { flex: 1 1 260px; }
+.upd b { font: 800 19px "Baloo 2", sans-serif; }
+.upd p { margin: 2px 0 0; color: var(--mute); font-size: 15px; }
+.upd-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.upd-go { background: var(--coral); color: #fff; }
+.upd-later { background: var(--line); }
 
 /* partida */
 .play, .end { background: var(--card); border-radius: 28px; box-shadow: 0 10px 0 rgba(0,0,0,.15); }

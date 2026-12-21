@@ -3,12 +3,14 @@ import { End } from "../components/End";
 import { Home } from "../components/Home";
 import { MapView } from "../components/MapView";
 import { Parents } from "../components/Parents";
+import { UpdateBanner } from "../components/UpdateBanner";
 import { Play, type Run } from "../components/Play";
 import { Numi, SvgDefs } from "../helpers/drawings";
 import { loadProgress, saveProgress, type Progress } from "../helpers/progress";
 import { PRAISE, pick, SECTIONS, type SectionId } from "../helpers/questions";
 import { setBackHandler } from "./nativeShell";
 import { sLocked, sNo, sOk, sTap, sWin } from "./sound";
+import { autoCheckForUpdate, downloadUpdate, snooze, snoozed } from "./updates";
 import { hush, isSpeaking, onVoice, speak } from "./voice";
 
 type View = "home" | "map" | "play" | "end";
@@ -22,12 +24,19 @@ export default function App() {
   const [bubble, setBubble] = useState("");
   const [jump, setJump] = useState(0);
   const [voice, setVoice] = useState({ speaking: false, note: "" });
+  const [update, setUpdate] = useState<number | null>(null);
+  const [later, setLater] = useState(false);
   const lock = useRef(false);
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => { saveProgress(prog); }, [prog]);
   useEffect(() => { const off = onVoice(setVoice); return () => { off(); }; }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [view]);
+  // Versión nueva: el aviso sale solo en la pantalla de inicio, nunca a mitad de una partida.
+  useEffect(() => {
+    const off = autoCheckForUpdate((v) => { setUpdate(v); setLater(snoozed(v)); });
+    return () => { off(); };
+  }, []);
 
   const secId = prog.sec;
   const sec = secId ? SECTIONS[secId] : null;
@@ -142,6 +151,13 @@ export default function App() {
         </div>
       </header>
       <main>
+        {view === "home" && update && !later && (
+          <UpdateBanner
+            latest={update}
+            onDownload={() => void downloadUpdate()}
+            onLater={() => { snooze(update); setLater(true); }}
+          />
+        )}
         {view === "home" && (
           <Home onPick={(s: SectionId) => { sTap(); setProg((p) => ({ ...p, sec: s })); setView("map"); }} />
         )}
@@ -180,6 +196,7 @@ export default function App() {
             open={prog.open}
             onOpenAll={(open) => setProg((p) => ({ ...p, open }))}
             onReset={() => setProg((p) => ({ ...p, stars: {}, stats: {} }))}
+            onNewVersion={setUpdate}
           />
         )}
       </main>

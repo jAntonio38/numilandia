@@ -1,17 +1,32 @@
 import { useEffect, useRef, useState } from "react";
 import type { Stat } from "../helpers/progress";
 import { SECTIONS } from "../helpers/questions";
+import { checkForUpdate, downloadUpdate } from "../app/updates";
+import { APP_VERSION, CHANGELOG } from "../app/version";
+
+type Check = { s: "idle" } | { s: "busy" } | { s: "new"; latest: number } | { s: "ok" } | { s: "error" };
 
 interface Props {
   stats: Record<string, Stat>;
   open: boolean;
   onOpenAll: (v: boolean) => void;
   onReset: () => void;
+  onNewVersion: (latest: number) => void;
 }
 
 /** Rincón para familias y docentes: aciertos por isla, abrir todas las islas, borrar progreso. */
-export function Parents({ stats, open, onOpenAll, onReset }: Props) {
+export function Parents({ stats, open, onOpenAll, onReset, onNewVersion }: Props) {
   const [armed, setArmed] = useState(false);
+  const [check, setCheck] = useState<Check>({ s: "idle" });
+  const [all, setAll] = useState(false);
+  const search = () => {
+    setCheck({ s: "busy" });
+    void checkForUpdate().then((r) => {
+      if (r.status === "new") { setCheck({ s: "new", latest: r.latest }); onNewVersion(r.latest); }
+      else setCheck(r.status === "current" ? { s: "ok" } : { s: "error" });
+    });
+  };
+  const news = all ? CHANGELOG : CHANGELOG.slice(0, 1);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
   const reset = () => {
@@ -50,6 +65,32 @@ export function Parents({ stats, open, onOpenAll, onReset }: Props) {
           })}
         </div>
       ))}
+      <h4>Versión de la app</h4>
+      <div className="ver">
+        <span>Versión {APP_VERSION || "de prueba"}</span>
+        {check.s === "new" ? (
+          <button type="button" className="upd-go" onClick={() => void downloadUpdate()}>Descargar la versión {check.latest}</button>
+        ) : (
+          <button type="button" className="ver-btn" disabled={check.s === "busy"} onClick={search}>
+            {check.s === "busy" ? "Buscando…" : "Buscar actualizaciones"}
+          </button>
+        )}
+      </div>
+      {check.s === "ok" && <p className="note">Ya tienes la versión más reciente.</p>}
+      {check.s === "error" && <p className="note">No se pudo buscar. Revisa la conexión a internet y vuelve a intentarlo.</p>}
+      {check.s === "new" && <p className="note">Al terminar la descarga, ábrela e instálala encima: el progreso se queda.</p>}
+      <h4>Novedades</h4>
+      {news.map((r) => (
+        <div className="rel" key={r.version}>
+          <b>Versión {r.version}</b> <span>{r.date}</span>
+          <ul>{r.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+        </div>
+      ))}
+      {CHANGELOG.length > 1 && (
+        <button type="button" className="ver-more" onClick={() => setAll(!all)}>
+          {all ? "Ver menos" : `Ver todas las versiones (${CHANGELOG.length})`}
+        </button>
+      )}
       <button type="button" className="reset" onClick={reset}>{armed ? "¿Seguro? Toca otra vez para borrar" : "Borrar progreso"}</button>
     </details>
   );
