@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Numilandia</string>
+    <string name="title_activity_main">Numilandia</string>
+    <string name="package_name">app.numilandia.juego</string>
+    <string name="custom_url_scheme">app.numilandia.juego</string>
+</resources>
