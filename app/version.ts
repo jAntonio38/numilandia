@@ -13,6 +13,14 @@ export interface Release {
 /** Novedades de cada versión, lo más nuevo arriba. El número es el de la compilación en GitHub. */
 export const CHANGELOG: Release[] = [
   {
+    version: "6",
+    date: "",
+    notes: [
+      "Nuevo sello de JJ Studio: al abrir la app, el monograma JJ se convierte en Chispa, la estrellita con audífonos (un toque lo salta).",
+      "Toca a Numi o el nombre «Numilandia» para ver «Acerca de», con la versión y la tarjeta de JJ Studio.",
+    ],
+  },
+  {
     version: "5",
     date: "22 dic 2026",
     notes: [

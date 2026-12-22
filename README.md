@@ -92,6 +92,8 @@ npx cap open android
 - `helpers/drawings.tsx`: Numi, peces, estrellas de mar, formas y los dibujos de las palabras.
 - `app/App.tsx`: el recorrido del juego (inicio, mapa, partida, final) y las estrellas.
 - `app/updates.ts` y `app/version.ts`: avisos de versión nueva y novedades.
+- `components/JJStudio.tsx` y `JJStudio.css`: el sello de JJ Studio (presentación al abrir y tarjeta de «Acerca de»).
+  Son los mismos archivos en todas las apps de JJ Studio: para una app nueva, cópialos tal cual.
 - `app/voice.ts`: la voz. `app/sound.ts`: los sonidos. `app/nativeShell.ts`: el botón "atrás".
 - `assets/`: el icono y la pantalla de inicio. Si cambian, regenera los de Android con:
 

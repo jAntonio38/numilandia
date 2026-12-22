@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { About } from "../components/About";
 import { End } from "../components/End";
+import { JJStudioIntro } from "../components/JJStudio";
 import { Home } from "../components/Home";
 import { MapView } from "../components/MapView";
 import { Parents } from "../components/Parents";
@@ -26,6 +28,8 @@ export default function App() {
   const [voice, setVoice] = useState({ speaking: false, note: "" });
   const [update, setUpdate] = useState<number | null>(null);
   const [later, setLater] = useState(false);
+  const [splash, setSplash] = useState(true);
+  const [about, setAbout] = useState(false);
   const lock = useRef(false);
   const timer = useRef<number | undefined>(undefined);
 
@@ -68,8 +72,11 @@ export default function App() {
   // Botón "atrás" de Android: de la partida al mapa, del mapa al inicio; en el inicio, sale.
   const viewRef = useRef(view);
   viewRef.current = view;
+  const aboutRef = useRef(about);
+  aboutRef.current = about;
   useEffect(() => {
     setBackHandler(() => {
+      if (aboutRef.current) { setAbout(false); return true; }
       const v = viewRef.current;
       if (v === "play" || v === "end") { goMap(); return true; }
       if (v === "map") { goHome(); return true; }
@@ -145,9 +152,13 @@ export default function App() {
   return (
     <>
       <SvgDefs />
+      {splash && <JJStudioIntro onDone={() => setSplash(false)} />}
+      {about && <About onClose={() => setAbout(false)} />}
       <header>
-        <Numi />
-        <h1>Numilandia</h1>
+        <button type="button" className="brand" onClick={() => { sTap(); setAbout(true); }} aria-label="Acerca de Numilandia">
+          <Numi />
+          <h1>Numilandia</h1>
+        </button>
         <div className="tot" title="Estrellas ganadas">
           <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#st" fill="#ffc21a" stroke="#e59a00" /></svg>
           <span>{total}</span>
