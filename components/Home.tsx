@@ -52,7 +52,7 @@ export function Home({ onPick }: { onPick: (s: SectionId) => void }) {
           </svg>
           <div>
             <h3>Preescolar</h3>
-            <p>Contar, colores, números, vocales, sílabas, formas y patrones. Todo con dibujos y voz, casi sin leer.</p>
+            <p>Contar, colores, formas, sombras, vocales, sílabas y patrones, por edades. Todo con dibujos y voz, casi sin leer.</p>
             <span className="age">3 a 5 años</span>
           </div>
         </button>
@@ -70,8 +70,32 @@ export function Home({ onPick }: { onPick: (s: SectionId) => void }) {
           </svg>
           <div>
             <h3>Primaria</h3>
-            <p>Sumas, restas, par o impar, decenas, el reloj, tablas, división, problemas, fracciones y áreas.</p>
+            <p>Sumas, restas, el reloj, multiplicar, división, problemas, fracciones y áreas, por grados.</p>
             <span className="age">6 a 11 años</span>
+          </div>
+        </button>
+        <button type="button" className="sec tab" onClick={() => onPick("tab")}>
+          <svg viewBox="0 0 400 190" aria-hidden="true">
+            <Sea>
+              <g className="a-float a-float2">
+                <rect x="318" y="40" width="26" height="70" rx="6" fill="#fff" />
+                <rect x="318" y="58" width="26" height="12" fill="var(--coral)" />
+                <rect x="318" y="84" width="26" height="12" fill="var(--coral)" />
+                <path d="M312 40 h38 l-6 -14 h-26z" fill="var(--coral)" />
+                <circle className="a-sun" cx="331" cy="22" r="8" fill="var(--gold)" />
+              </g>
+              <g fontFamily="'Baloo 2',sans-serif" fontWeight={800} fill="#fff" stroke="rgba(0,40,70,.5)" strokeWidth={5} paintOrder="stroke">
+                <text className="a-float" x="22" y="96" fontSize="44">2×5</text>
+                <text className="a-float a-float3" x="30" y="168" fontSize="40">3×3</text>
+                <text className="a-pop" x="272" y="168" fontSize="36" fill="var(--gold)">= 10</text>
+              </g>
+              <g className="a-numi"><use href="#numi" x="140" y="40" width="120" height="120" /></g>
+            </Sea>
+          </svg>
+          <div>
+            <h3>Las tablas</h3>
+            <p>Repasa, escucha y practica las tablas del 1 al 10, una por una o todas mezcladas.</p>
+            <span className="age">7 a 11 años</span>
           </div>
         </button>
       </div>

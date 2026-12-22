@@ -2,12 +2,18 @@
 
 Juego para que los niños aprendan, con dos apartados y un mapa de islas en cada uno:
 
-- **Preescolar (3 a 5 años)**, 15 islas: contar, colores, vocales, más y menos, primera letra,
-  números, palmadas (contar sílabas), formas, qué sigue, sílabas, tamaños, juntar, primera sílaba,
-  patrones y contar hasta 10. Todo con dibujos y voz, casi sin leer.
-- **Primaria (6 a 11 años)**, 14 islas: sumas y restas hasta 10, mayor o menor, par o impar,
-  series, decenas y unidades, sumas hasta 20, el reloj, sumas y restas hasta 100, tablas,
-  división, problemas, fracciones, y área y perímetro.
+- **Preescolar (3 a 5 años)**, 21 islas por edades. 3 años: contar, colores, pareja de colores, vocales,
+  más y menos, tamaños. 4 años: formas, figuras de colores, sombras, primera letra, números, palmadas,
+  qué sigue, patrones. 5 años: mezclar colores, color y forma, cuántos lados, sílabas, primera sílaba,
+  juntar y contar hasta 10. Todo con dibujos y voz, casi sin leer.
+- **Primaria (6 a 11 años)**, 19 islas por grados. 1.º y 2.º: sumas, restas, mayor o menor, par o impar,
+  series, decenas, sumas hasta 20, el reloj, grupos iguales. 3.º y 4.º: hasta 100, tablas, qué número
+  falta, problemas de multiplicar, división, problemas. 5.º y 6.º: por 10 y por 100, multiplicar grande,
+  fracciones, área y perímetro.
+- **Las tablas (7 a 11 años)**: una isla por tabla del 1 al 10 (primero las fáciles) y todas mezcladas.
+  Cada tabla se puede ver y escuchar antes de practicarla. Todas están abiertas.
+
+La primera isla de cada edad está siempre abierta; las demás se abren al ganar estrellas en la anterior.
 
 Numi, el personaje, lee cada pregunta en voz alta, celebra los aciertos y da pistas cuando hay un
 error. Las estrellas de cada isla abren la siguiente. En "Para familias y docentes" se ven los

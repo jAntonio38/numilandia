@@ -70,21 +70,46 @@ function solve(alpha: number) {
   return { cost: f[N][S + 1], segs };
 }
 
-let r = solve(alpha);
-for (let it = 0; it < 3; it++) {
-  alpha *= r.segs.reduce((a, s) => a + (s.b - s.a), 0) / r.segs.reduce((a, s) => a + s.exp, 0);
+const wArg = process.argv.find((a) => a.startsWith("--words="));
+// Con pocos silencios (palabras muy seguidas) no se puede alinear por silencios: hacen falta las marcas.
+if (S < L.length - 1 && !wArg) throw new Error(`hay ${S} silencios para ${L.length} trozos: usa --words=`);
+let r = { cost: 0, segs: [] as { a: number; b: number; exp: number }[] };
+if (S >= L.length - 1) {
   r = solve(alpha);
+  for (let it = 0; it < 3; it++) {
+    alpha *= r.segs.reduce((a, s) => a + (s.b - s.a), 0) / r.segs.reduce((a, s) => a + s.exp, 0);
+    r = solve(alpha);
+  }
 }
 // --words=archivo.json: marcas de tiempo de ElevenLabs [[palabra, inicio, fin], ...]. Si están,
 // mandan ellas: cada línea va del inicio de su primera palabra al fin de la última.
-const wArg = process.argv.find((a) => a.startsWith("--words="));
 if (wArg) {
   const words = JSON.parse(readFileSync(wArg.slice(8), "utf8")) as [string, number, number][];
   const counts = L.map((l) => l.say.trim().split(/\s+/).length);
   if (counts.reduce((a, b) => a + b, 0) !== words.length) throw new Error(`palabras: ${words.length}, esperadas ${counts.reduce((a, b) => a + b, 0)}`);
+  // Energía cada 10 ms, para buscar el punto callado justo antes y después de cada trozo.
+  const pcm = execFileSync("ffmpeg", ["-v", "error", "-i", mp3, "-ac", "1", "-ar", "8000", "-f", "s16le", "-"], { maxBuffer: 1 << 28 });
+  const smp = new Int16Array(pcm.buffer, pcm.byteOffset, pcm.length >> 1);
+  const en: number[] = [];
+  for (let i = 0; i + 80 <= smp.length; i += 80) { let q = 0; for (let j = i; j < i + 80; j++) q += smp[j] * smp[j]; en.push(Math.sqrt(q / 80)); }
+  const quiet = 0.06 * Math.max(...en);
+  const fr = (t: number) => Math.max(0, Math.min(en.length - 1, Math.round(t * 100)));
+  let prevB = 0;
   let k = 0;
   r = { cost: 0, segs: counts.map((c, i) => {
-    const seg = { a: words[k][1], b: words[k + c - 1][2], exp: w[i] * alpha + pz[i] };
+    // Las marcas de palabra pueden ir un poco corridas: si hay un silencio cerca, se corta en él.
+    let A = words[k][1], B = words[k + c - 1][2];
+    const sa = cuts.filter((x) => x.e >= A - 0.35 && x.e <= A + 0.12).sort((x, y) => Math.abs(x.e - A) - Math.abs(y.e - A))[0];
+    const sb = cuts.filter((x) => x.s >= B - 0.12 && x.s <= B + 0.35).sort((x, y) => Math.abs(x.s - B) - Math.abs(y.s - B))[0];
+    if (sa) A = Math.min(A, sa.e); else if (i === 0) A = Math.min(A, lead);
+    if (sb) B = Math.max(B, sb.s); else if (i === L.length - 1) B = Math.max(B, tail);
+    // Arranque: el último momento callado antes de la palabra (sin pasar del trozo anterior).
+    for (let f = fr(A); f >= fr(Math.max(prevB, A - 0.3)); f--) { if (en[f] < quiet) { A = Math.min(A, f / 100); break; } }
+    // Final: el primer momento callado después.
+    const nextA = k + c < words.length ? words[k + c][1] : dur;
+    for (let f = fr(B); f <= fr(Math.min(nextA, B + 0.3)); f++) { if (en[f] < quiet) { B = Math.max(B, f / 100); break; } }
+    prevB = B;
+    const seg = { a: A, b: B, exp: w[i] * alpha + pz[i] };
     const said = words.slice(k, k + c).map((x) => x[0]).join(" ");
     if (said !== L[i].say.trim()) console.log(`   ¡distinto! "${said}" ≠ "${L[i].say}"`);
     k += c;

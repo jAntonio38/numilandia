@@ -13,6 +13,16 @@ export interface Release {
 /** Novedades de cada versión, lo más nuevo arriba. El número es el de la compilación en GitHub. */
 export const CHANGELOG: Release[] = [
   {
+    version: "7",
+    date: "22 dic 2026",
+    notes: [
+      "Las islas de cada apartado ahora van por edades: Preescolar en 3, 4 y 5 años, y Primaria por grados (1.º y 2.º, 3.º y 4.º, 5.º y 6.º). La primera isla de cada edad siempre está abierta.",
+      "Preescolar: 6 islas nuevas de colores y formas: Pareja de colores, Figuras de colores, Sombras, Mezclar colores, Color y forma y ¿Cuántos lados?. Colores nuevos (naranja, morado y café) y formas nuevas (rectángulo, óvalo y rombo).",
+      "Primaria: 5 islas nuevas para multiplicar: Grupos iguales, ¿Qué número falta?, Problemas de multiplicar, Por 10 y por 100, y Multiplicar grande.",
+      "Nuevo apartado «Las tablas»: una isla por cada tabla del 1 al 10 y una de todas mezcladas. Antes de practicar, puedes ver y escuchar la tabla completa.",
+    ],
+  },
+  {
     version: "6",
     date: "22 dic 2026",
     notes: [

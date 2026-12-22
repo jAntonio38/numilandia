@@ -59,6 +59,25 @@ export const LINES: Line[] = [
   "Juntar es sumar:…", "Quitar es restar:…", "Grupos iguales: multiplica…", "Repartir es dividir:…",
   "Abajo van las partes totales:…", "Multiplica el largo por el ancho:…", "Suma los cuatro lados:…",
 
+  // Versión 7: más colores y formas, multiplicar y las tablas
+  "naranja,", "morado,", "café,", "roja,", "amarilla,", "morada,",
+  "Toca…", "Busca…", "Toca el color…", "Busca el color…", "Toca la figura de color…",
+  "el círculo.", "el cuadrado.", "el triángulo.", "la estrella.", "el corazón.", "el rectángulo.", "el óvalo.", "el rombo.", "el pentágono.", "el hexágono.",
+  "Toca el pez del mismo color que la pelota.", "Busca el pez del color de la pelota.",
+  "¿De quién es esta sombra? Toca la figura igual.", "Fíjate en la forma de la sombra: sus puntas y sus lados.",
+  "Si mezclas…", "¿qué color sale?", "hacen…", "Imagina que mezclas las dos pinturas con un pincel.",
+  "Fíjate en dos cosas: la forma y el color.", "¿Cuántos lados tiene…", "Pasa el dedo por cada lado y cuenta.",
+  "grupos de…", "peces. ¿Cuántos peces hay?", "Suma…", "vez.",
+  "¿Qué número falta?", "por qué número da…", "Cuenta de…", "en…", "hasta llegar a…",
+  "En la tabla del…", "se suma…", "cada vez.", "La tabla del…",
+  "Separa…", "Multiplica cada parte por…", "y súmalas.",
+  "Por diez: escribe el número y agrega un cero al final.", "Por cien: escribe el número y agrega dos ceros al final.",
+  "Cada caja tiene…", "lápices. ¿Cuántos lápices hay en…", "cajas?",
+  "Un pulpo tiene ocho brazos. ¿Cuántos brazos tienen…", "pulpos?",
+  "Una semana tiene siete días. ¿Cuántos días hay en…", "semanas?",
+  "Una mesa tiene cuatro patas. ¿Cuántas patas tienen…", "mesas?",
+  "Numi compra…", "paletas de…", "pesos. ¿Cuánto paga?",
+
   // Números
   ...N.map((n) => `${n}.`), ...TENS.map((t) => `${t}.`), "cien.",
   // Del 31 al 99 enteros: suenan más naturales que "cuarenta y" + "siete".

@@ -1373,5 +1373,263 @@
     "say": "noventa y nueve."
    }
   ]
+ },
+ {
+  "text": "Toca el color…\nBusca el color…\nToca la figura de color…\nToca el pez del mismo color que la pelota.\nBusca el pez del color de la pelota.\n¿De quién es esta sombra? Toca la figura igual.\nFíjate en la forma de la sombra: sus puntas y sus lados.\n¿qué color sale?\nImagina que mezclas las dos pinturas con un pincel.\nFíjate en dos cosas: la forma y el color.\n¿Cuántos lados tiene…\nPasa el dedo por cada lado y cuenta.\npeces. ¿Cuántos peces hay?\n¿Qué número falta?\npor qué número da…\nhasta llegar a…\nEn la tabla del…\nLa tabla del…\nMultiplica cada parte por…\nPor diez: escribe el número y agrega un cero al final.\nPor cien: escribe el número y agrega dos ceros al final.\nCada caja tiene…\nlápices. ¿Cuántos lápices hay en…\ncajas?\nUn pulpo tiene ocho brazos. ¿Cuántos brazos tienen…\npulpos?\nUna semana tiene siete días. ¿Cuántos días hay en…\nsemanas?\nUna mesa tiene cuatro patas. ¿Cuántas patas tienen…\nmesas?\npesos. ¿Cuánto paga?",
+  "lines": [
+   {
+    "key": "toca el color",
+    "say": "Toca el color…"
+   },
+   {
+    "key": "busca el color",
+    "say": "Busca el color…"
+   },
+   {
+    "key": "toca la figura de color",
+    "say": "Toca la figura de color…"
+   },
+   {
+    "key": "toca el pez del mismo color que la pelota",
+    "say": "Toca el pez del mismo color que la pelota."
+   },
+   {
+    "key": "busca el pez del color de la pelota",
+    "say": "Busca el pez del color de la pelota."
+   },
+   {
+    "key": "de quien es esta sombra toca la figura igual",
+    "say": "¿De quién es esta sombra? Toca la figura igual."
+   },
+   {
+    "key": "fijate en la forma de la sombra sus puntas y sus lados",
+    "say": "Fíjate en la forma de la sombra: sus puntas y sus lados."
+   },
+   {
+    "key": "que color sale",
+    "say": "¿qué color sale?"
+   },
+   {
+    "key": "imagina que mezclas las dos pinturas con un pincel",
+    "say": "Imagina que mezclas las dos pinturas con un pincel."
+   },
+   {
+    "key": "fijate en dos cosas la forma y el color",
+    "say": "Fíjate en dos cosas: la forma y el color."
+   },
+   {
+    "key": "cuantos lados tiene",
+    "say": "¿Cuántos lados tiene…"
+   },
+   {
+    "key": "pasa el dedo por cada lado y cuenta",
+    "say": "Pasa el dedo por cada lado y cuenta."
+   },
+   {
+    "key": "peces cuantos peces hay",
+    "say": "peces. ¿Cuántos peces hay?"
+   },
+   {
+    "key": "que numero falta",
+    "say": "¿Qué número falta?"
+   },
+   {
+    "key": "por que numero da",
+    "say": "por qué número da…"
+   },
+   {
+    "key": "hasta llegar a",
+    "say": "hasta llegar a…"
+   },
+   {
+    "key": "en la tabla del",
+    "say": "En la tabla del…"
+   },
+   {
+    "key": "la tabla del",
+    "say": "La tabla del…"
+   },
+   {
+    "key": "multiplica cada parte por",
+    "say": "Multiplica cada parte por…"
+   },
+   {
+    "key": "por diez escribe el numero y agrega un cero al final",
+    "say": "Por diez: escribe el número y agrega un cero al final."
+   },
+   {
+    "key": "por cien escribe el numero y agrega dos ceros al final",
+    "say": "Por cien: escribe el número y agrega dos ceros al final."
+   },
+   {
+    "key": "cada caja tiene",
+    "say": "Cada caja tiene…"
+   },
+   {
+    "key": "lapices cuantos lapices hay en",
+    "say": "lápices. ¿Cuántos lápices hay en…"
+   },
+   {
+    "key": "cajas",
+    "say": "cajas?"
+   },
+   {
+    "key": "un pulpo tiene ocho brazos cuantos brazos tienen",
+    "say": "Un pulpo tiene ocho brazos. ¿Cuántos brazos tienen…"
+   },
+   {
+    "key": "pulpos",
+    "say": "pulpos?"
+   },
+   {
+    "key": "una semana tiene siete dias cuantos dias hay en",
+    "say": "Una semana tiene siete días. ¿Cuántos días hay en…"
+   },
+   {
+    "key": "semanas",
+    "say": "semanas?"
+   },
+   {
+    "key": "una mesa tiene cuatro patas cuantas patas tienen",
+    "say": "Una mesa tiene cuatro patas. ¿Cuántas patas tienen…"
+   },
+   {
+    "key": "mesas",
+    "say": "mesas?"
+   },
+   {
+    "key": "pesos cuanto paga",
+    "say": "pesos. ¿Cuánto paga?"
+   }
+  ]
+ },
+ {
+  "text": "naranja,\nmorado,\ncafé,\nroja,\namarilla,\nmorada,\nToca…\nBusca…\nel círculo.\nel cuadrado.\nel triángulo.\nla estrella.\nel corazón.\nel rectángulo.\nel óvalo.\nel rombo.\nel pentágono.\nel hexágono.\nSi mezclas…\nhacen…\ngrupos de…\nSuma…\nvez.\nCuenta de…\nen…\nse suma…\ncada vez.\nSepara…\ny súmalas.\nNumi compra…\npaletas de…",
+  "lines": [
+   {
+    "key": "naranja",
+    "say": "naranja,"
+   },
+   {
+    "key": "morado",
+    "say": "morado,"
+   },
+   {
+    "key": "cafe",
+    "say": "café,"
+   },
+   {
+    "key": "roja",
+    "say": "roja,"
+   },
+   {
+    "key": "amarilla",
+    "say": "amarilla,"
+   },
+   {
+    "key": "morada",
+    "say": "morada,"
+   },
+   {
+    "key": "toca",
+    "say": "Toca…"
+   },
+   {
+    "key": "busca",
+    "say": "Busca…"
+   },
+   {
+    "key": "el circulo",
+    "say": "el círculo."
+   },
+   {
+    "key": "el cuadrado",
+    "say": "el cuadrado."
+   },
+   {
+    "key": "el triangulo",
+    "say": "el triángulo."
+   },
+   {
+    "key": "la estrella",
+    "say": "la estrella."
+   },
+   {
+    "key": "el corazon",
+    "say": "el corazón."
+   },
+   {
+    "key": "el rectangulo",
+    "say": "el rectángulo."
+   },
+   {
+    "key": "el ovalo",
+    "say": "el óvalo."
+   },
+   {
+    "key": "el rombo",
+    "say": "el rombo."
+   },
+   {
+    "key": "el pentagono",
+    "say": "el pentágono."
+   },
+   {
+    "key": "el hexagono",
+    "say": "el hexágono."
+   },
+   {
+    "key": "si mezclas",
+    "say": "Si mezclas…"
+   },
+   {
+    "key": "hacen",
+    "say": "hacen…"
+   },
+   {
+    "key": "grupos de",
+    "say": "grupos de…"
+   },
+   {
+    "key": "suma",
+    "say": "Suma…"
+   },
+   {
+    "key": "vez",
+    "say": "vez."
+   },
+   {
+    "key": "cuenta de",
+    "say": "Cuenta de…"
+   },
+   {
+    "key": "en",
+    "say": "en…"
+   },
+   {
+    "key": "se suma",
+    "say": "se suma…"
+   },
+   {
+    "key": "cada vez",
+    "say": "cada vez."
+   },
+   {
+    "key": "separa",
+    "say": "Separa…"
+   },
+   {
+    "key": "y sumalas",
+    "say": "y súmalas."
+   },
+   {
+    "key": "numi compra",
+    "say": "Numi compra…"
+   },
+   {
+    "key": "paletas de",
+    "say": "paletas de…"
+   }
+  ]
  }
 ]

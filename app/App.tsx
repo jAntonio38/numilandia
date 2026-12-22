@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { About } from "../components/About";
 import { End } from "../components/End";
 import { JJStudioIntro } from "../components/JJStudio";
+import { Learn } from "../components/Learn";
 import { Home } from "../components/Home";
 import { MapView } from "../components/MapView";
 import { Parents } from "../components/Parents";
@@ -15,7 +16,7 @@ import { sLocked, sNo, sOk, sTap, sWin } from "./sound";
 import { autoCheckForUpdate, downloadUpdate, snooze, snoozed } from "./updates";
 import { hush, isSpeaking, onVoice, speak } from "./voice";
 
-type View = "home" | "map" | "play" | "end";
+type View = "home" | "map" | "learn" | "play" | "end";
 interface EndInfo { stars: number; title: string; text: string; t: number }
 
 export default function App() {
@@ -30,6 +31,7 @@ export default function App() {
   const [later, setLater] = useState(false);
   const [splash, setSplash] = useState(true);
   const [about, setAbout] = useState(false);
+  const [learnT, setLearnT] = useState(0);
   const lock = useRef(false);
   const timer = useRef<number | undefined>(undefined);
 
@@ -48,8 +50,10 @@ export default function App() {
   const total = Object.values(prog.stars).reduce((a, b) => a + b, 0);
   // Abierta si es la primera, si la anterior tiene estrellas o si ya se jugó (las islas nuevas
   // que llegan con una actualización no vuelven a cerrar las que ya estaban ganadas).
+  // La primera isla de cada grupo de edad también está abierta: cada niño empieza en la suya.
   const unlocked = (i: number) =>
-    !!sec && (prog.open || i === 0 || (prog.stars[sec.topics[i - 1].id] || 0) > 0 || (prog.stars[sec.topics[i].id] || 0) > 0);
+    !!sec && (prog.open || !!sec.free || i === 0 || !!sec.topics[i].band ||
+      (prog.stars[sec.topics[i - 1].id] || 0) > 0 || (prog.stars[sec.topics[i].id] || 0) > 0);
 
   function stopAll() {
     window.clearTimeout(timer.current);
@@ -78,7 +82,7 @@ export default function App() {
     setBackHandler(() => {
       if (aboutRef.current) { setAbout(false); return true; }
       const v = viewRef.current;
-      if (v === "play" || v === "end") { goMap(); return true; }
+      if (v === "play" || v === "end" || v === "learn") { goMap(); return true; }
       if (v === "map") { goHome(); return true; }
       return false;
     });
@@ -101,7 +105,11 @@ export default function App() {
   }
 
   function openIsland(i: number) {
-    if (unlocked(i)) { sTap(); start(i); } else sLocked();
+    if (!unlocked(i)) { sLocked(); return; }
+    sTap();
+    // Las tablas: primero el repaso de la tabla (salvo «Todas mezcladas»).
+    if (secId === "tab" && sec?.topics[i].id !== "tmix") { stopAll(); setLearnT(i); setView("learn"); return; }
+    start(i);
   }
 
   function finish(r: Run, before: string | null) {
@@ -177,6 +185,9 @@ export default function App() {
         )}
         {view === "map" && sec && secId && (
           <MapView secId={secId} sec={sec} stars={prog.stars} unlocked={unlocked} onOpen={openIsland} onChange={goHome} />
+        )}
+        {view === "learn" && sec && secId === "tab" && (
+          <Learn n={Number(sec.topics[learnT].id.slice(1))} onPractice={() => start(learnT)} onBack={goMap} />
         )}
         {view === "play" && sec && run && (
           <Play

@@ -16,7 +16,7 @@ const KEY = "numilandia-v1";
 export function loadProgress(): Progress {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "{}");
-    return { stars: v.stars || {}, stats: v.stats || {}, open: !!v.open, sec: v.sec === "pre" || v.sec === "pri" ? v.sec : null };
+    return { stars: v.stars || {}, stats: v.stats || {}, open: !!v.open, sec: v.sec === "pre" || v.sec === "pri" || v.sec === "tab" ? v.sec : null };
   } catch {
     return { stars: {}, stats: {}, open: false, sec: null };
   }

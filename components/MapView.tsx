@@ -1,5 +1,6 @@
 import type { KeyboardEvent } from "react";
-import type { Section, SectionId } from "../helpers/questions";
+import { Fragment } from "react";
+import type { Section, SectionId, Topic } from "../helpers/questions";
 
 interface Props {
   secId: SectionId;
@@ -10,20 +11,33 @@ interface Props {
   onChange: () => void;
 }
 
-/** Posiciones de las islas: filas de tres que van y vuelven, como un camino. */
-function positions(n: number) {
+/**
+ * Posiciones de las islas: filas de tres que van y vuelven, como un camino.
+ * Cada grupo de edad empieza en una fila nueva, con su letrero encima.
+ */
+function layout(T: Topic[]) {
   const xs = [130, 400, 670];
-  return Array.from({ length: n }, (_, i) => {
-    const r = Math.floor(i / 3), c = i % 3, cc = r % 2 ? 2 - c : c;
-    return { x: xs[cc], y: 250 + r * 175 + (cc === 1 ? -34 : 0) };
+  const P: { x: number; y: number }[] = [];
+  const heads: { y: number; label: string }[] = [];
+  let row = 0, col = 0, bands = 0;
+  T.forEach((t) => {
+    if (t.band) {
+      if (col > 0) { row++; col = 0; }
+      bands++;
+      heads.push({ y: 250 + row * 175 + bands * 74 - 128, label: t.band });
+    }
+    const cc = row % 2 ? 2 - col : col;
+    P.push({ x: xs[cc], y: 250 + row * 175 + bands * 74 + (cc === 1 ? -34 : 0) });
+    if (++col === 3) { row++; col = 0; }
   });
+  return { P, heads };
 }
 
 const PALM_LEAVES =
   "M24 -70 Q2 -82 -12 -62 Q6 -72 24 -70 Q44 -88 60 -70 Q42 -76 24 -70 Q30 -96 14 -100 Q24 -86 24 -70 Q48 -58 52 -40 Q36 -60 24 -70Z";
 
 export function MapView({ secId, sec, stars, unlocked, onOpen, onChange }: Props) {
-  const T = sec.topics, P = positions(T.length);
+  const T = sec.topics, { P, heads } = layout(T);
   const H = Math.max(...P.map((p) => p.y)) + 110;
   const cur = T.findIndex((t, i) => unlocked(i) && !stars[t.id]);
   const path = P.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ");
@@ -63,6 +77,12 @@ export function MapView({ secId, sec, stars, unlocked, onOpen, onChange }: Props
           </>
         )}
         <path d={path} stroke="#fff" strokeWidth={5} strokeDasharray="2 14" strokeLinecap="round" fill="none" opacity=".8" />
+        {heads.map((h) => (
+          <g key={h.label} transform={`translate(400 ${h.y})`}>
+            <rect x={-Math.max(120, h.label.length * 8.6)} y={-24} width={2 * Math.max(120, h.label.length * 8.6)} height={44} rx={22} fill="rgba(0,40,70,.45)" stroke="rgba(255,255,255,.5)" strokeWidth={2} />
+            <text y={7} textAnchor="middle" fontSize="22" fill="#fff" fontWeight={800}>{h.label}</text>
+          </g>
+        ))}
         {T.map((t, i) => {
           const u = unlocked(i), s = stars[t.id] || 0, p = P[i];
           return (
@@ -115,11 +135,14 @@ export function MapView({ secId, sec, stars, unlocked, onOpen, onChange }: Props
         {T.map((t, i) => {
           const u = unlocked(i), s = stars[t.id] || 0;
           return (
-            <button key={t.id} type="button" aria-disabled={!u} onClick={() => onOpen(i)}>
-              {`${i + 1}. ${t.name}`}
-              <span>{u ? t.sub : "Bloqueada"}</span>
-              <i>{"★".repeat(s) + "☆".repeat(3 - s)}</i>
-            </button>
+            <Fragment key={t.id}>
+              {t.band && <h3 className="band">{t.band}</h3>}
+              <button type="button" aria-disabled={!u} onClick={() => onOpen(i)}>
+                {`${i + 1}. ${t.name}`}
+                <span>{u ? t.sub : "Bloqueada"}</span>
+                <i>{"★".repeat(s) + "☆".repeat(3 - s)}</i>
+              </button>
+            </Fragment>
           );
         })}
       </div>

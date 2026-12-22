@@ -1,6 +1,6 @@
 // Generadores de preguntas de cada isla y la lista de islas de los dos apartados.
 import type { ReactNode } from "react";
-import { Ball, Blocks, Clock, COL, Fish, Frame, Grp, Lt, Op, Pairs, Pips, Rect, SH, Shape, WordCard } from "./drawings";
+import { Ball, Blocks, Clock, COL, colorDe, FEM, Fish, FORMAS, Frame, Grp, LADOS, Lt, Op, Pairs, Pips, Rect, SH, Shape, WordCard } from "./drawings";
 
 export interface Question {
   /** Texto corto de la pregunta, en pantalla. */
@@ -29,6 +29,8 @@ export interface Topic {
   id: string;
   name: string;
   sub: string;
+  /** Primera isla de un grupo de edad: el letrero que va antes ("3 años"). Siempre está abierta. */
+  band?: string;
 }
 
 export interface Section {
@@ -38,6 +40,8 @@ export interface Section {
   N: number;
   topics: Topic[];
   gen: Record<string, () => Question>;
+  /** Todas las islas abiertas desde el principio (las tablas: cada niño practica la que necesita). */
+  free?: boolean;
 }
 
 const rnd = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
@@ -131,7 +135,7 @@ const PRE: Record<string, () => Question> = {
     return { text: "¿Cuántas palmadas?", vis: <WordCard k={w.k} before={w.w} />, ans: String(n), opts: ["1", "2", "3", "4"], show: countBtn, say: `${w.w}. ¿Cuántas palmadas tiene?`, tip: `Di despacio y da una palmada en cada trozo: ${w.s.join(" - ")}.`, tipSay: `Da una palmada en cada trozo: ${w.s.join(", ")}.`, after: w.s.join(" - "), afterSay: w.s.join(", ") };
   },
   formas() {
-    const ks = shuf(Object.keys(SH)).slice(0, 3), k = pick(ks), cs = shuf(Object.values(COL));
+    const ks = shuf([...FORMAS]).slice(0, 3), k = pick(ks), cs = shuf(Object.values(COL));
     return { text: `Toca ${SH[k][0]}`, ans: k, opts: ks, show: (v) => <Shape k={v} c={cs[ks.indexOf(v)]} />, say: `Toca ${SH[k][0]}.`, tip: `Busca ${SH[k][0]}.` };
   },
   colores() {
@@ -193,6 +197,61 @@ const PRE: Record<string, () => Question> = {
         </div>
       ),
       ans, opts: shuf([a, b, c]), show: (v) => <Ball c={v} />, say: `${seq.join(", ")}... ¿qué color sigue?`, tip: "Di los colores en voz alta y escucha cómo se repiten.",
+    };
+  },
+  igualColor() {
+    const ks = shuf(Object.keys(COL)).slice(0, 3), k = pick(ks);
+    return {
+      text: "Toca el pez del mismo color que la pelota", vis: <span className="big1"><Ball c={k} /></span>,
+      ans: k, opts: ks, show: (v) => <Fish s={0.9} c={COL[v]} />,
+      say: "Toca el pez del mismo color que la pelota.", tip: "Busca el pez del color de la pelota.",
+    };
+  },
+  colorForma() {
+    const ks = shuf(Object.keys(COL)).slice(0, 3), k = pick(ks), fs = shuf([...FORMAS]).slice(0, 3);
+    return {
+      text: `Toca la figura de color ${k}`, ans: k, opts: ks,
+      show: (v) => <Shape k={fs[ks.indexOf(v)]} c={COL[v]} />,
+      say: `Toca la figura de color ${k}.`, tip: `Busca el color ${k}.`,
+    };
+  },
+  sombras() {
+    const ks = shuf([...FORMAS]).slice(0, 3), k = pick(ks), cs = shuf(Object.values(COL));
+    return {
+      text: "¿De quién es esta sombra?", vis: <span className="big1 sombra"><Shape k={k} c="#1d2b44" /></span>,
+      ans: k, opts: ks, show: (v) => <Shape k={v} c={cs[ks.indexOf(v)]} />,
+      say: "¿De quién es esta sombra? Toca la figura igual.", tip: "Fíjate en la forma de la sombra: sus puntas y sus lados.",
+    };
+  },
+  mezclas() {
+    const [a, b, r] = pick([["rojo", "amarillo", "naranja"], ["azul", "amarillo", "verde"], ["rojo", "azul", "morado"]] as const);
+    const [x, y] = Math.random() < 0.5 ? [a, b] : [b, a];
+    const o = new Set<string>([r]);
+    for (const c of shuf(["naranja", "verde", "morado", "café", "rosa"])) if (o.size < 3 && c !== r) o.add(c);
+    return {
+      text: "Si mezclas estas pinturas, ¿qué color sale?",
+      vis: <><span className="big1"><Ball c={x} /></span><Op>+</Op><span className="big1"><Ball c={y} /></span></>,
+      ans: r, opts: shuf([...o]), show: (v) => <Ball c={v} />,
+      say: `Si mezclas ${x} y ${y}, ¿qué color sale?`, tip: "Imagina que mezclas las dos pinturas con un pincel.",
+      after: `${x} + ${y} = ${r}`, afterSay: `${x} y ${y} hacen ${r}`,
+    };
+  },
+  colorYForma() {
+    const [f, g] = shuf([...FORMAS]).slice(0, 2), [c, d] = shuf(Object.keys(COL)).slice(0, 2);
+    const ks = shuf([`${f}|${c}`, `${f}|${d}`, `${g}|${c}`]);
+    const name = `${SH[f][0]} ${colorDe(c, FEM.has(f))}`;
+    return {
+      text: `Toca ${name}`, ans: `${f}|${c}`, opts: ks,
+      show: (v) => { const [k, col] = v.split("|"); return <Shape k={k} c={COL[col]} />; },
+      say: `Toca ${name}.`, tip: "Fíjate en dos cosas: la forma y el color.",
+    };
+  },
+  lados() {
+    const k = pick(Object.keys(LADOS)), n = LADOS[k];
+    return {
+      text: `¿Cuántos lados tiene ${SH[k][0]}?`, vis: <span className="big1"><Shape k={k} c={COL[pick(Object.keys(COL))]} /></span>,
+      ans: String(n), opts: shuf([String(n), ...shuf(["3", "4", "5", "6"].filter((x) => x !== String(n))).slice(0, 2)]),
+      show: countBtn, say: `¿Cuántos lados tiene ${SH[k][0]}?`, tip: "Pasa el dedo por cada lado y cuenta.",
     };
   },
   contar() {
@@ -274,6 +333,59 @@ const PRI: Record<string, () => Question> = {
       ? { text: "¿Cuál es el perímetro? Suma los 4 lados.", vis: <Rect w={w} h={h} />, ans: String(2 * (w + h)), opts: near(2 * (w + h), 4, 40, [-2, 2, -1, 1, w, -w]), say: "¿Cuál es el perímetro del rectángulo?", tip: `Suma los cuatro lados: ${w} + ${h} + ${w} + ${h}.`, tipSay: `Suma los cuatro lados: ${w} más ${h} más ${w} más ${h}.` }
       : { text: "¿Cuál es el área? Cuenta los cuadritos.", vis: <Rect w={w} h={h} />, hid: <Rect w={w} h={h} grid />, ans: String(w * h), opts: near(w * h, 4, 48, [-w, w, -h, h, 1, -1]), say: "¿Cuál es el área del rectángulo?", tip: `Multiplica el largo por el ancho: ${w} × ${h}.`, tipSay: `Multiplica el largo por el ancho: ${w} por ${h}.` };
   },
+  grupos() {
+    const a = rnd(2, 5), b = rnd(2, 5), sum = Array(a).fill(b).join(" + ");
+    return {
+      text: `${a} grupos de ${b} peces. ¿Cuántos peces hay?`,
+      vis: <div className="grupos">{Array.from({ length: a }, (_, i) => <span key={i}>{pile(b, ["c4", "c2", "c1", "c3"][i % 4], true)}</span>)}</div>,
+      eq: `${sum} = ?`, ans: String(a * b), opts: near(a * b, 2, 30, [-b, b, -1, 1, 2]),
+      say: `Hay ${a} grupos de ${b} peces. ¿Cuántos peces hay?`,
+      tip: `Suma ${b}, ${a} veces: ${sum}.`, tipSay: `Suma ${b}, ${a} veces.`,
+      after: `${a} × ${b} = ${a * b}`, afterSay: `${a} por ${b} son ${a * b}`,
+    };
+  },
+  faltante() {
+    const a = rnd(2, 10), b = rnd(1, 10), c = a * b;
+    return {
+      text: "¿Qué número falta?", eq: `${a} × ? = ${c}`, ans: String(b), opts: near(b, 1, 10, [-1, 1, 2, -2]),
+      hid: <div className="dotgrid" style={{ gridTemplateColumns: `repeat(${b},auto)` }}>{Array.from({ length: c }, (_, i) => <i key={i} />)}</div>,
+      say: `¿Qué número falta? ${a} por qué número da ${c}?`,
+      tip: `Cuenta de ${a} en ${a} hasta llegar a ${c}: ¿cuántos saltos diste?`, tipSay: `Cuenta de ${a} en ${a} hasta llegar a ${c}.`,
+    };
+  },
+  multiProblemas() {
+    const k = rnd(0, 4);
+    let text: string, a: number, b: number;
+    if (k === 0) { a = rnd(2, 9); b = rnd(3, 9); text = `Cada caja tiene ${b} lápices. ¿Cuántos lápices hay en ${a} cajas?`; }
+    else if (k === 1) { a = rnd(2, 9); b = 8; text = `Un pulpo tiene 8 brazos. ¿Cuántos brazos tienen ${a} pulpos?`; }
+    else if (k === 2) { a = rnd(2, 5); b = 7; text = `Una semana tiene 7 días. ¿Cuántos días hay en ${a} semanas?`; }
+    else if (k === 3) { a = rnd(2, 9); b = 4; text = `Una mesa tiene 4 patas. ¿Cuántas patas tienen ${a} mesas?`; }
+    else { a = rnd(2, 9); b = rnd(2, 10); text = `Numi compra ${a} paletas de ${b} pesos. ¿Cuánto paga?`; }
+    return {
+      text, ans: String(a * b), opts: near(a * b, 0, 100, [-b, b, -a, a, 1, -1]), say: text,
+      tip: `Grupos iguales: ${a} × ${b}.`, tipSay: `Grupos iguales: multiplica ${a} por ${b}.`,
+    };
+  },
+  por10() {
+    const m = pick([10, 10, 100]), a = m === 100 ? rnd(2, 9) : rnd(2, 99), r = a * m;
+    const o = new Set([r, r * 10, r + m]);
+    if (r % 100 === 0 && r / 10 !== a) o.add(r / 10);
+    return {
+      text: `Multiplicar por ${m}`, eq: `${a} × ${m} = ?`, ans: String(r), opts: shuf([...o].slice(0, 3).map(String)),
+      say: `¿Cuánto es ${a} por ${m}?`,
+      tip: m === 10 ? "Por 10: escribe el número y agrega un cero al final." : "Por 100: escribe el número y agrega dos ceros al final.",
+      tipSay: m === 10 ? "Por diez: escribe el número y agrega un cero al final." : "Por cien: escribe el número y agrega dos ceros al final.",
+    };
+  },
+  multiGrande() {
+    const a = rnd(12, 49), b = rnd(2, 9), d = Math.floor(a / 10) * 10, u = a % 10;
+    return {
+      text: "Multiplica. Si te cuesta, pide una pista.", eq: `${a} × ${b} = ?`, ans: String(a * b),
+      opts: near(a * b, 0, 500, [-b, b, -10, 10, 1, -1]), say: `¿Cuánto es ${a} por ${b}?`,
+      tip: `Separa ${a} en ${d} + ${u}: ${d} × ${b} = ${d * b} y ${u} × ${b} = ${u * b}. Súmalos.`,
+      tipSay: `Separa ${a} en ${d} más ${u}. Multiplica cada parte por ${b} y súmalas.`,
+    };
+  },
   fracciones() {
     const d = rnd(2, 8), n = rnd(1, d - 1), f = (x: number, y: number) => `${x}/${y}`, s = new Set([f(n, d)]);
     [f(d - n, d), f(n, d + 1), f(n + 1, d), f(n, d - 1), f(1, d + 2)].forEach((x) => {
@@ -290,46 +402,105 @@ const PRI: Record<string, () => Question> = {
   },
 };
 
-export type SectionId = "pre" | "pri";
+/* ---------------- Las tablas ---------------- */
+const dots = (a: number, b: number) => (
+  <div className="dotgrid" style={{ gridTemplateColumns: `repeat(${b},auto)` }}>{Array.from({ length: a * b }, (_, i) => <i key={i} />)}</div>
+);
+
+/** Preguntas de una tabla: directas, con el número que falta o contando de n en n. */
+function tabla(n: number, mixed = false): () => Question {
+  return () => {
+    const t = mixed ? rnd(2, 10) : n, b = rnd(1, 10), c = t * b, k = Math.random();
+    if (!mixed && t > 1 && k < 0.2) {
+      const s = rnd(1, 6), seq = [s, s + 1, s + 2].map((x) => x * t), a = (s + 3) * t;
+      return {
+        text: `Tabla del ${t}: ¿qué número sigue?`, vis: <div className="seq">{seq.map((v) => <span key={v}>{v}</span>)}<span className="qm">?</span></div>,
+        ans: String(a), opts: near(a, 0, 100, [-t, t, 1, -1, 2]), say: `${seq.join(", ")}... ¿qué número sigue?`,
+        tip: `En la tabla del ${t} se suma ${t} cada vez.`, tipSay: `En la tabla del ${t}, se suma ${t} cada vez.`,
+      };
+    }
+    if (k < 0.4) {
+      return {
+        text: "¿Qué número falta?", eq: `${t} × ? = ${c}`, ans: String(b), opts: near(b, 1, 10, [-1, 1, 2, -2]), hid: dots(t, b),
+        say: `¿Qué número falta? ${t} por qué número da ${c}?`, tip: `Cuenta de ${t} en ${t} hasta llegar a ${c}.`,
+      };
+    }
+    return {
+      text: mixed ? "Todas las tablas" : `Tabla del ${t}`, eq: `${t} × ${b} = ?`, ans: String(c),
+      opts: near(c, 0, 100, [-t, t, -1, 1, b, -b]), hid: dots(t, b), say: `¿Cuánto es ${t} por ${b}?`,
+      tip: `Cuenta de ${t} en ${t}, ${b} ${b === 1 ? "vez" : "veces"}.`,
+    };
+  };
+}
+
+/** Orden de las tablas: primero las fáciles. */
+export const TABLE_ORDER = [1, 2, 5, 10, 3, 4, 6, 7, 8, 9];
+const TAB: Record<string, () => Question> = Object.fromEntries([
+  ...TABLE_ORDER.map((n) => [`t${n}`, tabla(n)] as const),
+  ["tmix", tabla(0, true)] as const,
+]);
+
+export type SectionId = "pre" | "pri" | "tab";
 
 export const SECTIONS: Record<SectionId, Section> = {
   pre: {
     name: "Preescolar", title: "Bahía de los peques", N: 5, gen: PRE,
     topics: [
-      { id: "contar5", name: "Contar", sub: "Del 1 al 5" },
+      { id: "contar5", name: "Contar", sub: "Del 1 al 5", band: "3 años" },
       { id: "colores", name: "Colores", sub: "Rojo, azul, verde..." },
+      { id: "igualColor", name: "Pareja de colores", sub: "Mismo color" },
       { id: "vocales", name: "Las vocales", sub: "A, E, I, O, U" },
       { id: "mas", name: "¿Dónde hay más?", sub: "Más y menos" },
+      { id: "tamanos", name: "Grande y pequeño", sub: "Tamaños" },
+      { id: "formas", name: "Formas", sub: "Círculo, cuadrado...", band: "4 años" },
+      { id: "colorForma", name: "Figuras de colores", sub: "Busca el color" },
+      { id: "sombras", name: "Sombras", sub: "¿De quién es?" },
       { id: "inicial", name: "¿Con qué vocal?", sub: "Primera letra" },
       { id: "numero", name: "Los números", sub: "Del 1 al 9" },
       { id: "palmadas", name: "Palmadas", sub: "Contar sílabas" },
-      { id: "formas", name: "Formas", sub: "Círculo, cuadrado..." },
       { id: "despues", name: "¿Qué sigue?", sub: "Número siguiente" },
-      { id: "silabas", name: "Sílabas", sub: "ma, pa, sa..." },
-      { id: "tamanos", name: "Grande y pequeño", sub: "Tamaños" },
-      { id: "juntos", name: "Juntar", sub: "Primeras sumas" },
-      { id: "silaba1", name: "¿Con qué sílaba?", sub: "Primera sílaba" },
       { id: "patron", name: "Patrones", sub: "¿Qué color sigue?" },
+      { id: "mezclas", name: "Mezclar colores", sub: "Pinturas", band: "5 años" },
+      { id: "colorYForma", name: "Color y forma", sub: "Las dos a la vez" },
+      { id: "lados", name: "¿Cuántos lados?", sub: "Contar lados" },
+      { id: "silabas", name: "Sílabas", sub: "ma, pa, sa..." },
+      { id: "silaba1", name: "¿Con qué sílaba?", sub: "Primera sílaba" },
+      { id: "juntos", name: "Juntar", sub: "Primeras sumas" },
       { id: "contar", name: "Contar más", sub: "Del 1 al 10" },
     ],
   },
   pri: {
     name: "Primaria", title: "Archipiélago de primaria", N: 8, gen: PRI,
     topics: [
-      { id: "sumas", name: "Sumas", sub: "Hasta 10 · 6 años" },
-      { id: "restas", name: "Restas", sub: "Hasta 10 · 6 años" },
-      { id: "comparar", name: "Mayor o menor", sub: "Hasta 20 · 6 años" },
-      { id: "pares", name: "Par o impar", sub: "Parejas · 6-7 años" },
-      { id: "series", name: "Series", sub: "¿Qué sigue? · 7 años" },
-      { id: "decenas", name: "Decenas", sub: "Decenas y unidades · 7 años" },
-      { id: "sumas20", name: "Gran suma", sub: "Hasta 20 · 7 años" },
-      { id: "reloj", name: "El reloj", sub: "En punto y media · 7-8 años" },
-      { id: "cien", name: "Hasta 100", sub: "Sumas y restas · 8 años" },
-      { id: "tablas", name: "Tablas", sub: "Multiplicar · 8-9 años" },
-      { id: "division", name: "División", sub: "Repartir · 9-10 años" },
-      { id: "problemas", name: "Problemas", sub: "Con palabras · 9-10 años" },
-      { id: "fracciones", name: "Fracciones", sub: "Partes · 10-11 años" },
-      { id: "area", name: "Área y perímetro", sub: "Rectángulos · 10-11 años" },
+      { id: "sumas", name: "Sumas", sub: "Hasta 10", band: "6 y 7 años · 1.º y 2.º" },
+      { id: "restas", name: "Restas", sub: "Hasta 10" },
+      { id: "comparar", name: "Mayor o menor", sub: "Hasta 20" },
+      { id: "pares", name: "Par o impar", sub: "Parejas" },
+      { id: "series", name: "Series", sub: "¿Qué sigue?" },
+      { id: "decenas", name: "Decenas", sub: "Decenas y unidades" },
+      { id: "sumas20", name: "Gran suma", sub: "Hasta 20" },
+      { id: "reloj", name: "El reloj", sub: "En punto y media" },
+      { id: "grupos", name: "Grupos iguales", sub: "Primeras multiplicaciones" },
+      { id: "cien", name: "Hasta 100", sub: "Sumas y restas", band: "8 y 9 años · 3.º y 4.º" },
+      { id: "tablas", name: "Tablas", sub: "Multiplicar" },
+      { id: "faltante", name: "¿Qué número falta?", sub: "Multiplicar al revés" },
+      { id: "multiProblemas", name: "Problemas de multiplicar", sub: "Con palabras" },
+      { id: "division", name: "División", sub: "Repartir" },
+      { id: "problemas", name: "Problemas", sub: "Suma, resta y más" },
+      { id: "por10", name: "Por 10 y por 100", sub: "Agrega ceros", band: "10 y 11 años · 5.º y 6.º" },
+      { id: "multiGrande", name: "Multiplicar grande", sub: "Dos cifras" },
+      { id: "fracciones", name: "Fracciones", sub: "Partes" },
+      { id: "area", name: "Área y perímetro", sub: "Rectángulos" },
+    ],
+  },
+  tab: {
+    name: "Las tablas", title: "Faro de las tablas", N: 10, gen: TAB, free: true,
+    topics: [
+      ...TABLE_ORDER.map((n, i): Topic => ({
+        id: `t${n}`, name: `Tabla del ${n}`, sub: `${n} × 1 … ${n} × 10`,
+        band: i === 0 ? "Para empezar · 7 y 8 años" : i === 4 ? "Las de en medio · 8 y 9 años" : i === 7 ? "Las más difíciles · 9 a 11 años" : undefined,
+      })),
+      { id: "tmix", name: "Todas mezcladas", sub: "Del 2 al 10" },
     ],
   },
 };

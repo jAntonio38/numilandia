@@ -14,6 +14,11 @@ export function allUtterances(times = 4000): Set<string> {
       }
     }
   }
+  // Repaso de las tablas (components/Learn.tsx)
+  for (let n = 1; n <= 10; n++) {
+    out.add(`La tabla del ${n}.`);
+    for (let b = 1; b <= 10; b++) out.add(`${n} × ${b} = ${n * b}.`);
+  }
   for (const title of ["¡Perfecto!", "¡Muy bien!", "¡Isla superada!"])
     for (const s of [1, 2, 3]) out.add(`${title} Ganaste ${s} ${s === 1 ? "estrella" : "estrellas"}.`);
   return out;

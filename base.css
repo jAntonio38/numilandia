@@ -59,7 +59,7 @@ main { max-width: 1100px; margin: 0 auto;
 .sec h3 { margin: 0; font-size: clamp(28px, 5vw, 40px); line-height: 1.05; }
 .sec p { margin: 6px 0 0; font: 600 16px/1.4 Nunito, sans-serif; color: var(--mute); }
 .sec .age { display: inline-block; margin-top: 10px; padding: 2px 12px; border-radius: 999px; color: #fff; font-size: 17px; }
-.sec.pre .age { background: var(--coral); } .sec.pri .age { background: var(--sea); }
+.sec.pre .age { background: var(--coral); } .sec.pri .age { background: var(--sea); } .sec.tab .age { background: #8b5cf6; }
 
 /* mapa */
 .mhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: #fff; margin-bottom: 12px; }
@@ -75,6 +75,8 @@ svg.map { display: block; width: 100%; height: auto; border-radius: 24px; }
 .list button span { font: 600 15px Nunito, sans-serif; color: var(--mute); }
 .list button i { font-style: normal; color: var(--gold); letter-spacing: 2px; }
 .list button[aria-disabled="true"] { opacity: .6; }
+.list .band { grid-column: 1 / -1; margin: 10px 0 0; color: #fff; font-size: 22px; line-height: 1.1; }
+.list .band:first-child { margin-top: 0; }
 
 /* familias */
 .parents { background: var(--card); border-radius: 20px; margin-top: 18px; padding: 4px 20px; }
@@ -147,6 +149,11 @@ svg.map { display: block; width: 100%; height: auto; border-radius: 24px; }
 .pairs { display: grid; gap: 8px 6px; padding: 10px; background: var(--line); border-radius: 12px; }
 .pairs i { width: clamp(16px, 4vw, 24px); aspect-ratio: 1; border-radius: 50%; background: var(--pink); }
 .rect { height: auto; max-width: 100%; }
+.big1 { display: inline-grid; width: clamp(90px, 26vw, 140px); }
+.big1 svg { width: 100%; height: auto; display: block; }
+.sombra svg { filter: drop-shadow(0 6px 0 rgba(0,0,0,.15)); }
+.grupos { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.grupos > span { padding: 6px; border-radius: 16px; border: 3px dashed var(--line); }
 .dotgrid { display: grid; gap: 6px; padding: 10px; background: var(--line); border-radius: 12px; }
 .dotgrid i { width: clamp(14px, 3.4vw, 20px); aspect-ratio: 1; border-radius: 50%; background: var(--orange); }
 .eq { font: 800 clamp(40px, 9vw, 60px)/1.1 "Baloo 2", sans-serif; text-align: center; margin: 6px 0 14px; }
@@ -234,3 +241,20 @@ svg.map { display: block; width: 100%; height: auto; border-radius: 24px; }
 @media (prefers-reduced-motion: reduce) {
   .sec svg *, .numi-eyes { animation: none !important; }
 }
+
+/* repaso de una tabla */
+.learn-card { background: var(--card); border-radius: 24px; padding: 16px clamp(14px, 4vw, 24px) 20px; }
+.learn-tip { margin: 0 0 12px; color: var(--mute); font-weight: 700; }
+.ttable { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ttable li { display: grid; grid-template-columns: 4.4em .8em 2.2em 1fr; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 14px; background: color-mix(in srgb, var(--sea2) 22%, transparent);
+  font: 800 clamp(20px, 5vw, 26px) "Baloo 2", sans-serif; }
+.ttable li:nth-child(even) { background: color-mix(in srgb, var(--sea2) 10%, transparent); }
+.ttable .tt-eq { color: var(--mute); text-align: center; }
+.ttable b { color: var(--coral); text-align: end; }
+.tt-dots { display: flex; flex-wrap: wrap; gap: 3px; }
+.tt-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); opacity: .8; }
+.learn-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.learn-btns button { flex: 1 1 200px; min-height: 60px; font-size: 22px; }
+.learn-listen { background: var(--line); }
+.learn-go { background: var(--coral); color: #fff; box-shadow: 0 6px 0 rgba(0,0,0,.18); }

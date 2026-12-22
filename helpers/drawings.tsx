@@ -107,7 +107,19 @@ export const SH: Record<string, [string, string]> = {
   triangulo: ["el triángulo", '<path d="M50 8 L94 88 H6Z" stroke-linejoin="round"/>'],
   estrella: ["la estrella", '<polygon points="50,4 62,36 96,36 69,57 79,92 50,72 21,92 31,57 4,36 38,36"/>'],
   corazon: ["el corazón", '<path d="M50 90 C10 62 4 40 14 24 C26 6 46 12 50 28 C54 12 74 6 86 24 C96 40 90 62 50 90Z"/>'],
+  rectangulo: ["el rectángulo", '<rect x="4" y="26" width="92" height="48" rx="4"/>'],
+  ovalo: ["el óvalo", '<ellipse cx="50" cy="50" rx="44" ry="30"/>'],
+  rombo: ["el rombo", '<path d="M50 4 L92 50 L50 96 L8 50Z" stroke-linejoin="round"/>'],
+  pentagono: ["el pentágono", '<path d="M50 6 L94 38 L77 90 H23 L6 38Z" stroke-linejoin="round"/>'],
+  hexagono: ["el hexágono", '<path d="M28 10 H72 L94 50 L72 90 H28 L6 50Z" stroke-linejoin="round"/>'],
 };
+
+/** Formas para los más pequeños (sin pentágono ni hexágono). */
+export const FORMAS = ["circulo", "cuadrado", "triangulo", "estrella", "corazon", "rectangulo", "ovalo", "rombo"];
+/** Lados de cada forma con lados rectos. */
+export const LADOS: Record<string, number> = { triangulo: 3, cuadrado: 4, rectangulo: 4, rombo: 4, pentagono: 5, hexagono: 6 };
+/** Formas que se nombran en femenino ("la estrella roja"). */
+export const FEM = new Set(["estrella"]);
 
 export function Shape({ k, c }: { k: string; c: string }) {
   return (
@@ -117,7 +129,12 @@ export function Shape({ k, c }: { k: string; c: string }) {
   );
 }
 
-export const COL: Record<string, string> = { rojo: "#e8412c", azul: "#2c7be5", amarillo: "#ffc21a", verde: "#2fa865", rosa: "#ff7aa8" };
+export const COL: Record<string, string> = {
+  rojo: "#e8412c", azul: "#2c7be5", amarillo: "#ffc21a", verde: "#2fa865", rosa: "#ff7aa8",
+  naranja: "#ff8a3d", morado: "#8b5cf6", "café": "#8b5a2b",
+};
+/** El color concuerda con la forma: rojo/roja, amarillo/amarilla, morado/morada. */
+export const colorDe = (c: string, fem: boolean) => (fem && /o$/.test(c) ? c.replace(/o$/, "a") : c);
 
 export function Ball({ c }: { c: string }) {
   return (
