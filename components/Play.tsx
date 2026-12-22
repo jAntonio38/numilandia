@@ -32,7 +32,8 @@ interface Props {
 /** Una pregunta: dibujo, operación, botones de respuesta y Numi que habla. */
 export function Play(p: Props) {
   const { run: r, run: { q } } = p;
-  const vis = q.vis ?? (r.hint ? q.hid : null);
+  // Con la pista, el dibujo de ayuda sustituye al normal (por ejemplo, el rectángulo con cuadritos).
+  const vis = r.hint && q.hid ? q.hid : (q.vis ?? null);
   return (
     <section className="play">
       <div className="top">

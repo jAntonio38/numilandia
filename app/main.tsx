@@ -10,9 +10,11 @@ import "@fontsource/andika/latin-700.css";
 import "../base.css";
 import App from "./App";
 import { installNativeShell } from "./nativeShell";
+import { preloadVoice } from "./voice";
 
 // En Android: botón "atrás" y color de la barra de estado.
 installNativeShell();
+preloadVoice();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

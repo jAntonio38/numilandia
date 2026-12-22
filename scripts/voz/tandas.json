@@ -1,0 +1,1377 @@
+[
+ {
+  "text": "¡Muy bien!\n¡Genial!\n¡Lo lograste!\n¡Eso es!\n¡Bravo!\nCasi…\n¡Perfecto!\n¡Isla superada!\nGanaste una estrella.\nGanaste dos estrellas.\nGanaste tres estrellas.\n¿Cuántos peces hay? Cuenta con el dedo.\n¿Cuántas estrellas de mar hay? Cuenta con el dedo.\nToca cada pez y cuenta: uno, dos, tres…\nToca cada estrella y cuenta: uno, dos, tres…\n¿Dónde hay más peces? Toca el grupo que tiene más.\n¿Dónde hay menos peces? Toca el grupo que tiene menos.\nCuenta los dos grupos. ¿Cuál tiene más?\nCuenta los dos grupos. ¿Cuál tiene menos?\nToca la vocal A.\nToca la vocal E.\nToca la vocal I.\nToca la vocal O.\nToca la vocal U.\nBusca la vocal A.\nBusca la vocal E.\nBusca la vocal I.\nBusca la vocal O.\nBusca la vocal U.\nToca el color rojo.\nToca el color azul.\nToca el color amarillo.\nToca el color verde.\nToca el color rosa.\nBusca el color rojo.\nBusca el color azul.\nBusca el color amarillo.\nBusca el color verde.\nBusca el color rosa.\nToca el círculo.\nToca el cuadrado.\nToca el triángulo.\nToca la estrella.\nToca el corazón.",
+  "lines": [
+   {
+    "key": "muy bien",
+    "say": "¡Muy bien!"
+   },
+   {
+    "key": "genial",
+    "say": "¡Genial!"
+   },
+   {
+    "key": "lo lograste",
+    "say": "¡Lo lograste!"
+   },
+   {
+    "key": "eso es",
+    "say": "¡Eso es!"
+   },
+   {
+    "key": "bravo",
+    "say": "¡Bravo!"
+   },
+   {
+    "key": "casi",
+    "say": "Casi…"
+   },
+   {
+    "key": "perfecto",
+    "say": "¡Perfecto!"
+   },
+   {
+    "key": "isla superada",
+    "say": "¡Isla superada!"
+   },
+   {
+    "key": "ganaste uno estrella",
+    "say": "Ganaste una estrella."
+   },
+   {
+    "key": "ganaste dos estrellas",
+    "say": "Ganaste dos estrellas."
+   },
+   {
+    "key": "ganaste tres estrellas",
+    "say": "Ganaste tres estrellas."
+   },
+   {
+    "key": "cuantos peces hay cuenta con el dedo",
+    "say": "¿Cuántos peces hay? Cuenta con el dedo."
+   },
+   {
+    "key": "cuantas estrellas de mar hay cuenta con el dedo",
+    "say": "¿Cuántas estrellas de mar hay? Cuenta con el dedo."
+   },
+   {
+    "key": "toca cada pez y cuenta uno dos tres",
+    "say": "Toca cada pez y cuenta: uno, dos, tres…"
+   },
+   {
+    "key": "toca cada estrella y cuenta uno dos tres",
+    "say": "Toca cada estrella y cuenta: uno, dos, tres…"
+   },
+   {
+    "key": "donde hay mas peces toca el grupo que tiene mas",
+    "say": "¿Dónde hay más peces? Toca el grupo que tiene más."
+   },
+   {
+    "key": "donde hay menos peces toca el grupo que tiene menos",
+    "say": "¿Dónde hay menos peces? Toca el grupo que tiene menos."
+   },
+   {
+    "key": "cuenta los dos grupos cual tiene mas",
+    "say": "Cuenta los dos grupos. ¿Cuál tiene más?"
+   },
+   {
+    "key": "cuenta los dos grupos cual tiene menos",
+    "say": "Cuenta los dos grupos. ¿Cuál tiene menos?"
+   },
+   {
+    "key": "toca la vocal a",
+    "say": "Toca la vocal A."
+   },
+   {
+    "key": "toca la vocal e",
+    "say": "Toca la vocal E."
+   },
+   {
+    "key": "toca la vocal i",
+    "say": "Toca la vocal I."
+   },
+   {
+    "key": "toca la vocal o",
+    "say": "Toca la vocal O."
+   },
+   {
+    "key": "toca la vocal u",
+    "say": "Toca la vocal U."
+   },
+   {
+    "key": "busca la vocal a",
+    "say": "Busca la vocal A."
+   },
+   {
+    "key": "busca la vocal e",
+    "say": "Busca la vocal E."
+   },
+   {
+    "key": "busca la vocal i",
+    "say": "Busca la vocal I."
+   },
+   {
+    "key": "busca la vocal o",
+    "say": "Busca la vocal O."
+   },
+   {
+    "key": "busca la vocal u",
+    "say": "Busca la vocal U."
+   },
+   {
+    "key": "toca el color rojo",
+    "say": "Toca el color rojo."
+   },
+   {
+    "key": "toca el color azul",
+    "say": "Toca el color azul."
+   },
+   {
+    "key": "toca el color amarillo",
+    "say": "Toca el color amarillo."
+   },
+   {
+    "key": "toca el color verde",
+    "say": "Toca el color verde."
+   },
+   {
+    "key": "toca el color rosa",
+    "say": "Toca el color rosa."
+   },
+   {
+    "key": "busca el color rojo",
+    "say": "Busca el color rojo."
+   },
+   {
+    "key": "busca el color azul",
+    "say": "Busca el color azul."
+   },
+   {
+    "key": "busca el color amarillo",
+    "say": "Busca el color amarillo."
+   },
+   {
+    "key": "busca el color verde",
+    "say": "Busca el color verde."
+   },
+   {
+    "key": "busca el color rosa",
+    "say": "Busca el color rosa."
+   },
+   {
+    "key": "toca el circulo",
+    "say": "Toca el círculo."
+   },
+   {
+    "key": "toca el cuadrado",
+    "say": "Toca el cuadrado."
+   },
+   {
+    "key": "toca el triangulo",
+    "say": "Toca el triángulo."
+   },
+   {
+    "key": "toca la estrella",
+    "say": "Toca la estrella."
+   },
+   {
+    "key": "toca el corazon",
+    "say": "Toca el corazón."
+   }
+  ]
+ },
+ {
+  "text": "Busca el círculo.\nBusca el cuadrado.\nBusca el triángulo.\nBusca la estrella.\nBusca el corazón.\nToca el número uno.\nToca el número dos.\nToca el número tres.\nToca el número cuatro.\nToca el número cinco.\nToca el número seis.\nToca el número siete.\nToca el número ocho.\nToca el número nueve.\nBusca el número uno.\nBusca el número dos.\nBusca el número tres.\nBusca el número cuatro.\nBusca el número cinco.\nBusca el número seis.\nBusca el número siete.\nBusca el número ocho.\nBusca el número nueve.\nToca el pez más grande.\nToca el pez más pequeño.\nEl grande ocupa más sitio.\nEl pequeño es el más chiquito.\nDi los colores en voz alta y escucha cómo se repiten.\n¿Qué color sigue?\n¿Cuántas estrellas de mar hay?\nCuenta la fila de arriba y luego la de abajo.\nJunta los peces. ¿Cuántos hay en total?\nCuenta todos los peces: primero los de un lado y luego los del otro.\n¿Con qué vocal empieza?\n¿Con qué sílaba empieza?\n¿Cuántas palmadas tiene?\n¿Qué sílaba falta?\n¿Qué número va después del…",
+  "lines": [
+   {
+    "key": "busca el circulo",
+    "say": "Busca el círculo."
+   },
+   {
+    "key": "busca el cuadrado",
+    "say": "Busca el cuadrado."
+   },
+   {
+    "key": "busca el triangulo",
+    "say": "Busca el triángulo."
+   },
+   {
+    "key": "busca la estrella",
+    "say": "Busca la estrella."
+   },
+   {
+    "key": "busca el corazon",
+    "say": "Busca el corazón."
+   },
+   {
+    "key": "toca el numero uno",
+    "say": "Toca el número uno."
+   },
+   {
+    "key": "toca el numero dos",
+    "say": "Toca el número dos."
+   },
+   {
+    "key": "toca el numero tres",
+    "say": "Toca el número tres."
+   },
+   {
+    "key": "toca el numero cuatro",
+    "say": "Toca el número cuatro."
+   },
+   {
+    "key": "toca el numero cinco",
+    "say": "Toca el número cinco."
+   },
+   {
+    "key": "toca el numero seis",
+    "say": "Toca el número seis."
+   },
+   {
+    "key": "toca el numero siete",
+    "say": "Toca el número siete."
+   },
+   {
+    "key": "toca el numero ocho",
+    "say": "Toca el número ocho."
+   },
+   {
+    "key": "toca el numero nueve",
+    "say": "Toca el número nueve."
+   },
+   {
+    "key": "busca el numero uno",
+    "say": "Busca el número uno."
+   },
+   {
+    "key": "busca el numero dos",
+    "say": "Busca el número dos."
+   },
+   {
+    "key": "busca el numero tres",
+    "say": "Busca el número tres."
+   },
+   {
+    "key": "busca el numero cuatro",
+    "say": "Busca el número cuatro."
+   },
+   {
+    "key": "busca el numero cinco",
+    "say": "Busca el número cinco."
+   },
+   {
+    "key": "busca el numero seis",
+    "say": "Busca el número seis."
+   },
+   {
+    "key": "busca el numero siete",
+    "say": "Busca el número siete."
+   },
+   {
+    "key": "busca el numero ocho",
+    "say": "Busca el número ocho."
+   },
+   {
+    "key": "busca el numero nueve",
+    "say": "Busca el número nueve."
+   },
+   {
+    "key": "toca el pez mas grande",
+    "say": "Toca el pez más grande."
+   },
+   {
+    "key": "toca el pez mas pequeno",
+    "say": "Toca el pez más pequeño."
+   },
+   {
+    "key": "el grande ocupa mas sitio",
+    "say": "El grande ocupa más sitio."
+   },
+   {
+    "key": "el pequeno es el mas chiquito",
+    "say": "El pequeño es el más chiquito."
+   },
+   {
+    "key": "di los colores en voz alta y escucha como se repiten",
+    "say": "Di los colores en voz alta y escucha cómo se repiten."
+   },
+   {
+    "key": "que color sigue",
+    "say": "¿Qué color sigue?"
+   },
+   {
+    "key": "cuantas estrellas de mar hay",
+    "say": "¿Cuántas estrellas de mar hay?"
+   },
+   {
+    "key": "cuenta la fila de arriba y luego la de abajo",
+    "say": "Cuenta la fila de arriba y luego la de abajo."
+   },
+   {
+    "key": "junta los peces cuantos hay en total",
+    "say": "Junta los peces. ¿Cuántos hay en total?"
+   },
+   {
+    "key": "cuenta todos los peces primero los de un lado y luego los del otro",
+    "say": "Cuenta todos los peces: primero los de un lado y luego los del otro."
+   },
+   {
+    "key": "con que vocal empieza",
+    "say": "¿Con qué vocal empieza?"
+   },
+   {
+    "key": "con que silaba empieza",
+    "say": "¿Con qué sílaba empieza?"
+   },
+   {
+    "key": "cuantas palmadas tiene",
+    "say": "¿Cuántas palmadas tiene?"
+   },
+   {
+    "key": "que silaba falta",
+    "say": "¿Qué sílaba falta?"
+   },
+   {
+    "key": "que numero va despues del",
+    "say": "¿Qué número va después del…"
+   }
+  ]
+ },
+ {
+  "text": "Cuenta desde el uno hasta el…\n¿Qué número sigue?\nToca la sílaba…\nEscucha el principio:…\nDa una palmada en cada trozo:…\nLa eme…\nLa pe…\nLa ese…\nLa ele…\nLa te…\ncon la a:…\ncon la e:…\ncon la i:…\ncon la o:…\ncon la u:…\nCuenta solo las estrellas que se quedaron.\nEl pico del signo apunta al número más pequeño.\n¿Es par o impar?\nHaz parejas. Si no sobra ninguno, es par; si sobra uno, es impar.\nMira cuánto cambia de un número al siguiente.\n¿Cuántas decenas tiene?\n¿Cuántas unidades tiene?\n¿Qué hora marca el reloj?\nLa aguja corta marca la hora. Si la larga está en el doce, es en punto. Si está en el seis, es y media.\n¿Qué fracción de la barra está pintada?\nArriba, las pintadas.\n¿Cuál es el área del rectángulo?\n¿Cuál es el perímetro del rectángulo?\n¿Cuántas quedan?\n¿Cuántos quedan?\n¿Cuánto es…\nEmpieza en…\ny cuenta…\nestrellas y se fueron…\nes mayor, menor o igual que…\ndecenas y…\ndecena y…\nCompleta el diez primero:…\nson diez, y te quedan…\nPrimero las decenas:…\nLuego suma…\nLuego resta…",
+  "lines": [
+   {
+    "key": "cuenta desde el uno hasta el",
+    "say": "Cuenta desde el uno hasta el…"
+   },
+   {
+    "key": "que numero sigue",
+    "say": "¿Qué número sigue?"
+   },
+   {
+    "key": "toca la silaba",
+    "say": "Toca la sílaba…"
+   },
+   {
+    "key": "escucha el principio",
+    "say": "Escucha el principio:…"
+   },
+   {
+    "key": "da una palmada en cada trozo",
+    "say": "Da una palmada en cada trozo:…"
+   },
+   {
+    "key": "la m",
+    "say": "La eme…"
+   },
+   {
+    "key": "la p",
+    "say": "La pe…"
+   },
+   {
+    "key": "la s",
+    "say": "La ese…"
+   },
+   {
+    "key": "la l",
+    "say": "La ele…"
+   },
+   {
+    "key": "la t",
+    "say": "La te…"
+   },
+   {
+    "key": "con la a",
+    "say": "con la a:…"
+   },
+   {
+    "key": "con la e",
+    "say": "con la e:…"
+   },
+   {
+    "key": "con la i",
+    "say": "con la i:…"
+   },
+   {
+    "key": "con la o",
+    "say": "con la o:…"
+   },
+   {
+    "key": "con la u",
+    "say": "con la u:…"
+   },
+   {
+    "key": "cuenta solo las estrellas que se quedaron",
+    "say": "Cuenta solo las estrellas que se quedaron."
+   },
+   {
+    "key": "el pico del signo apunta al numero mas pequeno",
+    "say": "El pico del signo apunta al número más pequeño."
+   },
+   {
+    "key": "es par o impar",
+    "say": "¿Es par o impar?"
+   },
+   {
+    "key": "haz parejas si no sobra ninguno es par si sobra uno es impar",
+    "say": "Haz parejas. Si no sobra ninguno, es par; si sobra uno, es impar."
+   },
+   {
+    "key": "mira cuanto cambia de un numero al siguiente",
+    "say": "Mira cuánto cambia de un número al siguiente."
+   },
+   {
+    "key": "cuantas decenas tiene",
+    "say": "¿Cuántas decenas tiene?"
+   },
+   {
+    "key": "cuantas unidades tiene",
+    "say": "¿Cuántas unidades tiene?"
+   },
+   {
+    "key": "que hora marca el reloj",
+    "say": "¿Qué hora marca el reloj?"
+   },
+   {
+    "key": "la aguja corta marca la hora si la larga esta en el doce es en punto si esta en el seis es y media",
+    "say": "La aguja corta marca la hora. Si la larga está en el doce, es en punto. Si está en el seis, es y media."
+   },
+   {
+    "key": "que fraccion de la barra esta pintada",
+    "say": "¿Qué fracción de la barra está pintada?"
+   },
+   {
+    "key": "arriba las pintadas",
+    "say": "Arriba, las pintadas."
+   },
+   {
+    "key": "cual es el area del rectangulo",
+    "say": "¿Cuál es el área del rectángulo?"
+   },
+   {
+    "key": "cual es el perimetro del rectangulo",
+    "say": "¿Cuál es el perímetro del rectángulo?"
+   },
+   {
+    "key": "cuantas quedan",
+    "say": "¿Cuántas quedan?"
+   },
+   {
+    "key": "cuantos quedan",
+    "say": "¿Cuántos quedan?"
+   },
+   {
+    "key": "cuanto es",
+    "say": "¿Cuánto es…"
+   },
+   {
+    "key": "empieza en",
+    "say": "Empieza en…"
+   },
+   {
+    "key": "y cuenta",
+    "say": "y cuenta…"
+   },
+   {
+    "key": "estrellas y se fueron",
+    "say": "estrellas y se fueron…"
+   },
+   {
+    "key": "es mayor menor o igual que",
+    "say": "es mayor, menor o igual que…"
+   },
+   {
+    "key": "decenas y",
+    "say": "decenas y…"
+   },
+   {
+    "key": "decena y",
+    "say": "decena y…"
+   },
+   {
+    "key": "completa el diez primero",
+    "say": "Completa el diez primero:…"
+   },
+   {
+    "key": "son diez y te quedan",
+    "say": "son diez, y te quedan…"
+   },
+   {
+    "key": "primero las decenas",
+    "say": "Primero las decenas:…"
+   },
+   {
+    "key": "luego suma",
+    "say": "Luego suma…"
+   },
+   {
+    "key": "luego resta",
+    "say": "Luego resta…"
+   }
+  ]
+ },
+ {
+  "text": "hacia delante desde…\nhacia atrás desde…\nes sumar…\nPiensa: ¿qué número por…\nNumi tiene…\nconchas y encuentra…\nmás. ¿Cuántas tiene ahora?\nEn la playa hay…\ncangrejos y se esconden…\npeceras con…\npeces cada una. ¿Cuántos peces hay en total?\nNumi reparte…\nconchas entre…\namigos. ¿Cuántas le tocan a cada uno?\nJuntar es sumar:…\nQuitar es restar:…\nGrupos iguales: multiplica…\nRepartir es dividir:…\nAbajo van las partes totales:…\nMultiplica el largo por el ancho:…\nSuma los cuatro lados:…\ntreinta y…\ncuarenta y…\ncincuenta y…\nsesenta y…\nsetenta y…\nochenta y…\nnoventa y…\ndespacio:…\nrojo,\nazul,\namarillo,\nverde,\nrosa,\nabeja.\nárbol.\nelefante.\nestrella.\niglú.\nisla.\noso.\nola.\nuva.\nsol.\npez.\nluna.\ncasa.\nmesa.\npelota.\nmariposa.\na.\nbe.\nja.\nár.\nbol.\ne.\nle.\nfan.\nte.\nes.\ntre.\nlla.\ni.\nglú.\nis.\nla.\no.\nso.\nu.\nva.\nno.\nlu.\nna.\nca.\nsa.\nme.\npe.\nlo.\nta.\nma.\nri.\npo.\npa.\nmi.\nmo.\nmu.\npi.\npu.\nse.\nsi.\nsu.\nli.\nti.\nto.\ntu.\nmás…\nmenos…\npor…\nentre…\ny…\nson…\nda…\nveces.\nHabía…\nunidades.\nunidad.\nCuenta…\nHay…\ncero.\nuno.\ndos.\ntres.",
+  "lines": [
+   {
+    "key": "hacia delante desde",
+    "say": "hacia delante desde…"
+   },
+   {
+    "key": "hacia atras desde",
+    "say": "hacia atrás desde…"
+   },
+   {
+    "key": "es sumar",
+    "say": "es sumar…"
+   },
+   {
+    "key": "piensa que numero por",
+    "say": "Piensa: ¿qué número por…"
+   },
+   {
+    "key": "numi tiene",
+    "say": "Numi tiene…"
+   },
+   {
+    "key": "conchas y encuentra",
+    "say": "conchas y encuentra…"
+   },
+   {
+    "key": "mas cuantas tiene ahora",
+    "say": "más. ¿Cuántas tiene ahora?"
+   },
+   {
+    "key": "en la playa hay",
+    "say": "En la playa hay…"
+   },
+   {
+    "key": "cangrejos y se esconden",
+    "say": "cangrejos y se esconden…"
+   },
+   {
+    "key": "peceras con",
+    "say": "peceras con…"
+   },
+   {
+    "key": "peces cada una cuantos peces hay en total",
+    "say": "peces cada una. ¿Cuántos peces hay en total?"
+   },
+   {
+    "key": "numi reparte",
+    "say": "Numi reparte…"
+   },
+   {
+    "key": "conchas entre",
+    "say": "conchas entre…"
+   },
+   {
+    "key": "amigos cuantas le tocan a cada uno",
+    "say": "amigos. ¿Cuántas le tocan a cada uno?"
+   },
+   {
+    "key": "juntar es sumar",
+    "say": "Juntar es sumar:…"
+   },
+   {
+    "key": "quitar es restar",
+    "say": "Quitar es restar:…"
+   },
+   {
+    "key": "grupos iguales multiplica",
+    "say": "Grupos iguales: multiplica…"
+   },
+   {
+    "key": "repartir es dividir",
+    "say": "Repartir es dividir:…"
+   },
+   {
+    "key": "abajo van las partes totales",
+    "say": "Abajo van las partes totales:…"
+   },
+   {
+    "key": "multiplica el largo por el ancho",
+    "say": "Multiplica el largo por el ancho:…"
+   },
+   {
+    "key": "suma los cuatro lados",
+    "say": "Suma los cuatro lados:…"
+   },
+   {
+    "key": "treinta y",
+    "say": "treinta y…"
+   },
+   {
+    "key": "cuarenta y",
+    "say": "cuarenta y…"
+   },
+   {
+    "key": "cincuenta y",
+    "say": "cincuenta y…"
+   },
+   {
+    "key": "sesenta y",
+    "say": "sesenta y…"
+   },
+   {
+    "key": "setenta y",
+    "say": "setenta y…"
+   },
+   {
+    "key": "ochenta y",
+    "say": "ochenta y…"
+   },
+   {
+    "key": "noventa y",
+    "say": "noventa y…"
+   },
+   {
+    "key": "despacio",
+    "say": "despacio:…"
+   },
+   {
+    "key": "rojo",
+    "say": "rojo,"
+   },
+   {
+    "key": "azul",
+    "say": "azul,"
+   },
+   {
+    "key": "amarillo",
+    "say": "amarillo,"
+   },
+   {
+    "key": "verde",
+    "say": "verde,"
+   },
+   {
+    "key": "rosa",
+    "say": "rosa,"
+   },
+   {
+    "key": "abeja",
+    "say": "abeja."
+   },
+   {
+    "key": "arbol",
+    "say": "árbol."
+   },
+   {
+    "key": "elefante",
+    "say": "elefante."
+   },
+   {
+    "key": "estrella",
+    "say": "estrella."
+   },
+   {
+    "key": "iglu",
+    "say": "iglú."
+   },
+   {
+    "key": "isla",
+    "say": "isla."
+   },
+   {
+    "key": "oso",
+    "say": "oso."
+   },
+   {
+    "key": "ola",
+    "say": "ola."
+   },
+   {
+    "key": "uva",
+    "say": "uva."
+   },
+   {
+    "key": "sol",
+    "say": "sol."
+   },
+   {
+    "key": "pez",
+    "say": "pez."
+   },
+   {
+    "key": "luna",
+    "say": "luna."
+   },
+   {
+    "key": "casa",
+    "say": "casa."
+   },
+   {
+    "key": "mesa",
+    "say": "mesa."
+   },
+   {
+    "key": "pelota",
+    "say": "pelota."
+   },
+   {
+    "key": "mariposa",
+    "say": "mariposa."
+   },
+   {
+    "key": "a",
+    "say": "a."
+   },
+   {
+    "key": "be",
+    "say": "be."
+   },
+   {
+    "key": "ja",
+    "say": "ja."
+   },
+   {
+    "key": "ar",
+    "say": "ár."
+   },
+   {
+    "key": "bol",
+    "say": "bol."
+   },
+   {
+    "key": "e",
+    "say": "e."
+   },
+   {
+    "key": "le",
+    "say": "le."
+   },
+   {
+    "key": "fan",
+    "say": "fan."
+   },
+   {
+    "key": "te",
+    "say": "te."
+   },
+   {
+    "key": "es",
+    "say": "es."
+   },
+   {
+    "key": "tre",
+    "say": "tre."
+   },
+   {
+    "key": "lla",
+    "say": "lla."
+   },
+   {
+    "key": "i",
+    "say": "i."
+   },
+   {
+    "key": "glu",
+    "say": "glú."
+   },
+   {
+    "key": "is",
+    "say": "is."
+   },
+   {
+    "key": "la",
+    "say": "la."
+   },
+   {
+    "key": "o",
+    "say": "o."
+   },
+   {
+    "key": "so",
+    "say": "so."
+   },
+   {
+    "key": "u",
+    "say": "u."
+   },
+   {
+    "key": "va",
+    "say": "va."
+   },
+   {
+    "key": "no",
+    "say": "no."
+   },
+   {
+    "key": "lu",
+    "say": "lu."
+   },
+   {
+    "key": "na",
+    "say": "na."
+   },
+   {
+    "key": "ca",
+    "say": "ca."
+   },
+   {
+    "key": "sa",
+    "say": "sa."
+   },
+   {
+    "key": "me",
+    "say": "me."
+   },
+   {
+    "key": "pe",
+    "say": "pe."
+   },
+   {
+    "key": "lo",
+    "say": "lo."
+   },
+   {
+    "key": "ta",
+    "say": "ta."
+   },
+   {
+    "key": "ma",
+    "say": "ma."
+   },
+   {
+    "key": "ri",
+    "say": "ri."
+   },
+   {
+    "key": "po",
+    "say": "po."
+   },
+   {
+    "key": "pa",
+    "say": "pa."
+   },
+   {
+    "key": "mi",
+    "say": "mi."
+   },
+   {
+    "key": "mo",
+    "say": "mo."
+   },
+   {
+    "key": "mu",
+    "say": "mu."
+   },
+   {
+    "key": "pi",
+    "say": "pi."
+   },
+   {
+    "key": "pu",
+    "say": "pu."
+   },
+   {
+    "key": "se",
+    "say": "se."
+   },
+   {
+    "key": "si",
+    "say": "si."
+   },
+   {
+    "key": "su",
+    "say": "su."
+   },
+   {
+    "key": "li",
+    "say": "li."
+   },
+   {
+    "key": "ti",
+    "say": "ti."
+   },
+   {
+    "key": "to",
+    "say": "to."
+   },
+   {
+    "key": "tu",
+    "say": "tu."
+   },
+   {
+    "key": "mas",
+    "say": "más…"
+   },
+   {
+    "key": "menos",
+    "say": "menos…"
+   },
+   {
+    "key": "por",
+    "say": "por…"
+   },
+   {
+    "key": "entre",
+    "say": "entre…"
+   },
+   {
+    "key": "y",
+    "say": "y…"
+   },
+   {
+    "key": "son",
+    "say": "son…"
+   },
+   {
+    "key": "da",
+    "say": "da…"
+   },
+   {
+    "key": "veces",
+    "say": "veces."
+   },
+   {
+    "key": "habia",
+    "say": "Había…"
+   },
+   {
+    "key": "unidades",
+    "say": "unidades."
+   },
+   {
+    "key": "unidad",
+    "say": "unidad."
+   },
+   {
+    "key": "cuenta",
+    "say": "Cuenta…"
+   },
+   {
+    "key": "hay",
+    "say": "Hay…"
+   },
+   {
+    "key": "cero",
+    "say": "cero."
+   },
+   {
+    "key": "uno",
+    "say": "uno."
+   },
+   {
+    "key": "dos",
+    "say": "dos."
+   },
+   {
+    "key": "tres",
+    "say": "tres."
+   }
+  ]
+ },
+ {
+  "text": "cuatro.\ncinco.\nseis.\nsiete.\nocho.\nnueve.\ndiez.\nonce.\ndoce.\ntrece.\ncatorce.\nquince.\ndieciséis.\ndiecisiete.\ndieciocho.\ndiecinueve.\nveinte.\nveintiuno.\nveintidós.\nveintitrés.\nveinticuatro.\nveinticinco.\nveintiséis.\nveintisiete.\nveintiocho.\nveintinueve.\ntreinta.\ncuarenta.\ncincuenta.\nsesenta.\nsetenta.\nochenta.\nnoventa.\ncien.",
+  "lines": [
+   {
+    "key": "cuatro",
+    "say": "cuatro."
+   },
+   {
+    "key": "cinco",
+    "say": "cinco."
+   },
+   {
+    "key": "seis",
+    "say": "seis."
+   },
+   {
+    "key": "siete",
+    "say": "siete."
+   },
+   {
+    "key": "ocho",
+    "say": "ocho."
+   },
+   {
+    "key": "nueve",
+    "say": "nueve."
+   },
+   {
+    "key": "diez",
+    "say": "diez."
+   },
+   {
+    "key": "once",
+    "say": "once."
+   },
+   {
+    "key": "doce",
+    "say": "doce."
+   },
+   {
+    "key": "trece",
+    "say": "trece."
+   },
+   {
+    "key": "catorce",
+    "say": "catorce."
+   },
+   {
+    "key": "quince",
+    "say": "quince."
+   },
+   {
+    "key": "dieciseis",
+    "say": "dieciséis."
+   },
+   {
+    "key": "diecisiete",
+    "say": "diecisiete."
+   },
+   {
+    "key": "dieciocho",
+    "say": "dieciocho."
+   },
+   {
+    "key": "diecinueve",
+    "say": "diecinueve."
+   },
+   {
+    "key": "veinte",
+    "say": "veinte."
+   },
+   {
+    "key": "veintiuno",
+    "say": "veintiuno."
+   },
+   {
+    "key": "veintidos",
+    "say": "veintidós."
+   },
+   {
+    "key": "veintitres",
+    "say": "veintitrés."
+   },
+   {
+    "key": "veinticuatro",
+    "say": "veinticuatro."
+   },
+   {
+    "key": "veinticinco",
+    "say": "veinticinco."
+   },
+   {
+    "key": "veintiseis",
+    "say": "veintiséis."
+   },
+   {
+    "key": "veintisiete",
+    "say": "veintisiete."
+   },
+   {
+    "key": "veintiocho",
+    "say": "veintiocho."
+   },
+   {
+    "key": "veintinueve",
+    "say": "veintinueve."
+   },
+   {
+    "key": "treinta",
+    "say": "treinta."
+   },
+   {
+    "key": "cuarenta",
+    "say": "cuarenta."
+   },
+   {
+    "key": "cincuenta",
+    "say": "cincuenta."
+   },
+   {
+    "key": "sesenta",
+    "say": "sesenta."
+   },
+   {
+    "key": "setenta",
+    "say": "setenta."
+   },
+   {
+    "key": "ochenta",
+    "say": "ochenta."
+   },
+   {
+    "key": "noventa",
+    "say": "noventa."
+   },
+   {
+    "key": "cien",
+    "say": "cien."
+   }
+  ]
+ },
+ {
+  "text": "peces cada una. ¿Cuántos peces hay en total?\ndespacio:…\ntreinta y uno.\ntreinta y dos.\ntreinta y tres.\ntreinta y cuatro.\ntreinta y cinco.\ntreinta y seis.\ntreinta y siete.\ntreinta y ocho.\ntreinta y nueve.\ncuarenta y uno.\ncuarenta y dos.\ncuarenta y tres.\ncuarenta y cuatro.\ncuarenta y cinco.\ncuarenta y seis.\ncuarenta y siete.\ncuarenta y ocho.\ncuarenta y nueve.\ncincuenta y uno.\ncincuenta y dos.\ncincuenta y tres.\ncincuenta y cuatro.\ncincuenta y cinco.\ncincuenta y seis.\ncincuenta y siete.\ncincuenta y ocho.\ncincuenta y nueve.\nsesenta y uno.\nsesenta y dos.\nsesenta y tres.\nsesenta y cuatro.",
+  "lines": [
+   {
+    "key": "peces cada una cuantos peces hay en total",
+    "say": "peces cada una. ¿Cuántos peces hay en total?"
+   },
+   {
+    "key": "despacio",
+    "say": "despacio:…"
+   },
+   {
+    "key": "treinta y uno",
+    "say": "treinta y uno."
+   },
+   {
+    "key": "treinta y dos",
+    "say": "treinta y dos."
+   },
+   {
+    "key": "treinta y tres",
+    "say": "treinta y tres."
+   },
+   {
+    "key": "treinta y cuatro",
+    "say": "treinta y cuatro."
+   },
+   {
+    "key": "treinta y cinco",
+    "say": "treinta y cinco."
+   },
+   {
+    "key": "treinta y seis",
+    "say": "treinta y seis."
+   },
+   {
+    "key": "treinta y siete",
+    "say": "treinta y siete."
+   },
+   {
+    "key": "treinta y ocho",
+    "say": "treinta y ocho."
+   },
+   {
+    "key": "treinta y nueve",
+    "say": "treinta y nueve."
+   },
+   {
+    "key": "cuarenta y uno",
+    "say": "cuarenta y uno."
+   },
+   {
+    "key": "cuarenta y dos",
+    "say": "cuarenta y dos."
+   },
+   {
+    "key": "cuarenta y tres",
+    "say": "cuarenta y tres."
+   },
+   {
+    "key": "cuarenta y cuatro",
+    "say": "cuarenta y cuatro."
+   },
+   {
+    "key": "cuarenta y cinco",
+    "say": "cuarenta y cinco."
+   },
+   {
+    "key": "cuarenta y seis",
+    "say": "cuarenta y seis."
+   },
+   {
+    "key": "cuarenta y siete",
+    "say": "cuarenta y siete."
+   },
+   {
+    "key": "cuarenta y ocho",
+    "say": "cuarenta y ocho."
+   },
+   {
+    "key": "cuarenta y nueve",
+    "say": "cuarenta y nueve."
+   },
+   {
+    "key": "cincuenta y uno",
+    "say": "cincuenta y uno."
+   },
+   {
+    "key": "cincuenta y dos",
+    "say": "cincuenta y dos."
+   },
+   {
+    "key": "cincuenta y tres",
+    "say": "cincuenta y tres."
+   },
+   {
+    "key": "cincuenta y cuatro",
+    "say": "cincuenta y cuatro."
+   },
+   {
+    "key": "cincuenta y cinco",
+    "say": "cincuenta y cinco."
+   },
+   {
+    "key": "cincuenta y seis",
+    "say": "cincuenta y seis."
+   },
+   {
+    "key": "cincuenta y siete",
+    "say": "cincuenta y siete."
+   },
+   {
+    "key": "cincuenta y ocho",
+    "say": "cincuenta y ocho."
+   },
+   {
+    "key": "cincuenta y nueve",
+    "say": "cincuenta y nueve."
+   },
+   {
+    "key": "sesenta y uno",
+    "say": "sesenta y uno."
+   },
+   {
+    "key": "sesenta y dos",
+    "say": "sesenta y dos."
+   },
+   {
+    "key": "sesenta y tres",
+    "say": "sesenta y tres."
+   },
+   {
+    "key": "sesenta y cuatro",
+    "say": "sesenta y cuatro."
+   }
+  ]
+ },
+ {
+  "text": "sesenta y cinco.\nsesenta y seis.\nsesenta y siete.\nsesenta y ocho.\nsesenta y nueve.\nsetenta y uno.\nsetenta y dos.\nsetenta y tres.\nsetenta y cuatro.\nsetenta y cinco.\nsetenta y seis.\nsetenta y siete.\nsetenta y ocho.\nsetenta y nueve.\nochenta y uno.\nochenta y dos.\nochenta y tres.\nochenta y cuatro.\nochenta y cinco.\nochenta y seis.\nochenta y siete.\nochenta y ocho.\nochenta y nueve.\nnoventa y uno.\nnoventa y dos.\nnoventa y tres.\nnoventa y cuatro.\nnoventa y cinco.\nnoventa y seis.\nnoventa y siete.\nnoventa y ocho.\nnoventa y nueve.",
+  "lines": [
+   {
+    "key": "sesenta y cinco",
+    "say": "sesenta y cinco."
+   },
+   {
+    "key": "sesenta y seis",
+    "say": "sesenta y seis."
+   },
+   {
+    "key": "sesenta y siete",
+    "say": "sesenta y siete."
+   },
+   {
+    "key": "sesenta y ocho",
+    "say": "sesenta y ocho."
+   },
+   {
+    "key": "sesenta y nueve",
+    "say": "sesenta y nueve."
+   },
+   {
+    "key": "setenta y uno",
+    "say": "setenta y uno."
+   },
+   {
+    "key": "setenta y dos",
+    "say": "setenta y dos."
+   },
+   {
+    "key": "setenta y tres",
+    "say": "setenta y tres."
+   },
+   {
+    "key": "setenta y cuatro",
+    "say": "setenta y cuatro."
+   },
+   {
+    "key": "setenta y cinco",
+    "say": "setenta y cinco."
+   },
+   {
+    "key": "setenta y seis",
+    "say": "setenta y seis."
+   },
+   {
+    "key": "setenta y siete",
+    "say": "setenta y siete."
+   },
+   {
+    "key": "setenta y ocho",
+    "say": "setenta y ocho."
+   },
+   {
+    "key": "setenta y nueve",
+    "say": "setenta y nueve."
+   },
+   {
+    "key": "ochenta y uno",
+    "say": "ochenta y uno."
+   },
+   {
+    "key": "ochenta y dos",
+    "say": "ochenta y dos."
+   },
+   {
+    "key": "ochenta y tres",
+    "say": "ochenta y tres."
+   },
+   {
+    "key": "ochenta y cuatro",
+    "say": "ochenta y cuatro."
+   },
+   {
+    "key": "ochenta y cinco",
+    "say": "ochenta y cinco."
+   },
+   {
+    "key": "ochenta y seis",
+    "say": "ochenta y seis."
+   },
+   {
+    "key": "ochenta y siete",
+    "say": "ochenta y siete."
+   },
+   {
+    "key": "ochenta y ocho",
+    "say": "ochenta y ocho."
+   },
+   {
+    "key": "ochenta y nueve",
+    "say": "ochenta y nueve."
+   },
+   {
+    "key": "noventa y uno",
+    "say": "noventa y uno."
+   },
+   {
+    "key": "noventa y dos",
+    "say": "noventa y dos."
+   },
+   {
+    "key": "noventa y tres",
+    "say": "noventa y tres."
+   },
+   {
+    "key": "noventa y cuatro",
+    "say": "noventa y cuatro."
+   },
+   {
+    "key": "noventa y cinco",
+    "say": "noventa y cinco."
+   },
+   {
+    "key": "noventa y seis",
+    "say": "noventa y seis."
+   },
+   {
+    "key": "noventa y siete",
+    "say": "noventa y siete."
+   },
+   {
+    "key": "noventa y ocho",
+    "say": "noventa y ocho."
+   },
+   {
+    "key": "noventa y nueve",
+    "say": "noventa y nueve."
+   }
+  ]
+ }
+]

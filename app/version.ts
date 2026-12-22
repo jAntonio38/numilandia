@@ -13,6 +13,17 @@ export interface Release {
 /** Novedades de cada versión, lo más nuevo arriba. El número es el de la compilación en GitHub. */
 export const CHANGELOG: Release[] = [
   {
+    version: "5",
+    date: "22 dic 2026",
+    notes: [
+      "Voz nueva, más dulce y natural: Ximena lee las preguntas, las pistas y los aplausos.",
+      "Pantalla de inicio animada: Numi rebota y parpadea, los peces nadan, el sol gira y hay burbujas y nubes.",
+      "Preescolar: 4 islas nuevas (Colores, ¿Qué sigue?, Juntar y Primera sílaba) y más variedad en las demás.",
+      "Primaria: 5 islas nuevas (Par o impar, Decenas, El reloj, Problemas y Área y perímetro).",
+      "Cada isla que ya tiene estrellas queda abierta para repetirla.",
+    ],
+  },
+  {
     version: "4",
     date: "21 dic 2026",
     notes: ["El enlace de descarga en GitHub ya se puede tocar (antes salía como texto)."],

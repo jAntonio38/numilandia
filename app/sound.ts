@@ -1,10 +1,16 @@
 // Sonidos cortos del juego, hechos con Web Audio (sin archivos de audio).
 let ctx: AudioContext | null = null;
 
+/** El mismo AudioContext para los sonidos y la voz grabada (se despierta con el primer toque). */
+export function audioCtx(): AudioContext {
+  ctx = ctx || new AudioContext();
+  if (ctx.state === "suspended") void ctx.resume();
+  return ctx;
+}
+
 function tone(f: number, d: number, t = 0, type: OscillatorType = "sine") {
   try {
-    ctx = ctx || new AudioContext();
-    if (ctx.state === "suspended") void ctx.resume();
+    const ctx = audioCtx();
     const o = ctx.createOscillator(), g = ctx.createGain(), s = ctx.currentTime + t;
     o.type = type;
     o.frequency.value = f;

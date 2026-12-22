@@ -42,7 +42,10 @@ export default function App() {
   const sec = secId ? SECTIONS[secId] : null;
   const pre = secId === "pre";
   const total = Object.values(prog.stars).reduce((a, b) => a + b, 0);
-  const unlocked = (i: number) => !!sec && (prog.open || i === 0 || (prog.stars[sec.topics[i - 1].id] || 0) > 0);
+  // Abierta si es la primera, si la anterior tiene estrellas o si ya se jugó (las islas nuevas
+  // que llegan con una actualización no vuelven a cerrar las que ya estaban ganadas).
+  const unlocked = (i: number) =>
+    !!sec && (prog.open || i === 0 || (prog.stars[sec.topics[i - 1].id] || 0) > 0 || (prog.stars[sec.topics[i].id] || 0) > 0);
 
   function stopAll() {
     window.clearTimeout(timer.current);
@@ -176,7 +179,7 @@ export default function App() {
             note={voice.note}
             onAnswer={answer}
             onBack={goMap}
-            onHint={() => { setRun({ ...run, hint: true }); setBubble(run.q.tip); void speak([run.q.tip]); }}
+            onHint={() => { setRun({ ...run, hint: true }); setBubble(run.q.tip); void speak([run.q.tipSay ?? run.q.tip]); }}
             onListen={() => (isSpeaking() ? hush() : void speak([run.q.say]))}
             onRepeat={() => void speak([run.q.say])}
           />

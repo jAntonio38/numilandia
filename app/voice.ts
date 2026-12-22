@@ -1,8 +1,11 @@
 // Voz que lee las preguntas.
-// En la app de Android usa el motor de voz del teléfono (plugin de Capacitor): la WebView
-// de Android no trae voz propia. En el navegador usa speechSynthesis.
+// 1) Voz grabada (Ximena, ElevenLabs): cada frase se arma con trozos de static/voz (speechPlan.ts).
+// 2) Si a una frase le falta algún trozo, o el audio no carga, se usa la voz del teléfono:
+//    en Android el motor de voz (plugin de Capacitor); en el navegador, speechSynthesis.
 import { Capacitor } from "@capacitor/core";
 import { TextToSpeech } from "@capacitor-community/text-to-speech";
+import { audioCtx } from "./sound";
+import { plan, type Step } from "./speechPlan";
 
 type Listener = (s: { speaking: boolean; note: string }) => void;
 const listeners = new Set<Listener>();
@@ -62,13 +65,93 @@ if (!native && SS) {
   SS.addEventListener?.("voiceschanged", pickVoice);
 }
 
+/* ---- Voz grabada ---- */
+let clips: Record<string, string> | null = null;
+let clipsLoad: Promise<Record<string, string> | null> | null = null;
+function loadClips() {
+  clipsLoad ??= fetch("voz/clips.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j: Record<string, string> | null) => (clips = j))
+    .catch(() => null);
+  return clipsLoad;
+}
+const buffers = new Map<string, Promise<AudioBuffer>>();
+function buffer(file: string): Promise<AudioBuffer> {
+  let b = buffers.get(file);
+  if (!b) {
+    b = fetch(`voz/${file}`).then((r) => r.arrayBuffer()).then((a) => audioCtx().decodeAudioData(a));
+    b.catch(() => buffers.delete(file));
+    buffers.set(file, b);
+  }
+  return b;
+}
+let sources: AudioBufferSourceNode[] = [];
+let endTimer: number | undefined;
+function stopRecorded() {
+  window.clearTimeout(endTimer);
+  for (const s of sources) try { s.stop(); } catch { /* ya parado */ }
+  sources = [];
+}
+/** Precarga la lista de trozos (y los más usados) para que la primera frase no tarde. */
+export function preloadVoice() {
+  void loadClips().then((c) => {
+    if (!c) return;
+    for (const k of ["muy bien", "genial", "casi", "eso es", "bravo", "lo lograste"]) if (c[k]) void buffer(c[k]).catch(() => undefined);
+  });
+}
+
+/** Intenta decirlo con la voz grabada. Devuelve false si falta algo (y entonces se usa la del teléfono). */
+async function speakRecorded(parts: string[], my: number): Promise<boolean> {
+  const c = clips ?? (await loadClips());
+  if (!c || my !== seq) return !!c && my !== seq;
+  const plans: Step[][] = [];
+  for (const p of parts) {
+    const pl = plan(p, (k) => k in c);
+    if (!pl) return false;
+    plans.push(pl);
+  }
+  const steps = plans.flatMap((pl, i) => pl.map((s, j) => (j === pl.length - 1 && i < plans.length - 1 ? { ...s, pause: Math.max(s.pause, 0.38) } : s)));
+  let bufs: AudioBuffer[];
+  try {
+    bufs = await Promise.all(steps.map((s) => buffer(c[s.key])));
+  } catch {
+    return false;
+  }
+  if (my !== seq) return true;
+  const ctx = audioCtx();
+  if (ctx.state !== "running") await ctx.resume().catch(() => undefined);
+  stopRecorded();
+  let t = ctx.currentTime + 0.05;
+  bufs.forEach((b, i) => {
+    const src = ctx.createBufferSource();
+    src.buffer = b;
+    src.connect(ctx.destination);
+    src.start(t);
+    sources.push(src);
+    t += b.duration + steps[i].pause;
+  });
+  speaking = true;
+  note = "";
+  emit();
+  endTimer = window.setTimeout(() => {
+    if (my === seq) { speaking = false; sources = []; emit(); }
+  }, (t - ctx.currentTime) * 1000);
+  return true;
+}
+
 const NO_VOICE = "Este teléfono no tiene voz en español activada. Actívala en Ajustes > Idioma > Salida de texto a voz.";
 
 /** Lee en voz alta las partes dadas, una tras otra. Corta lo que estuviera sonando. */
 export async function speak(parts: Array<string | null | undefined>) {
-  const text = parts.filter(Boolean).join(" ");
+  const list = parts.filter((p): p is string => !!p);
+  const text = list.join(" ");
   if (!text) return;
   const my = ++seq;
+  stopRecorded();
+  if (native) void TextToSpeech.stop().catch(() => undefined);
+  else try { if (SS?.speaking || SS?.pending) SS.cancel(); } catch { /* nada */ }
+  if (await speakRecorded(list, my)) return;
+  if (my !== seq) return;
 
   if (native) {
     try {
@@ -118,6 +201,7 @@ export async function speak(parts: Array<string | null | undefined>) {
 
 export function hush() {
   seq++;
+  stopRecorded();
   if (native) void TextToSpeech.stop().catch(() => undefined);
   else try { SS?.cancel(); } catch { /* nada */ }
   speaking = false;

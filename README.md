@@ -2,10 +2,12 @@
 
 Juego para que los niños aprendan, con dos apartados y un mapa de islas en cada uno:
 
-- **Preescolar (3 a 5 años)**: contar, más y menos, números, vocales, primera letra, palmadas
-  (contar sílabas), formas, sílabas, tamaños y patrones. Todo con dibujos y voz, casi sin leer.
-- **Primaria (6 a 11 años)**: sumas y restas hasta 10, mayor o menor, series, sumas hasta 20,
-  sumas y restas hasta 100, tablas de multiplicar, división y fracciones.
+- **Preescolar (3 a 5 años)**, 15 islas: contar, colores, vocales, más y menos, primera letra,
+  números, palmadas (contar sílabas), formas, qué sigue, sílabas, tamaños, juntar, primera sílaba,
+  patrones y contar hasta 10. Todo con dibujos y voz, casi sin leer.
+- **Primaria (6 a 11 años)**, 14 islas: sumas y restas hasta 10, mayor o menor, par o impar,
+  series, decenas y unidades, sumas hasta 20, el reloj, sumas y restas hasta 100, tablas,
+  división, problemas, fracciones, y área y perímetro.
 
 Numi, el personaje, lee cada pregunta en voz alta, celebra los aciertos y da pistas cuando hay un
 error. Las estrellas de cada isla abren la siguiente. En "Para familias y docentes" se ven los
@@ -49,7 +51,20 @@ habría que desinstalar antes de instalar cada versión nueva.
 
 ## La voz
 
-En Android la app usa el motor de voz del teléfono (plugin `@capacitor-community/text-to-speech`),
+La app trae una voz grabada (Ximena, de ElevenLabs) en `static/voz/`: unos 330 trozos cortos
+(frases, fragmentos, palabras, sílabas y números del 0 al 100) que `app/speechPlan.ts` junta para
+decir cualquier frase del juego con el menor número de trozos posible.
+
+- `app/voiceLines.ts`: la lista de trozos y lo que dice cada uno.
+- `npx tsx scripts/voice-coverage.ts`: comprueba que todas las frases que dice el juego se pueden
+  armar con los trozos (debe decir "0 sin cubrir").
+- `npx tsx scripts/voice-batches.ts`: reparte los trozos en tandas de menos de 1000 letras para
+  grabarlas (`scripts/voz/tandas.json`).
+- `npx tsx scripts/voice-cut.ts <tanda> <archivo.mp3> [--write]`: corta la grabación de una tanda
+  por los silencios y guarda los trozos y `static/voz/clips.json`.
+
+Si a una frase le faltara algún trozo, se usa la voz del teléfono:
+en Android el motor de voz del teléfono (plugin `@capacitor-community/text-to-speech`),
 en español de México si está disponible y si no en otro español. Si el teléfono no tiene voz en
 español, la app lo avisa: se activa en **Ajustes → Idioma → Salida de texto a voz**.
 En el navegador usa la voz del propio navegador.

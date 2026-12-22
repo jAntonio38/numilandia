@@ -120,6 +120,15 @@ svg.map { display: block; width: 100%; height: auto; border-radius: 24px; }
 .seq.col span.qm { background: var(--line); color: var(--ink); }
 .fbar { display: grid; width: min(100%, 460px); height: 64px; gap: 4px; padding: 4px; background: #0f2a40; border-radius: 12px; }
 .fbar i { background: #fff; border-radius: 6px; } .fbar i.on { background: var(--coral); }
+.clock { width: min(62vw, 220px); height: auto; }
+.blocks { display: flex; align-items: flex-end; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.blocks .ten { display: grid; grid-template-rows: repeat(10, 1fr); gap: 1px; padding: 2px; background: #1b6fb8; border-radius: 4px; }
+.blocks i { display: block; width: clamp(12px, 3vw, 16px); aspect-ratio: 1; background: #5cc4f2; border-radius: 2px; }
+.blocks .ones { display: flex; flex-wrap: wrap; gap: 3px; max-width: 70px; align-content: flex-end; }
+.blocks .ones i { background: var(--orange); }
+.pairs { display: grid; gap: 8px 6px; padding: 10px; background: var(--line); border-radius: 12px; }
+.pairs i { width: clamp(16px, 4vw, 24px); aspect-ratio: 1; border-radius: 50%; background: var(--pink); }
+.rect { height: auto; max-width: 100%; }
 .dotgrid { display: grid; gap: 6px; padding: 10px; background: var(--line); border-radius: 12px; }
 .dotgrid i { width: clamp(14px, 3.4vw, 20px); aspect-ratio: 1; border-radius: 50%; background: var(--orange); }
 .eq { font: 800 clamp(40px, 9vw, 60px)/1.1 "Baloo 2", sans-serif; text-align: center; margin: 6px 0 14px; }
@@ -162,3 +171,48 @@ svg.map { display: block; width: 100%; height: auto; border-radius: 24px; }
 .end .acts button.main { background: var(--coral); color: #fff; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.pile.fit { grid-template-columns: repeat(var(--c), minmax(0, 1fr)); width: calc(var(--c) * clamp(38px, 12vw, 56px)); }
+
+/* ---- animaciones de la pantalla de inicio ---- */
+.sec svg * { transform-box: fill-box; transform-origin: center; }
+.sec .a-numi { animation: numi-bounce 2.4s ease-in-out infinite; transform-origin: center bottom; }
+.sec .a-numi2 { animation-delay: -1.2s; }
+@keyframes numi-bounce {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  10% { transform: translateY(0) scale(1.06, .94); }
+  35% { transform: translateY(-14px) scale(.97, 1.04); }
+  55% { transform: translateY(0) scale(1.05, .95); }
+  65% { transform: translateY(0) scale(1, 1); }
+}
+.numi-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.1); } }
+.a-swim { animation: swim 7s ease-in-out infinite; }
+.a-swim2 { animation-duration: 6s; animation-delay: -3s; }
+@keyframes swim {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(-12px, -6px) rotate(-4deg); }
+  50% { transform: translate(0, 4px) rotate(0); }
+  75% { transform: translate(12px, -4px) rotate(4deg); }
+}
+.a-wiggle { animation: wiggle 3s ease-in-out infinite; }
+@keyframes wiggle { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg) scale(1.08); } }
+.a-sun { animation: sun 3s ease-in-out infinite; }
+@keyframes sun { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255, 194, 26, 0)); } 50% { transform: scale(1.15); filter: drop-shadow(0 0 10px rgba(255, 194, 26, .9)); } }
+.a-hop { animation: hop 3.6s ease-in-out infinite; }
+.a-hop2 { animation-delay: .4s; } .a-hop3 { animation-delay: .8s; }
+@keyframes hop { 0%, 30%, 100% { transform: translateY(0); } 10% { transform: translateY(-16px) rotate(-8deg); } 20% { transform: translateY(0) scale(1.1, .9); } }
+.a-float { animation: float 3.2s ease-in-out infinite; }
+.a-float2 { animation-delay: -1s; } .a-float3 { animation-delay: -2s; }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+.a-pop { animation: pop 2.4s ease-in-out infinite; }
+@keyframes pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.a-clouds { animation: clouds 18s linear infinite alternate; }
+@keyframes clouds { from { transform: translateX(-20px); } to { transform: translateX(70px); } }
+.a-wave { animation: wave 4s linear infinite; }
+@keyframes wave { from { transform: translateX(0); } to { transform: translateX(40px); } }
+.a-bubble { animation: bubble 5s ease-in infinite; opacity: 0; }
+@keyframes bubble { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 80% { opacity: .8; } 100% { transform: translateY(-130px); opacity: 0; } }
+.sec:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .sec svg *, .numi-eyes { animation: none !important; }
+}

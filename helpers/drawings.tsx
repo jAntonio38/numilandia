@@ -16,9 +16,11 @@ const SYMBOLS = `
  <ellipse cx="34" cy="90" rx="10" ry="6" fill="#d9561a"/><ellipse cx="66" cy="90" rx="10" ry="6" fill="#d9561a"/>
  <circle cx="50" cy="54" r="38" fill="url(#gb)"/>
  <ellipse cx="50" cy="66" rx="22" ry="18" fill="#ffd2a6" opacity=".7"/>
+ <g class="numi-eyes">
  <ellipse cx="37" cy="46" rx="10" ry="12" fill="#fff"/><ellipse cx="63" cy="46" rx="10" ry="12" fill="#fff"/>
  <circle cx="39" cy="48" r="5.5" fill="#10253a"/><circle cx="61" cy="48" r="5.5" fill="#10253a"/>
  <circle cx="41" cy="45.5" r="2" fill="#fff"/><circle cx="63" cy="45.5" r="2" fill="#fff"/>
+ </g>
  <circle cx="26" cy="62" r="5" fill="#ff5d7a" opacity=".55"/><circle cx="74" cy="62" r="5" fill="#ff5d7a" opacity=".55"/>
  <path d="M40 64 Q50 75 60 64" fill="none" stroke="#10253a" stroke-width="4" stroke-linecap="round"/>
 </symbol>
@@ -179,5 +181,70 @@ export function WordCard({ k, before, hide, afterText }: { k: string; before: st
         {afterText}
       </span>
     </div>
+  );
+}
+
+/* ---- reloj, bloques, parejas y rectángulos (Primaria) ---- */
+/** Reloj de agujas: la corta marca la hora y la larga, en punto (12) o y media (6). */
+export function Clock({ h, m }: { h: number; m: 0 | 30 }) {
+  const ha = ((h % 12) + m / 60) * 30, ma = m * 6;
+  const hand = (a: number, len: number) => {
+    const r = ((a - 90) * Math.PI) / 180;
+    return { x2: 50 + Math.cos(r) * len, y2: 50 + Math.sin(r) * len };
+  };
+  return (
+    <svg viewBox="0 0 100 100" className="clock" role="img" aria-label="Reloj">
+      <circle cx="50" cy="50" r="46" fill="#fff" stroke="var(--coral)" strokeWidth={5} />
+      {Array.from({ length: 12 }, (_, i) => {
+        const r = ((i * 30 - 90) * Math.PI) / 180;
+        return (
+          <text key={i} x={50 + Math.cos(r) * 35} y={50 + Math.sin(r) * 35 + 4.5} textAnchor="middle" fontSize="12" fontWeight={800} fill="#0f2a40" fontFamily="'Baloo 2',sans-serif">
+            {i === 0 ? 12 : i}
+          </text>
+        );
+      })}
+      <line x1="50" y1="50" {...hand(ma, 34)} stroke="#2c7be5" strokeWidth={3.5} strokeLinecap="round" />
+      <line x1="50" y1="50" {...hand(ha, 22)} stroke="#0f2a40" strokeWidth={6} strokeLinecap="round" />
+      <circle cx="50" cy="50" r="4" fill="var(--coral)" />
+    </svg>
+  );
+}
+
+/** Bloques de base 10: barras de diez y cubitos sueltos. */
+export function Blocks({ t, u }: { t: number; u: number }) {
+  return (
+    <div className="blocks" aria-hidden="true">
+      {Array.from({ length: t }, (_, i) => <span key={`t${i}`} className="ten">{Array.from({ length: 10 }, (_, k) => <i key={k} />)}</span>)}
+      <span className="ones">{Array.from({ length: u }, (_, k) => <i key={k} />)}</span>
+    </div>
+  );
+}
+
+/** Puntos en parejas (dos filas): si sobra uno, el número es impar. */
+export function Pairs({ n }: { n: number }) {
+  return (
+    <div className="pairs" style={{ gridTemplateColumns: `repeat(${Math.ceil(n / 2)}, auto)` }} aria-hidden="true">
+      {Array.from({ length: n }, (_, i) => <i key={i} style={{ gridRow: (i % 2) + 1 }} />)}
+    </div>
+  );
+}
+
+/** Rectángulo con sus medidas; con `grid`, dibuja los cuadritos de dentro. */
+export function Rect({ w, h, grid }: { w: number; h: number; grid?: boolean }) {
+  const S = 22, W = w * S, H = h * S;
+  return (
+    <svg viewBox={`-34 -8 ${W + 44} ${H + 42}`} className="rect" style={{ width: Math.min((W + 44) * 1.25, 320) }} role="img" aria-label={`Rectángulo de ${w} por ${h}`}>
+      <rect width={W} height={H} fill="#bfe9ff" stroke="#2c7be5" strokeWidth={3} />
+      {grid && (
+        <g stroke="#2c7be5" strokeWidth={1} opacity=".55">
+          {Array.from({ length: w - 1 }, (_, i) => <line key={`v${i}`} x1={(i + 1) * S} y1={0} x2={(i + 1) * S} y2={H} />)}
+          {Array.from({ length: h - 1 }, (_, i) => <line key={`h${i}`} x1={0} y1={(i + 1) * S} x2={W} y2={(i + 1) * S} />)}
+        </g>
+      )}
+      <g fontFamily="'Baloo 2',sans-serif" fontWeight={800} fontSize="22" fill="var(--ink)">
+        <text x={W / 2} y={H + 26} textAnchor="middle">{w}</text>
+        <text x={-9} y={H / 2 + 8} textAnchor="end">{h}</text>
+      </g>
+    </svg>
   );
 }
