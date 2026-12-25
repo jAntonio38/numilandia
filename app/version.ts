@@ -13,6 +13,14 @@ export interface Release {
 /** Novedades de cada versión, lo más nuevo arriba. El número es el de la compilación en GitHub. */
 export const CHANGELOG: Release[] = [
   {
+    version: "8",
+    date: "25 dic 2026",
+    notes: [
+      "Actualiza sin salir de la app: toca «Actualizar», mira cómo avanza la descarga y luego «Instalar». La primera vez Android pide permitirlo. (Las estrellas y el progreso se quedan.) Esta versión todavía se instala como antes; las siguientes, ya desde la app.",
+      "Pestañas arriba del mapa para cambiar entre Preescolar, Primaria y Las tablas: tócalas o desliza el mapa a los lados.", "La ventana «Acerca de» se cierra bajando la rayita con el dedo.",
+    ],
+  },
+  {
     version: "7",
     date: "22 dic 2026",
     notes: [

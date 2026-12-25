@@ -1,6 +1,10 @@
 import type { KeyboardEvent } from "react";
-import { Fragment } from "react";
-import type { Section, SectionId, Topic } from "../helpers/questions";
+import { Fragment, useRef } from "react";
+import { SECTIONS, type Section, type SectionId, type Topic } from "../helpers/questions";
+import { useSwipeTabs } from "../helpers/useSwipeTabs";
+
+/** Orden de las pestañas de arriba (y de deslizar a los lados). */
+const ORDER: SectionId[] = ["pre", "pri", "tab"];
 
 interface Props {
   secId: SectionId;
@@ -9,6 +13,8 @@ interface Props {
   unlocked: (i: number) => boolean;
   onOpen: (i: number) => void;
   onChange: () => void;
+  /** Cambiar a otro apartado (pestañas de arriba o deslizando). */
+  onSection: (s: SectionId) => void;
 }
 
 /**
@@ -36,7 +42,10 @@ function layout(T: Topic[]) {
 const PALM_LEAVES =
   "M24 -70 Q2 -82 -12 -62 Q6 -72 24 -70 Q44 -88 60 -70 Q42 -76 24 -70 Q30 -96 14 -100 Q24 -86 24 -70 Q48 -58 52 -40 Q36 -60 24 -70Z";
 
-export function MapView({ secId, sec, stars, unlocked, onOpen, onChange }: Props) {
+export function MapView({ secId, sec, stars, unlocked, onOpen, onChange, onSection }: Props) {
+  const zone = useRef<HTMLDivElement>(null);
+  const idx = ORDER.indexOf(secId);
+  const swipe = useSwipeTabs(zone, idx, ORDER.length, (i) => onSection(ORDER[i]));
   const T = sec.topics, { P, heads } = layout(T);
   const H = Math.max(...P.map((p) => p.y)) + 110;
   const cur = T.findIndex((t, i) => unlocked(i) && !stars[t.id]);
@@ -51,9 +60,18 @@ export function MapView({ secId, sec, stars, unlocked, onOpen, onChange }: Props
 
   return (
     <section>
+      <div className="stabs" role="tablist" aria-label="Apartados">
+        <span className="stabs-ind" aria-hidden="true" style={{ transform: `translateX(${idx * 100}%)` }} />
+        {ORDER.map((id) => (
+          <button key={id} type="button" role="tab" aria-selected={id === secId} onClick={() => id !== secId && onSection(id)}>
+            {SECTIONS[id].name}
+          </button>
+        ))}
+      </div>
+      <div className="szone" ref={zone} {...swipe}>
       <div className="mhead">
-        <h2>{`${sec.name}: ${sec.title}`}</h2>
-        <button type="button" onClick={onChange}>Cambiar de grupo</button>
+        <h2>{sec.title}</h2>
+        <button type="button" onClick={onChange}>← Inicio</button>
       </div>
       <svg className="map" viewBox={`0 0 800 ${H}`} role="img" aria-label={`Mapa: ${sec.title}`}>
         <rect width="800" height={H} fill="url(#gsea)" />
@@ -145,6 +163,7 @@ export function MapView({ secId, sec, stars, unlocked, onOpen, onChange }: Props
             </Fragment>
           );
         })}
+      </div>
       </div>
     </section>
   );

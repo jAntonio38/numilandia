@@ -190,7 +190,8 @@ export default function App() {
           <Home onPick={(s: SectionId) => { sTap(); setProg((p) => ({ ...p, sec: s })); setView("map"); }} />
         )}
         {view === "map" && sec && secId && (
-          <MapView secId={secId} sec={sec} stars={prog.stars} unlocked={unlocked} onOpen={openIsland} onChange={goHome} />
+          <MapView secId={secId} sec={sec} stars={prog.stars} unlocked={unlocked} onOpen={openIsland} onChange={goHome}
+            onSection={(s: SectionId) => { sTap(); setProg((p) => ({ ...p, sec: s })); window.scrollTo({ top: 0 }); }} />
         )}
         {view === "learn" && sec && secId === "tab" && (
           <Learn n={Number(sec.topics[learnT].id.slice(1))} onPractice={() => start(learnT)} onBack={goMap} />
