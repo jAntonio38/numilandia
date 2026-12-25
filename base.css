@@ -449,3 +449,8 @@ header.slim h1 { font-size: 26px; }
 .price-row { display: flex; gap: 28px; justify-content: center; }
 .opts .word { font-size: clamp(20px, 5vw, 26px); }
 @media (prefers-reduced-motion: reduce) { .view-in, .star-pop, .prize, .confetti, .stk.on .stk-e, .rush-time.low { animation: none !important; } }
+/* cabecera en teléfonos angostos: el nombre de la app se achica para que quepa quién juega */
+.brand { min-width: 0; }
+.brand h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 460px) { header h1 { font-size: clamp(20px, 5.6vw, 28px); } .me { font-size: 15px; padding-right: 10px; } .me span { max-width: 5.5em; } .tot { font-size: 19px; padding: 4px 10px 4px 6px; } .tot svg { width: 24px; height: 24px; } }
+.about > * { flex-shrink: 0; }

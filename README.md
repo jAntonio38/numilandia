@@ -10,10 +10,25 @@ Juego para que los niños aprendan, con dos apartados y un mapa de islas en cada
   series, decenas, sumas hasta 20, el reloj, grupos iguales. 3.º y 4.º: hasta 100, tablas, qué número
   falta, problemas de multiplicar, división, problemas. 5.º y 6.º: por 10 y por 100, multiplicar grande,
   fracciones, área y perímetro.
+- **Bosque de las letras (4 a 6 años)**: letras y sus nombres, mayúsculas y minúsculas, primera letra,
+  encontrar el dibujo, unir sílabas y el abecedario.
+- **Mercado de Numi (6 a 11 años)**: precios, monedas, billetes, ¿me alcanza?, el cambio, medir con la
+  regla, los días y los meses.
 - **Las tablas (7 a 11 años)**: una isla por tabla del 1 al 10 (primero las fáciles) y todas mezcladas.
   Cada tabla se puede ver y escuchar antes de practicarla. Todas están abiertas.
 
 La primera isla de cada edad está siempre abierta; las demás se abren al ganar estrellas en la anterior.
+
+**Perfiles y guías.** Al empezar se elige si es niño o niña (su guía será Leo o Mía), la edad y un
+nombre opcional. Cada niño tiene su progreso (`helpers/profiles.ts`, `helpers/progress.ts`). Los guías
+(`helpers/guides.tsx`) hablan con voces grabadas de ElevenLabs: «Lulu» para Mía y «Osito Teddy» para Leo
+(frases «@mia/…» y «@leo/…» en `static/voz/clips.json`; las preguntas las sigue leyendo Ximena).
+
+**Premios y modos.** Estampas del álbum y Numi que crece con las estrellas (`helpers/rewards.ts`,
+`components/Album.tsx`, `components/NumiGrow.tsx`), y el reto relámpago (`components/Rush.tsx`).
+
+**Para familias y docentes** se abre tocando el logo, con un candado (una multiplicación):
+`components/Family.tsx`.
 
 Numi, el personaje, lee cada pregunta en voz alta, celebra los aciertos y da pistas cuando hay un
 error. Las estrellas de cada isla abren la siguiente. En "Para familias y docentes" se ven los

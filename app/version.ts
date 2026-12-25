@@ -13,6 +13,19 @@ export interface Release {
 /** Novedades de cada versión, lo más nuevo arriba. El número es el de la compilación en GitHub. */
 export const CHANGELOG: Release[] = [
   {
+    version: "9",
+    date: "25 dic 2026",
+    notes: [
+      "¡Llegaron Mía y Leo! Al empezar se elige si eres niño o niña, y tu guía te acompaña con su voz en cada isla: te anima, te ayuda cuando te equivocas y celebra contigo.",
+      "Perfiles: varios niños pueden jugar en el mismo teléfono, cada uno con su nombre, su edad, su guía y su propio progreso. Al abrir la app se elige quién va a jugar.",
+      "«Para familias y docentes» ahora se abre tocando el logo de Numilandia, con un candado para adultos: perfiles, progreso de cada niño, actualizaciones, novedades y ayuda.",
+      "Reto relámpago: responde todas las que puedas antes de que se acabe el tiempo y supera tu récord.",
+      "Álbum de estampas: cada isla con 3 estrellas te da una estampa. Y Numi crece con tus estrellas: gorra, lentes, capa, corona…",
+      "Dos apartados nuevos: Bosque de las letras (Preescolar) y Mercado de Numi (Primaria: monedas, el cambio, medir, días y meses). Islas nuevas: ¿Qué va antes?, Redondear y Números romanos.",
+      "Pantallas nuevas con animaciones: bienvenida, ¿quién va a jugar?, confeti al ganar 3 estrellas y transiciones entre pantallas.",
+    ],
+  },
+  {
     version: "8",
     date: "25 dic 2026",
     notes: [
