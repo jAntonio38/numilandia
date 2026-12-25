@@ -26,7 +26,8 @@ console.log(`${total} frases, ${miss.size} sin cubrir, ${(pieces / (total - miss
 // ¿Están grabados? (static/voz/clips.json)
 const clips: Record<string, string> = JSON.parse(readFileSync("static/voz/clips.json", "utf8"));
 const sinGrabar = [...keys.keys()].filter((k) => !clips[k] || !existsSync(`static/voz/${clips[k]}`));
-const sobran = Object.keys(clips).filter((k) => !keys.has(k));
+// Las frases de los guías ("@mia/…", "@leo/…") se graban aparte, enteras.
+const sobran = Object.keys(clips).filter((k) => !keys.has(k) && !k.startsWith("@"));
 console.log(`grabados: ${keys.size - sinGrabar.length} de ${keys.size}; sin grabar: ${sinGrabar.length}; sobran: ${sobran.length}`);
 sinGrabar.slice(0, 40).forEach((k) => console.log("  sin grabar:", k));
 sobran.slice(0, 40).forEach((k) => console.log("  sobra:", k));

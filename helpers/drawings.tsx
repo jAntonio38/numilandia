@@ -265,3 +265,50 @@ export function Rect({ w, h, grid }: { w: number; h: number; grid?: boolean }) {
     </svg>
   );
 }
+
+/* ---------- Mercado de Numi ---------- */
+const COIN: Record<number, [string, string, string]> = {
+  1: ["#d7dde0", "#90a4ae", "#455a64"], 2: ["#d7dde0", "#90a4ae", "#455a64"],
+  5: ["#ffd25e", "#e59a00", "#7a5200"], 10: ["#ffd25e", "#b0bec5", "#5d4300"],
+};
+/** Moneda de 1, 2, 5 o 10 pesos. */
+export function Coin({ v }: { v: number }) {
+  const [f, s, t] = COIN[v] ?? COIN[1];
+  const r = v >= 5 ? 44 : 38;
+  return (
+    <svg viewBox="0 0 100 100" className="coin" aria-label={`moneda de ${v} pesos`}>
+      <circle cx="50" cy="50" r={r} fill={f} stroke={s} strokeWidth="8" />
+      <circle cx="50" cy="50" r={r - 10} fill="none" stroke={s} strokeWidth="2" strokeDasharray="3 4" />
+      <text x="50" y="62" textAnchor="middle" fontSize="34" fontWeight="800" fill={t} fontFamily="'Baloo 2',sans-serif">${v}</text>
+    </svg>
+  );
+}
+const BILL: Record<number, string> = { 20: "#4aa3df", 50: "#e77fb0", 100: "#e8412c" };
+/** Billete de 20, 50 o 100 pesos. */
+export function Bill({ v }: { v: number }) {
+  return (
+    <svg viewBox="0 0 160 84" className="bill" aria-label={`billete de ${v} pesos`}>
+      <rect x="3" y="3" width="154" height="78" rx="10" fill={BILL[v] ?? "#2fa865"} stroke="rgba(0,0,0,.25)" strokeWidth="4" />
+      <circle cx="44" cy="42" r="22" fill="rgba(255,255,255,.35)" />
+      <text x="108" y="56" textAnchor="middle" fontSize="38" fontWeight="800" fill="#fff" fontFamily="'Baloo 2',sans-serif">${v}</text>
+    </svg>
+  );
+}
+/** Regla de cuadritos con un lápiz de n cuadritos encima. */
+export function Ruler({ n }: { n: number }) {
+  const W = 14, w = W * 26;
+  return (
+    <svg viewBox={`0 0 ${w + 20} 90`} className="ruler" aria-hidden="true">
+      <rect x="10" y="10" width={n * 26 - 16} height="24" rx="5" fill="#ffc21a" stroke="#e59a00" strokeWidth="3" />
+      <path d={`M${10 + n * 26 - 16} 10 l16 12 -16 12z`} fill="#f7c9a3" stroke="#e59a00" strokeWidth="3" strokeLinejoin="round" />
+      <rect x="2" y="10" width="10" height="24" rx="3" fill="#ff7aa8" />
+      <rect x="10" y="44" width={w} height="40" rx="6" fill="#fff8e7" stroke="#d9c38f" strokeWidth="3" />
+      {Array.from({ length: W + 1 }, (_, i) => (
+        <g key={i}>
+          <line x1={10 + i * 26} x2={10 + i * 26} y1="44" y2={i % 5 === 0 ? 66 : 58} stroke="#8a6d2c" strokeWidth="2.5" />
+          <text x={10 + i * 26} y="80" textAnchor="middle" fontSize="12" fill="#8a6d2c" fontWeight="700">{i}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}

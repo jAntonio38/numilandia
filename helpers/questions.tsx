@@ -1,6 +1,6 @@
 // Generadores de preguntas de cada isla y la lista de islas de los dos apartados.
 import type { ReactNode } from "react";
-import { Ball, Blocks, Clock, COL, colorDe, FEM, Fish, FORMAS, Frame, Grp, LADOS, Lt, Op, Pairs, Pips, Rect, SH, Shape, WordCard } from "./drawings";
+import { Ball, Bill, Blocks, Clock, Coin, COL, colorDe, FEM, Fish, FORMAS, Frame, Grp, LADOS, Lt, Op, Pairs, Pic, Pips, Rect, Ruler, SH, Shape, WordCard } from "./drawings";
 
 export interface Question {
   /** Texto corto de la pregunta, en pantalla. */
@@ -254,6 +254,15 @@ const PRE: Record<string, () => Question> = {
       show: countBtn, say: `¿Cuántos lados tiene ${SH[k][0]}?`, tip: "Pasa el dedo por cada lado y cuenta.",
     };
   },
+  antes() {
+    const n = rnd(2, 10);
+    return {
+      text: "¿Qué número va antes?",
+      vis: <div className="seq"><span className="qm">?</span><span>{n}</span>{n < 10 && <span>{n + 1}</span>}</div>,
+      ans: String(n - 1), opts: near(n - 1, 1, 9, [-1, 1, 2, -2]), show: countBtn,
+      say: `¿Qué número va antes del ${NUM[n]}?`, tip: `Cuenta hacia atrás desde el ${NUM[n]}.`,
+    };
+  },
   contar() {
     const n = rnd(1, 10);
     return { text: "¿Cuántas estrellas de mar hay?", vis: <Frame n={n} cls="c1" />, ans: String(n), opts: near(n, 1, 10), say: "¿Cuántas estrellas de mar hay?", tip: "Cuenta la fila de arriba y luego la de abajo." };
@@ -386,6 +395,30 @@ const PRI: Record<string, () => Question> = {
       tipSay: `Separa ${a} en ${d} más ${u}. Multiplica cada parte por ${b} y súmalas.`,
     };
   },
+  redondear() {
+    let n = rnd(11, 98);
+    while (n % 10 === 5 || n % 10 === 0) n = rnd(11, 98);
+    const r = Math.round(n / 10) * 10, lo = Math.floor(n / 10) * 10, hi = lo + 10;
+    const o = new Set([r, lo === r ? hi : lo, r + 10 <= 100 ? r + 10 : r - 20]);
+    return {
+      text: `Redondea ${n} a la decena más cercana`, eq: `${n} ≈ ?`, ans: String(r), opts: shuf([...o].map(String)),
+      say: `Redondea ${n} a la decena más cercana.`,
+      tip: `${n} está entre ${lo} y ${hi}. Mira las unidades: si son 5 o más, sube; si son menos, baja.`,
+      tipSay: `${n} está entre ${lo} y ${hi}. Mira las unidades: si son cinco o más, sube. Si son menos, baja.`,
+    };
+  },
+  romanos() {
+    const n = rnd(1, 50), rom = (x: number) => {
+      const t: [number, string][] = [[50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+      let out = ""; for (const [v, l] of t) while (x >= v) { out += l; x -= v; } return out;
+    };
+    return {
+      text: "¿Qué número es?", eq: rom(n), ans: String(n), opts: near(n, 1, 50, [-1, 1, -5, 5, -10, 10]),
+      say: "¿Qué número romano es este?",
+      tip: "I vale 1, V vale 5, X vale 10 y L vale 50. Si una letra menor va antes de una mayor, se resta.",
+      tipSay: "I vale uno, V vale cinco, X vale diez y L vale cincuenta. Si una letra menor va antes de una mayor, se resta.",
+    };
+  },
   fracciones() {
     const d = rnd(2, 8), n = rnd(1, d - 1), f = (x: number, y: number) => `${x}/${y}`, s = new Set([f(n, d)]);
     [f(d - n, d), f(n, d + 1), f(n + 1, d), f(n, d - 1), f(1, d + 2)].forEach((x) => {
@@ -398,6 +431,132 @@ const PRI: Record<string, () => Question> = {
       ans: f(n, d), opts: shuf([...s]),
       show: (v) => { const [p, q] = v.split("/"); return <span className="fr"><b>{p}</b><b>{q}</b></span>; },
       say: "¿Qué fracción de la barra está pintada?", tip: `Abajo van las partes totales (${d}); arriba, las pintadas.`, tipSay: `Abajo van las partes totales: ${d}. Arriba, las pintadas.`,
+    };
+  },
+};
+
+/* ---------------- Bosque de las letras ---------------- */
+const LETS: [string, string][] = [["m", "eme"], ["p", "pe"], ["s", "ese"], ["l", "ele"], ["t", "te"], ["n", "ene"], ["d", "de"], ["b", "be"], ["c", "ce"], ["f", "efe"], ["r", "erre"], ["g", "ge"]];
+const letBtn = (x: string) => <Lt>{`${x.toUpperCase()} ${x}`}</Lt>;
+const otherLets = (x: string, n = 2) => shuf(LETS.map((l) => l[0]).filter((l) => l !== x)).slice(0, n);
+const ABC = "abcdefghijlmnopqrstuvz".split("");
+const UNIR: [string, string][] = [["mesa", "me-sa"], ["casa", "ca-sa"], ["luna", "lu-na"], ["oso", "o-so"], ["uva", "u-va"], ["ola", "o-la"], ["isla", "is-la"], ["pelota", "pe-lo-ta"], ["mariposa", "ma-ri-po-sa"], ["abeja", "a-be-ja"]];
+
+const LET: Record<string, () => Question> = {
+  letra() {
+    const [l, name] = pick(LETS);
+    return { text: "Escucha y toca la letra", listen: true, ans: l, opts: shuf([l, ...otherLets(l)]), show: letBtn, say: `Toca la letra ${name}.`, tip: `Busca la ${name}: ${l.toUpperCase()} ${l}.`, tipSay: `Busca la letra ${name}.` };
+  },
+  parejas() {
+    const [l, name] = pick(LETS), vow = Math.random() < 0.3 ? pick(VOW) : null, x = vow ?? l;
+    const pool = vow ? VOW.filter((v) => v !== x) : otherLets(x, 4);
+    return {
+      text: "¿Cuál es la misma letra, pero minúscula?", vis: <span className="bigLetter">{x.toUpperCase()}</span>,
+      ans: x, opts: shuf([x, ...shuf(pool).slice(0, 2)]), show: (v) => <Lt>{v}</Lt>,
+      say: "¿Cuál es la misma letra, pero minúscula?", tip: "Busca la misma letra, pero pequeña.", tipSay: vow ? `Es la vocal ${x.toUpperCase()}.` : `Es la letra ${name}.`,
+    };
+  },
+  inicialC() {
+    const w = pick(WORDS.filter((x) => !x.v && !/^(u|i)/.test(x.k))), l = w.k[0];
+    return { text: "¿Con qué letra empieza?", vis: <WordCard k={w.k} before="" hide afterText={w.w.slice(1)} />, ans: l, opts: shuf([l, ...otherLets(l)]), show: letBtn, say: `${w.w}. ¿Con qué letra empieza?`, tip: `Escucha el principio: ${w.s[0]}... ${w.w}.`, after: w.w };
+  },
+  palabra() {
+    const ws = shuf(WORDS.filter((x) => x.k !== "uno")).slice(0, 3), w = pick(ws);
+    return { text: "Escucha y toca el dibujo", listen: true, ans: w.k, opts: ws.map((x) => x.k), show: (k) => <Pic k={k} />, say: `Toca el dibujo de: ${w.w}.`, tip: `Busca: ${w.w}.`, after: w.w };
+  },
+  unir() {
+    const [k, sy] = pick(UNIR), parts = sy.split("-"), others = shuf(UNIR.filter((u) => u[0] !== k)).slice(0, 2).map((u) => u[0]);
+    return {
+      text: "Junta las sílabas. ¿Qué palabra es?", vis: <div className="syl">{parts.map((p, i) => <span key={i}>{p}</span>)}</div>,
+      ans: k, opts: shuf([k, ...others]), show: (x) => <Pic k={x} />,
+      say: `${parts.join(", ")}... ¿Qué palabra es?`, tip: `Dilas juntas, rápido: ${parts.join("")}.`, tipSay: `Dilas juntas: ${parts.join(", ")}.`, after: WORDS.find((x) => x.k === k)?.w ?? k,
+    };
+  },
+  sigue() {
+    const i = rnd(0, ABC.length - 4), seq = ABC.slice(i, i + 3), a = ABC[i + 3];
+    return {
+      text: "¿Qué letra sigue?", vis: <div className="seq">{seq.map((x) => <span key={x}>{x.toUpperCase()}</span>)}<span className="qm">?</span></div>,
+      ans: a, opts: shuf([a, ...shuf(ABC.filter((x) => x !== a && !seq.includes(x))).slice(0, 2)]), show: (v) => <Lt>{`${v.toUpperCase()} ${v}`}</Lt>,
+      say: "¿Qué letra sigue?", tip: "Di el abecedario en voz alta desde el principio.",
+    };
+  },
+};
+
+/* ---------------- Mercado de Numi ---------------- */
+const coinsOf = (total: number, vals: number[]) => {
+  const out: number[] = [];
+  for (const v of vals) while (total >= v) { out.push(v); total -= v; }
+  return out;
+};
+const DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const COSAS = ["🧸", "🍎", "🎈", "⚽", "📚", "✏️", "🍦", "🪀", "🚗", "🎨"];
+
+const MER: Record<string, () => Question> = {
+  caro() {
+    const [a, b] = shuf([...COSAS]).slice(0, 2), pa = rnd(2, 30);
+    let pb = rnd(2, 30); while (pb === pa) pb = rnd(2, 30);
+    const more = Math.random() < 0.5;
+    return {
+      text: `¿Cuál cuesta ${more ? "más" : "menos"}?`, ans: (pa > pb) === more ? "a" : "b", opts: ["a", "b"],
+      show: (v) => <span className="price"><span className="price-e">{v === "a" ? a : b}</span><b>${v === "a" ? pa : pb}</b></span>,
+      say: `¿Cuál cuesta ${more ? "más" : "menos"}?`, tip: `Compara los dos precios: ${pa} y ${pb}.`, tipSay: `Compara los dos precios: ${pa} y ${pb}.`,
+    };
+  },
+  monedas() {
+    // A veces sin monedas de 10, para que haya que sumar más monedas.
+    const total = rnd(3, 30), list = coinsOf(total, Math.random() < 0.5 ? [10, 5, 2, 1] : [5, 2, 1]);
+    return {
+      text: "¿Cuánto dinero hay?", vis: <div className="money">{list.map((v, i) => <Coin key={i} v={v} />)}</div>,
+      ans: String(total), opts: near(total, 1, 40, [-1, 1, -2, 2, 5, -5]), say: "¿Cuánto dinero hay?",
+      tip: "Suma las monedas: primero las más grandes.", after: `${total} pesos`, afterSay: `${total} pesos`,
+    };
+  },
+  billetes() {
+    const bills = shuf([[20], [50], [20, 20], [50, 20], [20, 20, 20]])[0], coins = coinsOf(rnd(1, 19), [10, 5, 2, 1]);
+    const total = bills.reduce((a, b) => a + b, 0) + coins.reduce((a, b) => a + b, 0);
+    return {
+      text: "¿Cuánto dinero hay?", vis: <div className="money">{bills.map((v, i) => <Bill key={`b${i}`} v={v} />)}{coins.map((v, i) => <Coin key={i} v={v} />)}</div>,
+      ans: String(total), opts: near(total, 1, 100, [-1, 1, -5, 5, -10, 10]), say: "¿Cuánto dinero hay?",
+      tip: "Primero suma los billetes y luego las monedas.",
+    };
+  },
+  alcanza() {
+    const x = rnd(5, 60), y = Math.random() < 0.5 ? rnd(2, x) : rnd(x + 1, x + 30), ok = x >= y;
+    return {
+      text: `Tienes $${x}. El juguete cuesta $${y}. ¿Te alcanza?`, vis: <div className="price-row"><span className="price"><span className="price-e">👛</span><b>${x}</b></span><span className="price"><span className="price-e">🧸</span><b>${y}</b></span></div>,
+      ans: ok ? "si" : "no", opts: ["si", "no"], show: (v) => (v === "si" ? "Sí" : "No"),
+      say: `Tienes ${x} pesos. El juguete cuesta ${y} pesos. ¿Te alcanza?`, tip: "Te alcanza si tienes igual o más dinero de lo que cuesta.",
+    };
+  },
+  cambio() {
+    const p = pick([10, 20, 50, 100]), c = rnd(Math.max(1, p / 2 - 5), p - 1), r = p - c;
+    return {
+      text: `Pagas con $${p} algo que cuesta $${c}. ¿Cuánto te dan de cambio?`, eq: `${p} − ${c} = ?`, ans: String(r), opts: near(r, 0, 100, [-1, 1, -2, 2, 10, -10]),
+      say: `Pagas con ${p} pesos algo que cuesta ${c}. ¿Cuánto te dan de cambio?`, tip: `El cambio es lo que sobra: ${p} − ${c}.`, tipSay: `El cambio es lo que sobra: ${p} menos ${c}.`,
+    };
+  },
+  medir() {
+    const n = rnd(2, 12);
+    return {
+      text: "¿Cuánto mide el lápiz?", vis: <Ruler n={n} />, ans: String(n), opts: near(n, 1, 14, [-1, 1, 2, -2]),
+      say: "¿Cuánto mide el lápiz?", tip: "Mira en qué número de la regla termina la punta. El lápiz empieza en el cero.",
+    };
+  },
+  dias() {
+    const i = rnd(0, 6), after = Math.random() < 0.6, a = DIAS[(i + (after ? 1 : 6)) % 7];
+    const o = new Set([a]); for (const d of shuf([...DIAS])) if (o.size < 3 && d !== DIAS[i]) o.add(d);
+    return {
+      text: `¿Qué día va ${after ? "después" : "antes"} del ${DIAS[i]}?`, ans: a, opts: shuf([...o]), show: (v) => <span className="word">{v}</span>,
+      say: `¿Qué día va ${after ? "después" : "antes"} del ${DIAS[i]}?`, tip: "Di los días en orden: lunes, martes, miércoles, jueves, viernes, sábado y domingo.",
+    };
+  },
+  meses() {
+    const i = rnd(0, 11), a = MESES[(i + 1) % 12];
+    const o = new Set([a]); for (const m of shuf([...MESES])) if (o.size < 3 && m !== MESES[i]) o.add(m);
+    return {
+      text: `¿Qué mes va después de ${MESES[i]}?`, ans: a, opts: shuf([...o]), show: (v) => <span className="word">{v}</span>,
+      say: `¿Qué mes va después de ${MESES[i]}?`, tip: "Di los meses en orden, desde enero hasta diciembre.",
     };
   },
 };
@@ -440,7 +599,7 @@ const TAB: Record<string, () => Question> = Object.fromEntries([
   ["tmix", tabla(0, true)] as const,
 ]);
 
-export type SectionId = "pre" | "pri" | "tab";
+export type SectionId = "pre" | "pri" | "tab" | "letras" | "mercado";
 
 export const SECTIONS: Record<SectionId, Section> = {
   pre: {
@@ -466,6 +625,7 @@ export const SECTIONS: Record<SectionId, Section> = {
       { id: "silabas", name: "Sílabas", sub: "ma, pa, sa..." },
       { id: "silaba1", name: "¿Con qué sílaba?", sub: "Primera sílaba" },
       { id: "juntos", name: "Juntar", sub: "Primeras sumas" },
+      { id: "antes", name: "¿Qué va antes?", sub: "Número anterior" },
       { id: "contar", name: "Contar más", sub: "Del 1 al 10" },
     ],
   },
@@ -487,10 +647,36 @@ export const SECTIONS: Record<SectionId, Section> = {
       { id: "multiProblemas", name: "Problemas de multiplicar", sub: "Con palabras" },
       { id: "division", name: "División", sub: "Repartir" },
       { id: "problemas", name: "Problemas", sub: "Suma, resta y más" },
+      { id: "redondear", name: "Redondear", sub: "A la decena" },
       { id: "por10", name: "Por 10 y por 100", sub: "Agrega ceros", band: "10 y 11 años · 5.º y 6.º" },
       { id: "multiGrande", name: "Multiplicar grande", sub: "Dos cifras" },
+      { id: "romanos", name: "Números romanos", sub: "I, V, X, L" },
       { id: "fracciones", name: "Fracciones", sub: "Partes" },
       { id: "area", name: "Área y perímetro", sub: "Rectángulos" },
+    ],
+  },
+  letras: {
+    name: "Letras", title: "Bosque de las letras", N: 5, gen: LET,
+    topics: [
+      { id: "letra", name: "Las letras", sub: "M, P, S, L...", band: "4 años" },
+      { id: "parejas", name: "Mayúscula y minúscula", sub: "A y a" },
+      { id: "palabra", name: "Encuentra el dibujo", sub: "Escucha la palabra" },
+      { id: "inicialC", name: "¿Con qué letra?", sub: "Primera letra", band: "5 y 6 años" },
+      { id: "unir", name: "Une las sílabas", sub: "ca + sa" },
+      { id: "sigue", name: "¿Qué letra sigue?", sub: "El abecedario" },
+    ],
+  },
+  mercado: {
+    name: "Mercado", title: "Mercado de Numi", N: 8, gen: MER,
+    topics: [
+      { id: "caro", name: "¿Cuál cuesta más?", sub: "Precios", band: "6 y 7 años · 1.º y 2.º" },
+      { id: "monedas", name: "Monedas", sub: "1, 2, 5 y 10 pesos" },
+      { id: "dias", name: "Los días", sub: "De la semana" },
+      { id: "medir", name: "Medir", sub: "Con la regla" },
+      { id: "alcanza", name: "¿Me alcanza?", sub: "Dinero y precios", band: "8 a 11 años · 3.º a 6.º" },
+      { id: "billetes", name: "Billetes y monedas", sub: "Hasta 100 pesos" },
+      { id: "cambio", name: "El cambio", sub: "Lo que te regresan" },
+      { id: "meses", name: "Los meses", sub: "Del año" },
     ],
   },
   tab: {

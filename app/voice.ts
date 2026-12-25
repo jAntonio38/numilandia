@@ -106,10 +106,13 @@ async function speakRecorded(parts: string[], my: number): Promise<boolean> {
   if (!c || my !== seq) return !!c && my !== seq;
   const plans: Step[][] = [];
   for (const p of parts) {
+    // "@mia/hola": frase grabada de un guía (Mía o Leo), entera.
+    if (p.startsWith("@")) { if (c[p]) plans.push([{ key: p, pause: 0.3 }]); continue; }
     const pl = plan(p, (k) => k in c);
     if (!pl) return false;
     plans.push(pl);
   }
+  if (!plans.length) return true;
   const steps = plans.flatMap((pl, i) => pl.map((s, j) => (j === pl.length - 1 && i < plans.length - 1 ? { ...s, pause: Math.max(s.pause, 0.38) } : s)));
   let bufs: AudioBuffer[];
   try {
@@ -144,14 +147,15 @@ const NO_VOICE = "Este teléfono no tiene voz en español activada. Actívala en
 /** Lee en voz alta las partes dadas, una tras otra. Corta lo que estuviera sonando. */
 export async function speak(parts: Array<string | null | undefined>) {
   const list = parts.filter((p): p is string => !!p);
-  const text = list.join(" ");
-  if (!text) return;
+  // Las frases de los guías solo existen grabadas: la voz del teléfono no las lee.
+  const text = list.filter((p) => !p.startsWith("@")).join(" ");
+  if (!list.length) return;
   const my = ++seq;
   stopRecorded();
   if (native) void TextToSpeech.stop().catch(() => undefined);
   else try { if (SS?.speaking || SS?.pending) SS.cancel(); } catch { /* nada */ }
   if (await speakRecorded(list, my)) return;
-  if (my !== seq) return;
+  if (my !== seq || !text) return;
 
   if (native) {
     try {

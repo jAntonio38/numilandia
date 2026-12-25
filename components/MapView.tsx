@@ -3,8 +3,7 @@ import { Fragment, useRef } from "react";
 import { SECTIONS, type Section, type SectionId, type Topic } from "../helpers/questions";
 import { useSwipeTabs } from "../helpers/useSwipeTabs";
 
-/** Orden de las pestañas de arriba (y de deslizar a los lados). */
-const ORDER: SectionId[] = ["pre", "pri", "tab"];
+
 
 interface Props {
   secId: SectionId;
@@ -15,6 +14,11 @@ interface Props {
   onChange: () => void;
   /** Cambiar a otro apartado (pestañas de arriba o deslizando). */
   onSection: (s: SectionId) => void;
+  /** Apartados de su grupo (Preescolar o Primaria): las pestañas de arriba. */
+  group: SectionId[];
+  /** Récord del reto relámpago en este apartado. */
+  best: number;
+  onRush: () => void;
 }
 
 /**
@@ -42,7 +46,8 @@ function layout(T: Topic[]) {
 const PALM_LEAVES =
   "M24 -70 Q2 -82 -12 -62 Q6 -72 24 -70 Q44 -88 60 -70 Q42 -76 24 -70 Q30 -96 14 -100 Q24 -86 24 -70 Q48 -58 52 -40 Q36 -60 24 -70Z";
 
-export function MapView({ secId, sec, stars, unlocked, onOpen, onChange, onSection }: Props) {
+export function MapView({ secId, sec, stars, unlocked, onOpen, onChange, onSection, group, best, onRush }: Props) {
+  const ORDER = group;
   const zone = useRef<HTMLDivElement>(null);
   const idx = ORDER.indexOf(secId);
   const swipe = useSwipeTabs(zone, idx, ORDER.length, (i) => onSection(ORDER[i]));
@@ -60,7 +65,7 @@ export function MapView({ secId, sec, stars, unlocked, onOpen, onChange, onSecti
 
   return (
     <section>
-      <div className="stabs" role="tablist" aria-label="Apartados">
+      <div className="stabs" role="tablist" aria-label="Apartados" style={{ ["--n" as string]: ORDER.length }}>
         <span className="stabs-ind" aria-hidden="true" style={{ transform: `translateX(${idx * 100}%)` }} />
         {ORDER.map((id) => (
           <button key={id} type="button" role="tab" aria-selected={id === secId} onClick={() => id !== secId && onSection(id)}>
@@ -73,6 +78,9 @@ export function MapView({ secId, sec, stars, unlocked, onOpen, onChange, onSecti
         <h2>{sec.title}</h2>
         <button type="button" onClick={onChange}>← Inicio</button>
       </div>
+      <button type="button" className="rush-btn" onClick={onRush}>
+        <span aria-hidden="true">⚡</span><b>Reto relámpago</b><small>{best ? `Récord: ${best}` : "¿Cuántas puedes?"}</small>
+      </button>
       <svg className="map" viewBox={`0 0 800 ${H}`} role="img" aria-label={`Mapa: ${sec.title}`}>
         <rect width="800" height={H} fill="url(#gsea)" />
         <rect width="800" height="120" fill="url(#gsky)" />

@@ -10,10 +10,12 @@ export function allUtterances(times = 4000): Set<string> {
         out.add(q.say);
         out.add(q.tipSay ?? q.tip);
         out.add("Casi. " + (q.tipSay ?? q.tip));
-        if (sid === "pre") for (const w of PRAISE) out.add(w + (q.after ? ` ${q.afterSay ?? q.after}.` : ""));
+        if (sid === "pre" || sid === "letras") for (const w of PRAISE) out.add(w + (q.after ? ` ${q.afterSay ?? q.after}.` : ""));
       }
     }
   }
+  // Bienvenida y perfiles
+  for (const t of ["¿Eres niño o niña?", "¿Cuántos años tienes?"]) out.add(t);
   // Repaso de las tablas (components/Learn.tsx)
   for (let n = 1; n <= 10; n++) {
     out.add(`La tabla del ${n}.`);

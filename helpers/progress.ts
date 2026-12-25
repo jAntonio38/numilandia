@@ -1,5 +1,6 @@
-// Progreso del niño: estrellas y aciertos por isla. Se guarda solo en el teléfono.
+// Progreso de cada niño (perfil): estrellas, aciertos, estampas y récords. Se guarda solo en el teléfono.
 import type { SectionId } from "./questions";
+import { progressKey } from "./profiles";
 
 export interface Stat { ok: number; tot: number }
 export interface Progress {
@@ -8,23 +9,35 @@ export interface Progress {
   /** "Abrir todas las islas" (opción para familias). */
   open: boolean;
   sec: SectionId | null;
+  /** Estampas del álbum: id de cada isla terminada con 3 estrellas. */
+  stickers: string[];
+  /** Récord del reto relámpago en cada apartado. */
+  best: Record<string, number>;
+  /** Último nivel de Numi ya celebrado. */
+  numiSeen: number;
 }
 
-// Misma clave que la versión web, por si algún día se comparte el código.
-const KEY = "numilandia-v1";
+const SECS = ["pre", "pri", "tab", "letras", "mercado"];
+const empty = (): Progress => ({ stars: {}, stats: {}, open: false, sec: null, stickers: [], best: {}, numiSeen: 0 });
 
-export function loadProgress(): Progress {
+export function loadProgress(id: string | null): Progress {
+  if (!id) return empty();
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) || "{}");
-    return { stars: v.stars || {}, stats: v.stats || {}, open: !!v.open, sec: v.sec === "pre" || v.sec === "pri" || v.sec === "tab" ? v.sec : null };
+    const v = JSON.parse(localStorage.getItem(progressKey(id)) || "{}");
+    return {
+      stars: v.stars || {}, stats: v.stats || {}, open: !!v.open, sec: SECS.includes(v.sec) ? v.sec : null,
+      // Antes no había álbum: las islas que ya tenían 3 estrellas ganan su estampa.
+      stickers: Array.isArray(v.stickers) ? v.stickers : Object.keys(v.stars || {}).filter((k) => v.stars[k] >= 3), best: v.best || {}, numiSeen: Number(v.numiSeen) || 0,
+    };
   } catch {
-    return { stars: {}, stats: {}, open: false, sec: null };
+    return empty();
   }
 }
 
-export function saveProgress(p: Progress) {
+export function saveProgress(id: string | null, p: Progress) {
+  if (!id) return;
   try {
-    localStorage.setItem(KEY, JSON.stringify(p));
+    localStorage.setItem(progressKey(id), JSON.stringify(p));
   } catch {
     /* sin espacio o sin almacenamiento: el juego sigue funcionando */
   }

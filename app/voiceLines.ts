@@ -78,6 +78,29 @@ export const LINES: Line[] = [
   "Una mesa tiene cuatro patas. ¿Cuántas patas tienen…", "mesas?",
   "Numi compra…", "paletas de…", "pesos. ¿Cuánto paga?",
 
+  // Gran actualización: bienvenida, letras, mercado e islas nuevas
+  "¿Eres niño o niña?", "¿Cuántos años tienes?",
+  "Toca la letra…", "Busca la letra…", "Es la letra…",
+  "eme.", "ene.", "de.", "ce.", "efe.", "erre.", "ge.", "ele.", "ese.",
+  ...VOWELS.map((v) => `Es la vocal ${v}.`),
+  "¿Cuál es la misma letra, pero minúscula?", "Busca la misma letra, pero pequeña.",
+  "¿Con qué letra empieza?", "Toca el dibujo de:…", "¿Qué palabra es?", "Dilas juntas:…",
+  "¿Qué letra sigue?", "Di el abecedario en voz alta desde el principio.",
+  "¿Qué número va antes del…", "Cuenta hacia atrás desde el…",
+  "¿Cuál cuesta más?", "¿Cuál cuesta menos?", "Compara los dos precios:…",
+  "¿Cuánto dinero hay?", "Suma las monedas: primero las más grandes.", "Primero suma los billetes y luego las monedas.",
+  "Tienes…", "pesos. El juguete cuesta…", "pesos. ¿Te alcanza?", "Te alcanza si tienes igual o más dinero de lo que cuesta.",
+  "Pagas con…", "pesos algo que cuesta…", "¿Cuánto te dan de cambio?", "El cambio es lo que sobra:…",
+  "¿Cuánto mide el lápiz?", "Mira en qué número de la regla termina la punta. El lápiz empieza en el cero.",
+  "¿Qué día va después del…", "¿Qué día va antes del…",
+  "Di los días en orden: lunes, martes, miércoles, jueves, viernes, sábado y domingo.",
+  "lunes.", "martes.", "miércoles.", "jueves.", "viernes.", "sábado.", "domingo.",
+  "¿Qué mes va después de…", "Di los meses en orden, desde enero hasta diciembre.",
+  "enero.", "febrero.", "marzo.", "abril.", "mayo.", "junio.", "julio.", "agosto.", "septiembre.", "octubre.", "noviembre.", "diciembre.",
+  "Redondea…", "a la decena más cercana.", "está entre…", "Mira las unidades: si son cinco o más, sube. Si son menos, baja.",
+  "¿Qué número romano es este?",
+  "I vale uno, V vale cinco, X vale diez y L vale cincuenta. Si una letra menor va antes de una mayor, se resta.",
+
   // Números
   ...N.map((n) => `${n}.`), ...TENS.map((t) => `${t}.`), "cien.",
   // Del 31 al 99 enteros: suenan más naturales que "cuarenta y" + "siete".

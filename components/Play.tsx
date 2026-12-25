@@ -1,4 +1,5 @@
-import { Numi } from "../helpers/drawings";
+import { Guide } from "../helpers/guides";
+import type { GuideId } from "../helpers/profiles";
 import type { Question } from "../helpers/questions";
 
 export interface Run {
@@ -20,6 +21,7 @@ interface Props {
   pre: boolean;
   bubble: string;
   jump: number;
+  guide: GuideId;
   speaking: boolean;
   note: string;
   onAnswer: (v: string) => void;
@@ -29,7 +31,7 @@ interface Props {
   onRepeat: () => void;
 }
 
-/** Una pregunta: dibujo, operación, botones de respuesta y Numi que habla. */
+/** Una pregunta: dibujo, operación, botones de respuesta y la guía (Mía o Leo) que habla. */
 export function Play(p: Props) {
   const { run: r, run: { q } } = p;
   // Con la pista, el dibujo de ayuda sustituye al normal (por ejemplo, el rectángulo con cuadritos).
@@ -73,7 +75,7 @@ export function Play(p: Props) {
         })}
       </div>
       <div className="say">
-        <Numi key={p.jump} className={p.jump ? "jump" : ""} />
+        <span key={p.jump} className={`say-guide ${p.jump ? "jump" : ""}`}><Guide who={p.guide} mood={p.speaking ? "talk" : r.good ? "cheer" : "idle"} /></span>
         <p aria-live="polite">{p.bubble}</p>
         {q.hid && !r.hint && <button type="button" className="hint" onClick={p.onHint}>Pista</button>}
       </div>

@@ -1631,5 +1631,489 @@
     "say": "paletas de…"
    }
   ]
+ },
+ {
+  "text": "",
+  "lines": []
+ },
+ {
+  "text": "¡Hola! Soy Mía. ¡Voy a acompañarte en todas las islas!\n¡Qué bueno verte otra vez!\n¿A qué isla vamos hoy?\n¡Vamos! Yo te acompaño.\n¡Esta isla te va a encantar!\n¡A jugar!\n¡Casi! Inténtalo otra vez.\n¡Tú puedes!\n¡Increíble!\n¡Lo hiciste muy bien!\n¡Eres genial!\n¡Tres estrellas! ¡Estoy muy orgullosa de ti!\n¡Muy bien! Sigue practicando y ganarás más estrellas.\n¡Mira! Una estampa nueva para tu álbum.\n¡Reto relámpago! Responde todas las que puedas antes de que se acabe el tiempo.\n¡Se acabó el tiempo!\n¡Nuevo récord!\n¡Numi creció gracias a tus estrellas!\nEste es tu álbum. ¡Junta todas las estampas!\nPrimero mírala con calma, y luego a practicar.",
+  "lines": [
+   {
+    "key": "@mia/hola",
+    "say": "¡Hola! Soy Mía. ¡Voy a acompañarte en todas las islas!"
+   },
+   {
+    "key": "@mia/otravez",
+    "say": "¡Qué bueno verte otra vez!"
+   },
+   {
+    "key": "@mia/elige",
+    "say": "¿A qué isla vamos hoy?"
+   },
+   {
+    "key": "@mia/vamos1",
+    "say": "¡Vamos! Yo te acompaño."
+   },
+   {
+    "key": "@mia/vamos2",
+    "say": "¡Esta isla te va a encantar!"
+   },
+   {
+    "key": "@mia/vamos3",
+    "say": "¡A jugar!"
+   },
+   {
+    "key": "@mia/casi1",
+    "say": "¡Casi! Inténtalo otra vez."
+   },
+   {
+    "key": "@mia/casi2",
+    "say": "¡Tú puedes!"
+   },
+   {
+    "key": "@mia/bien1",
+    "say": "¡Increíble!"
+   },
+   {
+    "key": "@mia/bien2",
+    "say": "¡Lo hiciste muy bien!"
+   },
+   {
+    "key": "@mia/bien3",
+    "say": "¡Eres genial!"
+   },
+   {
+    "key": "@mia/fin3",
+    "say": "¡Tres estrellas! ¡Estoy muy orgullosa de ti!"
+   },
+   {
+    "key": "@mia/fin",
+    "say": "¡Muy bien! Sigue practicando y ganarás más estrellas."
+   },
+   {
+    "key": "@mia/estampa",
+    "say": "¡Mira! Una estampa nueva para tu álbum."
+   },
+   {
+    "key": "@mia/reto",
+    "say": "¡Reto relámpago! Responde todas las que puedas antes de que se acabe el tiempo."
+   },
+   {
+    "key": "@mia/tiempo",
+    "say": "¡Se acabó el tiempo!"
+   },
+   {
+    "key": "@mia/record",
+    "say": "¡Nuevo récord!"
+   },
+   {
+    "key": "@mia/numi",
+    "say": "¡Numi creció gracias a tus estrellas!"
+   },
+   {
+    "key": "@mia/album",
+    "say": "Este es tu álbum. ¡Junta todas las estampas!"
+   },
+   {
+    "key": "@mia/tabla",
+    "say": "Primero mírala con calma, y luego a practicar."
+   }
+  ]
+ },
+ {
+  "text": "¡Hola! Soy Leo. ¡Voy a acompañarte en todas las islas!\n¡Qué bueno verte otra vez!\n¿A qué isla vamos hoy?\n¡Vamos! Yo te acompaño.\n¡Esta isla te va a encantar!\n¡A jugar!\n¡Casi! Inténtalo otra vez.\n¡Tú puedes!\n¡Increíble!\n¡Lo hiciste muy bien!\n¡Eres genial!\n¡Tres estrellas! ¡Estoy muy orgulloso de ti!\n¡Muy bien! Sigue practicando y ganarás más estrellas.\n¡Mira! Una estampa nueva para tu álbum.\n¡Reto relámpago! Responde todas las que puedas antes de que se acabe el tiempo.\n¡Se acabó el tiempo!\n¡Nuevo récord!\n¡Numi creció gracias a tus estrellas!\nEste es tu álbum. ¡Junta todas las estampas!\nPrimero mírala con calma, y luego a practicar.",
+  "lines": [
+   {
+    "key": "@leo/hola",
+    "say": "¡Hola! Soy Leo. ¡Voy a acompañarte en todas las islas!"
+   },
+   {
+    "key": "@leo/otravez",
+    "say": "¡Qué bueno verte otra vez!"
+   },
+   {
+    "key": "@leo/elige",
+    "say": "¿A qué isla vamos hoy?"
+   },
+   {
+    "key": "@leo/vamos1",
+    "say": "¡Vamos! Yo te acompaño."
+   },
+   {
+    "key": "@leo/vamos2",
+    "say": "¡Esta isla te va a encantar!"
+   },
+   {
+    "key": "@leo/vamos3",
+    "say": "¡A jugar!"
+   },
+   {
+    "key": "@leo/casi1",
+    "say": "¡Casi! Inténtalo otra vez."
+   },
+   {
+    "key": "@leo/casi2",
+    "say": "¡Tú puedes!"
+   },
+   {
+    "key": "@leo/bien1",
+    "say": "¡Increíble!"
+   },
+   {
+    "key": "@leo/bien2",
+    "say": "¡Lo hiciste muy bien!"
+   },
+   {
+    "key": "@leo/bien3",
+    "say": "¡Eres genial!"
+   },
+   {
+    "key": "@leo/fin3",
+    "say": "¡Tres estrellas! ¡Estoy muy orgulloso de ti!"
+   },
+   {
+    "key": "@leo/fin",
+    "say": "¡Muy bien! Sigue practicando y ganarás más estrellas."
+   },
+   {
+    "key": "@leo/estampa",
+    "say": "¡Mira! Una estampa nueva para tu álbum."
+   },
+   {
+    "key": "@leo/reto",
+    "say": "¡Reto relámpago! Responde todas las que puedas antes de que se acabe el tiempo."
+   },
+   {
+    "key": "@leo/tiempo",
+    "say": "¡Se acabó el tiempo!"
+   },
+   {
+    "key": "@leo/record",
+    "say": "¡Nuevo récord!"
+   },
+   {
+    "key": "@leo/numi",
+    "say": "¡Numi creció gracias a tus estrellas!"
+   },
+   {
+    "key": "@leo/album",
+    "say": "Este es tu álbum. ¡Junta todas las estampas!"
+   },
+   {
+    "key": "@leo/tabla",
+    "say": "Primero mírala con calma, y luego a practicar."
+   }
+  ]
+ },
+ {
+  "text": "¿Eres niño o niña?\n¿Cuántos años tienes?\nToca la letra…\nBusca la letra…\nEs la letra…\nEs la vocal A.\nEs la vocal E.\nEs la vocal I.\nEs la vocal O.\nEs la vocal U.\n¿Cuál es la misma letra, pero minúscula?\nBusca la misma letra, pero pequeña.\n¿Con qué letra empieza?\nToca el dibujo de:…\n¿Qué palabra es?\nDilas juntas:…\n¿Qué letra sigue?\nDi el abecedario en voz alta desde el principio.\n¿Qué número va antes del…\nCuenta hacia atrás desde el…\n¿Cuál cuesta más?\n¿Cuál cuesta menos?\nCompara los dos precios:…\n¿Cuánto dinero hay?\nSuma las monedas: primero las más grandes.\nPrimero suma los billetes y luego las monedas.\npesos. El juguete cuesta…\npesos. ¿Te alcanza?\nTe alcanza si tienes igual o más dinero de lo que cuesta.\nPagas con…\npesos algo que cuesta…\n¿Cuánto te dan de cambio?\nEl cambio es lo que sobra:…\n¿Cuánto mide el lápiz?\nMira en qué número de la regla termina la punta. El lápiz empieza en el cero.\n¿Qué día va después del…\n¿Qué día va antes del…\nDi los días en orden: lunes, martes, miércoles, jueves, viernes, sábado y domingo.\n¿Qué mes va después de…\nDi los meses en orden, desde enero hasta diciembre.\na la decena más cercana.\nestá entre…\nMira las unidades: si son cinco o más, sube. Si son menos, baja.\n¿Qué número romano es este?\nI vale uno, V vale cinco, X vale diez y L vale cincuenta. Si una letra menor va antes de una mayor, se resta.",
+  "lines": [
+   {
+    "key": "eres nino o nina",
+    "say": "¿Eres niño o niña?"
+   },
+   {
+    "key": "cuantos anos tienes",
+    "say": "¿Cuántos años tienes?"
+   },
+   {
+    "key": "toca la letra",
+    "say": "Toca la letra…"
+   },
+   {
+    "key": "busca la letra",
+    "say": "Busca la letra…"
+   },
+   {
+    "key": "es la letra",
+    "say": "Es la letra…"
+   },
+   {
+    "key": "es la vocal a",
+    "say": "Es la vocal A."
+   },
+   {
+    "key": "es la vocal e",
+    "say": "Es la vocal E."
+   },
+   {
+    "key": "es la vocal i",
+    "say": "Es la vocal I."
+   },
+   {
+    "key": "es la vocal o",
+    "say": "Es la vocal O."
+   },
+   {
+    "key": "es la vocal u",
+    "say": "Es la vocal U."
+   },
+   {
+    "key": "cual es la misma letra pero minuscula",
+    "say": "¿Cuál es la misma letra, pero minúscula?"
+   },
+   {
+    "key": "busca la misma letra pero pequena",
+    "say": "Busca la misma letra, pero pequeña."
+   },
+   {
+    "key": "con que letra empieza",
+    "say": "¿Con qué letra empieza?"
+   },
+   {
+    "key": "toca el dibujo de",
+    "say": "Toca el dibujo de:…"
+   },
+   {
+    "key": "que palabra es",
+    "say": "¿Qué palabra es?"
+   },
+   {
+    "key": "dilas juntas",
+    "say": "Dilas juntas:…"
+   },
+   {
+    "key": "que letra sigue",
+    "say": "¿Qué letra sigue?"
+   },
+   {
+    "key": "di el abecedario en voz alta desde el principio",
+    "say": "Di el abecedario en voz alta desde el principio."
+   },
+   {
+    "key": "que numero va antes del",
+    "say": "¿Qué número va antes del…"
+   },
+   {
+    "key": "cuenta hacia atras desde el",
+    "say": "Cuenta hacia atrás desde el…"
+   },
+   {
+    "key": "cual cuesta mas",
+    "say": "¿Cuál cuesta más?"
+   },
+   {
+    "key": "cual cuesta menos",
+    "say": "¿Cuál cuesta menos?"
+   },
+   {
+    "key": "compara los dos precios",
+    "say": "Compara los dos precios:…"
+   },
+   {
+    "key": "cuanto dinero hay",
+    "say": "¿Cuánto dinero hay?"
+   },
+   {
+    "key": "suma las monedas primero las mas grandes",
+    "say": "Suma las monedas: primero las más grandes."
+   },
+   {
+    "key": "primero suma los billetes y luego las monedas",
+    "say": "Primero suma los billetes y luego las monedas."
+   },
+   {
+    "key": "pesos el juguete cuesta",
+    "say": "pesos. El juguete cuesta…"
+   },
+   {
+    "key": "pesos te alcanza",
+    "say": "pesos. ¿Te alcanza?"
+   },
+   {
+    "key": "te alcanza si tienes igual o mas dinero de lo que cuesta",
+    "say": "Te alcanza si tienes igual o más dinero de lo que cuesta."
+   },
+   {
+    "key": "pagas con",
+    "say": "Pagas con…"
+   },
+   {
+    "key": "pesos algo que cuesta",
+    "say": "pesos algo que cuesta…"
+   },
+   {
+    "key": "cuanto te dan de cambio",
+    "say": "¿Cuánto te dan de cambio?"
+   },
+   {
+    "key": "el cambio es lo que sobra",
+    "say": "El cambio es lo que sobra:…"
+   },
+   {
+    "key": "cuanto mide el lapiz",
+    "say": "¿Cuánto mide el lápiz?"
+   },
+   {
+    "key": "mira en que numero de la regla termina la punta el lapiz empieza en el cero",
+    "say": "Mira en qué número de la regla termina la punta. El lápiz empieza en el cero."
+   },
+   {
+    "key": "que dia va despues del",
+    "say": "¿Qué día va después del…"
+   },
+   {
+    "key": "que dia va antes del",
+    "say": "¿Qué día va antes del…"
+   },
+   {
+    "key": "di los dias en orden lunes martes miercoles jueves viernes sabado y domingo",
+    "say": "Di los días en orden: lunes, martes, miércoles, jueves, viernes, sábado y domingo."
+   },
+   {
+    "key": "que mes va despues de",
+    "say": "¿Qué mes va después de…"
+   },
+   {
+    "key": "di los meses en orden desde enero hasta diciembre",
+    "say": "Di los meses en orden, desde enero hasta diciembre."
+   },
+   {
+    "key": "a la decena mas cercana",
+    "say": "a la decena más cercana."
+   },
+   {
+    "key": "esta entre",
+    "say": "está entre…"
+   },
+   {
+    "key": "mira las unidades si son cinco o mas sube si son menos baja",
+    "say": "Mira las unidades: si son cinco o más, sube. Si son menos, baja."
+   },
+   {
+    "key": "que numero romano es este",
+    "say": "¿Qué número romano es este?"
+   },
+   {
+    "key": "i vale uno v vale cinco x vale diez y l vale cincuenta si una letra menor va antes de una mayor se resta",
+    "say": "I vale uno, V vale cinco, X vale diez y L vale cincuenta. Si una letra menor va antes de una mayor, se resta."
+   }
+  ]
+ },
+ {
+  "text": "eme.\nene.\nde.\nce.\nefe.\nerre.\nge.\nele.\nese.\nTienes…\nlunes.\nmartes.\nmiércoles.\njueves.\nviernes.\nsábado.\ndomingo.\nenero.\nfebrero.\nmarzo.\nabril.\nmayo.\njunio.\njulio.\nagosto.\nseptiembre.\noctubre.\nnoviembre.\ndiciembre.\nRedondea…",
+  "lines": [
+   {
+    "key": "eme",
+    "say": "eme."
+   },
+   {
+    "key": "ene",
+    "say": "ene."
+   },
+   {
+    "key": "de",
+    "say": "de."
+   },
+   {
+    "key": "ce",
+    "say": "ce."
+   },
+   {
+    "key": "efe",
+    "say": "efe."
+   },
+   {
+    "key": "erre",
+    "say": "erre."
+   },
+   {
+    "key": "ge",
+    "say": "ge."
+   },
+   {
+    "key": "ele",
+    "say": "ele."
+   },
+   {
+    "key": "ese",
+    "say": "ese."
+   },
+   {
+    "key": "tienes",
+    "say": "Tienes…"
+   },
+   {
+    "key": "lunes",
+    "say": "lunes."
+   },
+   {
+    "key": "martes",
+    "say": "martes."
+   },
+   {
+    "key": "miercoles",
+    "say": "miércoles."
+   },
+   {
+    "key": "jueves",
+    "say": "jueves."
+   },
+   {
+    "key": "viernes",
+    "say": "viernes."
+   },
+   {
+    "key": "sabado",
+    "say": "sábado."
+   },
+   {
+    "key": "domingo",
+    "say": "domingo."
+   },
+   {
+    "key": "enero",
+    "say": "enero."
+   },
+   {
+    "key": "febrero",
+    "say": "febrero."
+   },
+   {
+    "key": "marzo",
+    "say": "marzo."
+   },
+   {
+    "key": "abril",
+    "say": "abril."
+   },
+   {
+    "key": "mayo",
+    "say": "mayo."
+   },
+   {
+    "key": "junio",
+    "say": "junio."
+   },
+   {
+    "key": "julio",
+    "say": "julio."
+   },
+   {
+    "key": "agosto",
+    "say": "agosto."
+   },
+   {
+    "key": "septiembre",
+    "say": "septiembre."
+   },
+   {
+    "key": "octubre",
+    "say": "octubre."
+   },
+   {
+    "key": "noviembre",
+    "say": "noviembre."
+   },
+   {
+    "key": "diciembre",
+    "say": "diciembre."
+   },
+   {
+    "key": "redondea",
+    "say": "Redondea…"
+   }
+  ]
  }
 ]

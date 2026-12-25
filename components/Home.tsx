@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
-import type { SectionId } from "../helpers/questions";
+import { SECTIONS, type SectionId } from "../helpers/questions";
+import { Guide } from "../helpers/guides";
+import { GUIDE_NAME, type GuideId, type Profile } from "../helpers/profiles";
+import { numiLevel } from "../helpers/rewards";
+import { NumiGrow } from "./NumiGrow";
 
 /** Burbujas que suben desde el fondo del mar (posición x, tamaño, retraso en segundos). */
 const BUBBLES: [number, number, number][] = [[60, 5, 0], [118, 3.5, 1.6], [250, 4.5, 0.8], [318, 3, 2.4], [372, 5, 3.1], [196, 3, 4]];
@@ -28,12 +32,22 @@ function Sea({ children }: { children: ReactNode }) {
 }
 
 /** Pantalla de inicio: elegir Preescolar o Primaria. Los dibujos se mueven para llamar la atención. */
-export function Home({ onPick }: { onPick: (s: SectionId) => void }) {
-  return (
-    <section>
-      <h2 className="lead">¿Quién va a jugar hoy?</h2>
-      <div className="secs">
-        <button type="button" className="sec pre" onClick={() => onPick("pre")}>
+interface Props {
+  profile: Profile;
+  guide: GuideId;
+  stars: number;
+  stickers: number;
+  onPick: (s: SectionId) => void;
+  onAlbum: () => void;
+}
+
+/** Pantalla de inicio: saludo de la guía, Numi que crece, el álbum y los apartados (primero los de su edad). */
+export function Home({ profile, guide, stars, stickers, onPick, onAlbum }: Props) {
+  const lv = numiLevel(stars);
+  const small = profile.age <= 5;
+  const cards: Record<string, ReactNode> = {
+    pre: (
+      <button type="button" className="sec pre" onClick={() => onPick("pre")}>
           <svg viewBox="0 0 400 190" aria-hidden="true">
             <Sea>
               <circle className="a-sun" cx="330" cy="34" r="20" fill="var(--gold)" />
@@ -56,7 +70,9 @@ export function Home({ onPick }: { onPick: (s: SectionId) => void }) {
             <span className="age">3 a 5 años</span>
           </div>
         </button>
-        <button type="button" className="sec pri" onClick={() => onPick("pri")}>
+    ),
+    pri: (
+      <button type="button" className="sec pri" onClick={() => onPick("pri")}>
           <svg viewBox="0 0 400 190" aria-hidden="true">
             <Sea>
               <g fontFamily="'Baloo 2',sans-serif" fontWeight={800} fill="#fff" stroke="rgba(0,40,70,.5)" strokeWidth={5} paintOrder="stroke">
@@ -74,7 +90,9 @@ export function Home({ onPick }: { onPick: (s: SectionId) => void }) {
             <span className="age">6 a 11 años</span>
           </div>
         </button>
-        <button type="button" className="sec tab" onClick={() => onPick("tab")}>
+    ),
+    tab: (
+      <button type="button" className="sec tab" onClick={() => onPick("tab")}>
           <svg viewBox="0 0 400 190" aria-hidden="true">
             <Sea>
               <g className="a-float a-float2">
@@ -98,6 +116,79 @@ export function Home({ onPick }: { onPick: (s: SectionId) => void }) {
             <span className="age">7 a 11 años</span>
           </div>
         </button>
+    ),
+    letras: (
+      <button type="button" className="sec letras" onClick={() => onPick("letras")}>
+        <svg viewBox="0 0 400 190" aria-hidden="true">
+          <Sea>
+            <g fontFamily="'Baloo 2',sans-serif" fontWeight={800} stroke="rgba(0,40,70,.5)" strokeWidth={5} paintOrder="stroke">
+              <text className="a-float" x="30" y="110" fontSize="58" fill="#ff7aa8">A</text>
+              <text className="a-float a-float2" x="300" y="100" fontSize="52" fill="#ffc21a">m</text>
+              <text className="a-pop" x="292" y="170" fontSize="34" fill="#fff">ma</text>
+              <text className="a-float a-float3" x="46" y="172" fontSize="38" fill="#2fa865">S</text>
+            </g>
+            <g className="a-numi"><use href="#numi" x="140" y="40" width="120" height="120" /></g>
+          </Sea>
+        </svg>
+        <div>
+          <h3>Bosque de las letras</h3>
+          <p>Letras, sus sonidos, mayúsculas y minúsculas, y primeras palabras.</p>
+          <span className="age">4 a 6 años</span>
+        </div>
+      </button>
+    ),
+    mercado: (
+      <button type="button" className="sec mercado" onClick={() => onPick("mercado")}>
+        <svg viewBox="0 0 400 190" aria-hidden="true">
+          <Sea>
+            <g className="a-float"><circle cx="64" cy="92" r="26" fill="#ffc21a" stroke="#e59a00" strokeWidth="5" /><text x="64" y="102" textAnchor="middle" fontSize="28" fontWeight={800} fill="#8a5a00" fontFamily="'Baloo 2',sans-serif">$5</text></g>
+            <g className="a-float a-float2"><circle cx="330" cy="86" r="22" fill="#cfd8dc" stroke="#90a4ae" strokeWidth="5" /><text x="330" y="95" textAnchor="middle" fontSize="24" fontWeight={800} fill="#455a64" fontFamily="'Baloo 2',sans-serif">$1</text></g>
+            <g className="a-pop"><rect x="290" y="132" width="70" height="40" rx="8" fill="#2fa865" stroke="#1f7f4a" strokeWidth="4" /><text x="325" y="160" textAnchor="middle" fontSize="22" fontWeight={800} fill="#fff" fontFamily="'Baloo 2',sans-serif">$20</text></g>
+            <g className="a-numi a-numi2"><use href="#numi" x="140" y="40" width="120" height="120" /></g>
+          </Sea>
+        </svg>
+        <div>
+          <h3>Mercado de Numi</h3>
+          <p>Monedas y billetes, ¿me alcanza?, el cambio, medir y el calendario.</p>
+          <span className="age">6 a 11 años</span>
+        </div>
+      </button>
+    ),
+  };
+  // Primero los apartados de su edad.
+  const mine: SectionId[] = small ? ["pre", "letras", "pri", "tab", "mercado"] : ["pri", "tab", "mercado", "pre", "letras"];
+  const order = mine.filter((id) => id in SECTIONS);
+  const forMe = new Set<string>(small ? ["pre", "letras"] : ["pri", "tab", "mercado"]);
+  return (
+    <section>
+      <div className="hi">
+        <Guide who={guide} mood="talk" className="hi-guide" />
+        <div className="hi-text">
+          <h2>¡Hola, {profile.name}!</h2>
+          <p>{GUIDE_NAME[guide]} te acompaña hoy. ¿A qué isla vamos?</p>
+        </div>
+      </div>
+      <div className="perks">
+        <div className="perk numi-card">
+          <NumiGrow stars={stars} className="perk-numi" />
+          <div>
+            <b>{lv.name}</b>
+            <div className="lvbar"><i style={{ width: `${Math.round(lv.pct * 100)}%` }} /></div>
+            <small>{lv.next ? `${lv.next - stars} estrellas para que crezca` : "¡Llegó al nivel más alto!"}</small>
+          </div>
+        </div>
+        <button type="button" className="perk album-btn" onClick={onAlbum}>
+          <span className="perk-e" aria-hidden="true">📒</span>
+          <div><b>Mi álbum</b><small>{stickers} {stickers === 1 ? "estampa" : "estampas"}</small></div>
+        </button>
+      </div>
+      <div className="secs">
+        {order.map((id) => (
+          <div key={id} className="sec-wrap">
+            {forMe.has(id) && <span className="for-me">Para ti</span>}
+            {cards[id]}
+          </div>
+        ))}
       </div>
     </section>
   );
