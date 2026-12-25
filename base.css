@@ -104,6 +104,10 @@ svg.map { display: block; width: 100%; height: auto; border-radius: 24px; }
 .upd { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; background: var(--card); border-radius: 20px;
   border: 3px solid var(--gold); padding: 12px 16px; margin-bottom: 16px; }
 .upd > div:first-child { flex: 1 1 260px; }
+.upd { --ub-accent: var(--coral); --ub-quiet: var(--line); }
+.upd .ub-text { color: var(--mute); font-size: 15px; }
+.upd .ub-go, .upd .ub-later { font-family: "Baloo 2", sans-serif; font-size: 18px; }
+.upd-in { margin: 8px 0 4px; padding: 14px 16px; border: 2px solid var(--line); }
 .upd b { font: 800 19px "Baloo 2", sans-serif; }
 .upd p { margin: 2px 0 0; color: var(--mute); font-size: 15px; }
 .upd-btns { display: flex; gap: 8px; flex-wrap: wrap; }

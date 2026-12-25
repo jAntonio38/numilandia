@@ -13,7 +13,8 @@ import { loadProgress, saveProgress, type Progress } from "../helpers/progress";
 import { PRAISE, pick, SECTIONS, type SectionId } from "../helpers/questions";
 import { setBackHandler } from "./nativeShell";
 import { sLocked, sNo, sOk, sTap, sWin } from "./sound";
-import { autoCheckForUpdate, downloadUpdate, snooze, snoozed } from "./updates";
+import { autoCheckForUpdate, snooze, snoozed } from "./updates";
+import { pendingUpdate, useUpdateStep } from "./inAppUpdate";
 import { hush, isSpeaking, onVoice, speak } from "./voice";
 
 type View = "home" | "map" | "learn" | "play" | "end";
@@ -40,9 +41,15 @@ export default function App() {
   useEffect(() => { window.scrollTo(0, 0); }, [view]);
   // Versión nueva: el aviso sale solo en la pantalla de inicio, nunca a mitad de una partida.
   useEffect(() => {
-    const off = autoCheckForUpdate((v) => { setUpdate(v); setLater(snoozed(v)); });
+    let off = () => undefined as void;
+    // Si quedó una versión descargada sin instalar, se ofrece «Instalar»; si no, se busca una nueva.
+    void pendingUpdate().then((ready) => {
+      if (ready) { setUpdate(ready); setLater(false); return; }
+      off = autoCheckForUpdate((v) => { setUpdate(v); setLater(snoozed(v)); });
+    });
     return () => { off(); };
   }, []);
+  const upStep = useUpdateStep();
 
   const secId = prog.sec;
   const sec = secId ? SECTIONS[secId] : null;
@@ -173,10 +180,9 @@ export default function App() {
         </div>
       </header>
       <main>
-        {view === "home" && update && !later && (
+        {view === "home" && update && (!later || upStep.step !== "idle") && (
           <UpdateBanner
             latest={update}
-            onDownload={() => void downloadUpdate()}
             onLater={() => { snooze(update); setLater(true); }}
           />
         )}

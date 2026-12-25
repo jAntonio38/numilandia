@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { Stat } from "../helpers/progress";
 import { SECTIONS } from "../helpers/questions";
-import { checkForUpdate, downloadUpdate } from "../app/updates";
+import { checkForUpdate } from "../app/updates";
+import { useUpdateStep } from "../app/inAppUpdate";
+import { UpdateBox } from "./UpdateBox";
 import { APP_VERSION, CHANGELOG } from "../app/version";
 
 type Check = { s: "idle" } | { s: "busy" } | { s: "new"; latest: number } | { s: "ok" } | { s: "error" };
@@ -19,6 +21,7 @@ export function Parents({ stats, open, onOpenAll, onReset, onNewVersion }: Props
   const [armed, setArmed] = useState(false);
   const [check, setCheck] = useState<Check>({ s: "idle" });
   const [all, setAll] = useState(false);
+  const step = useUpdateStep();
   const search = () => {
     setCheck({ s: "busy" });
     void checkForUpdate().then((r) => {
@@ -68,17 +71,17 @@ export function Parents({ stats, open, onOpenAll, onReset, onNewVersion }: Props
       <h4>Versión de la app</h4>
       <div className="ver">
         <span>Versión {APP_VERSION || "de prueba"}</span>
-        {check.s === "new" ? (
-          <button type="button" className="upd-go" onClick={() => void downloadUpdate()}>Descargar la versión {check.latest}</button>
-        ) : (
+        {check.s !== "new" && step.step === "idle" && (
           <button type="button" className="ver-btn" disabled={check.s === "busy"} onClick={search}>
             {check.s === "busy" ? "Buscando…" : "Buscar actualizaciones"}
           </button>
         )}
       </div>
+      {(check.s === "new" || step.step !== "idle") && (
+        <div className="upd upd-in"><UpdateBox latest={check.s === "new" ? check.latest : null} keeps="las estrellas y el progreso" /></div>
+      )}
       {check.s === "ok" && <p className="note">Ya tienes la versión más reciente.</p>}
       {check.s === "error" && <p className="note">No se pudo buscar. Revisa la conexión a internet y vuelve a intentarlo.</p>}
-      {check.s === "new" && <p className="note">Al terminar la descarga, ábrela e instálala encima: el progreso se queda.</p>}
       <h4>Novedades</h4>
       {news.map((r) => (
         <div className="rel" key={r.version}>
