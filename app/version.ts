@@ -13,6 +13,14 @@ export interface Release {
 /** Novedades de cada versión, lo más nuevo arriba. El número es el de la compilación en GitHub. */
 export const CHANGELOG: Release[] = [
   {
+    version: "10",
+    date: "25 dic 2026",
+    notes: [
+      "Corregido: al empezar algunas islas se oía la voz robótica del teléfono. Ahora las voces grabadas se preparan desde el principio, se cargan de una en una y, si alguna tarda, se reintenta sin cambiar a la voz robótica.",
+      "En «Para familias» → Ayuda se ve si alguna voz no cargó en este teléfono (para avisarnos).",
+    ],
+  },
+  {
     version: "9",
     date: "25 dic 2026",
     notes: [

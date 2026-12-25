@@ -22,7 +22,7 @@ import { setBackHandler } from "./nativeShell";
 import { sLocked, sNo, sOk, sTap, sWin } from "./sound";
 import { autoCheckForUpdate, snooze, snoozed } from "./updates";
 import { pendingUpdate, useUpdateStep } from "./inAppUpdate";
-import { hush, isSpeaking, onVoice, speak } from "./voice";
+import { hush, isSpeaking, onVoice, preloadGuide, speak } from "./voice";
 
 type View = "welcome" | "who" | "home" | "map" | "learn" | "play" | "end" | "album" | "rush";
 export interface EndInfo { stars: number; title: string; text: string; t: number; sticker?: string; level?: string }
@@ -56,6 +56,8 @@ export default function App() {
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => { saveProfiles(profiles); }, [profiles]);
+  // Las frases del guía se preparan desde el principio, para que suenen sin esperar.
+  useEffect(() => { preloadGuide(guide); }, [guide]);
   useEffect(() => { saveProgress(pid, prog); }, [pid, prog]);
   useEffect(() => { const off = onVoice(setVoice); return () => { off(); }; }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [view]);

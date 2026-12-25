@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { APP_VERSION, CHANGELOG } from "../app/version";
 import { checkForUpdate } from "../app/updates";
 import { useUpdateStep } from "../app/inAppUpdate";
+import { voiceFailures } from "../app/voice";
 import { Numi } from "../helpers/drawings";
 import { Guide } from "../helpers/guides";
 import { guideOf, type Profile } from "../helpers/profiles";
@@ -164,7 +165,16 @@ export function Family(p: Props) {
 
               <button type="button" className="frow" aria-expanded={row === "ayuda"} onClick={() => toggle("ayuda")}>💡 <span>Ayuda</span><i>⌄</i></button>
               {row === "ayuda" && (
-                <div className="fpanel"><ul className="help">{HELP.map((h) => <li key={h}>{h}</li>)}</ul></div>
+                <div className="fpanel">
+                  <ul className="help">{HELP.map((h) => <li key={h}>{h}</li>)}</ul>
+                  <h4>Voz</h4>
+                  {voiceFailures().length === 0 ? <p className="note">Todas las voces grabadas cargaron bien en este teléfono.</p> : (
+                    <>
+                      <p className="note">Algunos trozos de voz no cargaron (los últimos {voiceFailures().length}). Si lo ves, mándale una captura a quien te pasó la app:</p>
+                      <ul className="help vfail">{voiceFailures().map((f) => <li key={f}>{f}</li>)}</ul>
+                    </>
+                  )}
+                </div>
               )}
             </div>
           </>

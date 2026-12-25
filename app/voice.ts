@@ -72,15 +72,52 @@ function loadClips() {
   clipsLoad ??= fetch("voz/clips.json")
     .then((r) => (r.ok ? r.json() : null))
     .then((j: Record<string, string> | null) => (clips = j))
-    .catch(() => null);
+    .catch(() => null)
+    .then((j) => { if (!j) clipsLoad = null; return j; }); // si falló, se vuelve a intentar la próxima vez
   return clipsLoad;
+}
+
+/* Trozos que no cargaron (para «Para familias»): así se sabe si el teléfono tuvo problemas. */
+const FAILS = "numilandia-voz-fallos";
+function logFail(file: string, why: unknown) {
+  try {
+    const l: string[] = JSON.parse(localStorage.getItem(FAILS) || "[]");
+    l.unshift(`${new Date().toLocaleString("es")} · ${file} · ${why instanceof Error ? why.message : String(why)}`.slice(0, 160));
+    localStorage.setItem(FAILS, JSON.stringify(l.slice(0, 20)));
+  } catch { /* nada */ }
+}
+export function voiceFailures(): string[] {
+  try { return JSON.parse(localStorage.getItem(FAILS) || "[]"); } catch { return []; }
+}
+
+const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
+async function fetchAudio(file: string): Promise<ArrayBuffer> {
+  let last: unknown;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(`voz/${file}`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.arrayBuffer();
+    } catch (e) { last = e; await wait(120 * (i + 1)); }
+  }
+  throw last;
+}
+// Los trozos se decodifican de uno en uno: algunos teléfonos fallan si se piden muchos a la vez.
+let decodeQ: Promise<unknown> = Promise.resolve();
+function decode(data: ArrayBuffer): Promise<AudioBuffer> {
+  const job = decodeQ.then(() => audioCtx().decodeAudioData(data.slice(0)).catch(async () => {
+    await wait(150);
+    return audioCtx().decodeAudioData(data.slice(0)); // un segundo intento
+  }));
+  decodeQ = job.catch(() => undefined);
+  return job;
 }
 const buffers = new Map<string, Promise<AudioBuffer>>();
 function buffer(file: string): Promise<AudioBuffer> {
   let b = buffers.get(file);
   if (!b) {
-    b = fetch(`voz/${file}`).then((r) => r.arrayBuffer()).then((a) => audioCtx().decodeAudioData(a));
-    b.catch(() => buffers.delete(file));
+    b = fetchAudio(file).then(decode);
+    b.catch((e) => { buffers.delete(file); logFail(file, e); });
     buffers.set(file, b);
   }
   return b;
@@ -99,6 +136,13 @@ export function preloadVoice() {
     for (const k of ["muy bien", "genial", "casi", "eso es", "bravo", "lo lograste"]) if (c[k]) void buffer(c[k]).catch(() => undefined);
   });
 }
+/** Prepara todas las frases del guía (Mía o Leo) para que suenen al momento. */
+export function preloadGuide(who: string) {
+  void loadClips().then((c) => {
+    if (!c) return;
+    for (const [k, f] of Object.entries(c)) if (k.startsWith(`@${who}/`)) void buffer(f).catch(() => undefined);
+  });
+}
 
 /** Intenta decirlo con la voz grabada. Devuelve false si falta algo (y entonces se usa la del teléfono). */
 async function speakRecorded(parts: string[], my: number): Promise<boolean> {
@@ -114,24 +158,22 @@ async function speakRecorded(parts: string[], my: number): Promise<boolean> {
   }
   if (!plans.length) return true;
   const steps = plans.flatMap((pl, i) => pl.map((s, j) => (j === pl.length - 1 && i < plans.length - 1 ? { ...s, pause: Math.max(s.pause, 0.38) } : s)));
-  let bufs: AudioBuffer[];
-  try {
-    bufs = await Promise.all(steps.map((s) => buffer(c[s.key])));
-  } catch {
-    return false;
-  }
+  // Si un trozo no carga, se dicen los demás con la voz grabada (no se cambia toda la frase a la del teléfono).
+  const got = await Promise.allSettled(steps.map((s) => buffer(c[s.key])));
+  const ok = got.map((g, i) => (g.status === "fulfilled" ? { b: g.value, pause: steps[i].pause } : null)).filter((x): x is { b: AudioBuffer; pause: number } => !!x);
+  if (!ok.length) return my !== seq;
   if (my !== seq) return true;
   const ctx = audioCtx();
   if (ctx.state !== "running") await ctx.resume().catch(() => undefined);
   stopRecorded();
   let t = ctx.currentTime + 0.05;
-  bufs.forEach((b, i) => {
+  ok.forEach(({ b, pause }) => {
     const src = ctx.createBufferSource();
     src.buffer = b;
     src.connect(ctx.destination);
     src.start(t);
     sources.push(src);
-    t += b.duration + steps[i].pause;
+    t += b.duration + pause;
   });
   speaking = true;
   note = "";
