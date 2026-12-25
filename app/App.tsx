@@ -7,6 +7,7 @@ import { Learn } from "../components/Learn";
 import { Home } from "../components/Home";
 import { MapView } from "../components/MapView";
 import { NumiGrow } from "../components/NumiGrow";
+import { NumiScreen } from "../components/NumiScreen";
 import { UpdateBanner } from "../components/UpdateBanner";
 import { Play, type Run } from "../components/Play";
 import { Rush } from "../components/Rush";
@@ -24,7 +25,7 @@ import { autoCheckForUpdate, snooze, snoozed } from "./updates";
 import { pendingUpdate, useUpdateStep } from "./inAppUpdate";
 import { hush, isSpeaking, onVoice, preloadGuide, speak } from "./voice";
 
-type View = "welcome" | "who" | "home" | "map" | "learn" | "play" | "end" | "album" | "rush";
+type View = "welcome" | "who" | "home" | "map" | "learn" | "play" | "end" | "album" | "rush" | "numi";
 export interface EndInfo { stars: number; title: string; text: string; t: number; sticker?: string; level?: string }
 
 /** Apartados de Preescolar y de Primaria (las pestañas del mapa enseñan los del grupo). */
@@ -114,7 +115,7 @@ export default function App() {
       if (famRef.current) { setFamily(false); return true; }
       const v = viewRef.current;
       if (v === "play" || v === "end" || v === "learn" || v === "rush") { goMap(); return true; }
-      if (v === "map" || v === "album") { goHome(); return true; }
+      if (v === "map" || v === "album" || v === "numi") { goHome(); return true; }
       if ((v === "welcome" || v === "who") && profilesRef.current.list.length) { setView("home"); return true; }
       return false;
     });
@@ -279,9 +280,11 @@ export default function App() {
             stickers={prog.stickers.length}
             onPick={pickSection}
             onAlbum={() => { sTap(); setView("album"); void speak([`@${guide}/album`]); }}
+            onNumi={() => { sTap(); stopAll(); setView("numi"); }}
           />
         )}
         {view === "album" && <Album have={prog.stickers} onBack={goHome} />}
+        {view === "numi" && <NumiScreen stars={total} onBack={goHome} />}
         {view === "map" && sec && secId && (
           <MapView
             secId={secId} sec={sec} stars={prog.stars} unlocked={unlocked} onOpen={openIsland} onChange={goHome}

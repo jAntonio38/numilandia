@@ -454,3 +454,36 @@ header.slim h1 { font-size: 26px; }
 .brand h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 460px) { header h1 { font-size: clamp(20px, 5.6vw, 28px); } .me { font-size: 15px; padding-right: 10px; } .me span { max-width: 5.5em; } .tot { font-size: 19px; padding: 4px 10px 4px 6px; } .tot svg { width: 24px; height: 24px; } }
 .about > * { flex-shrink: 0; }
+
+/* Mi Numi: pantalla grande de la mascota que crece */
+.numis-hero { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--card); border-radius: 28px; padding: 18px 16px 20px; box-shadow: 0 10px 0 rgba(0,0,0,.15); text-align: center; margin-bottom: 12px; }
+.numis-glow { position: absolute; top: 10px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,194,26,.45), rgba(255,194,26,0) 70%); animation: numis-glow 3s ease-in-out infinite; pointer-events: none; }
+@keyframes numis-glow { 0%, 100% { transform: scale(.92); opacity: .8; } 50% { transform: scale(1.06); opacity: 1; } }
+.numis-big { position: relative; width: clamp(150px, 46vw, 210px) !important; height: clamp(150px, 46vw, 210px) !important; animation: numi-bounce 2.4s ease-in-out infinite; transform-origin: center bottom; }
+.numis-hero h3 { position: relative; margin: 6px 0 0; font-size: clamp(28px, 7vw, 38px); line-height: 1.05; }
+.numis-stars { margin: 0; font: 800 20px "Baloo 2", sans-serif; color: #e59a00; }
+.numis-bar { width: min(100%, 360px); height: 16px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 8px 0 2px; }
+.numis-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffc21a, #ff8a3d); animation: numis-fill 1s cubic-bezier(.2, .8, .3, 1) both; transform-origin: left; }
+@keyframes numis-fill { from { transform: scaleX(0); } }
+.numis-next { margin: 4px 0 0; font-weight: 700; color: var(--mute); }
+.numis-next b { color: var(--ink); }
+.numis-levels { display: grid; gap: 10px; }
+.nlv { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 20px; padding: 10px 14px; box-shadow: 0 5px 0 rgba(0,0,0,.12); }
+.nlv-numi { flex: none; width: 66px; height: 66px; display: grid; place-items: center; }
+.nlv-numi .ngrow { width: 58px !important; height: 58px !important; }
+.nlv:not(.got):not(.next) .nlv-numi { filter: grayscale(1) brightness(.6); opacity: .45; }
+.nlv.next .nlv-numi { filter: grayscale(.7); opacity: .8; }
+.nlv-text { flex: 1; display: flex; flex-direction: column; line-height: 1.2; }
+.nlv-text b { font: 800 19px "Baloo 2", sans-serif; }
+.nlv-text small { font: 700 14px Nunito, sans-serif; color: var(--mute); }
+.nlv-text .nlv-at { color: #e59a00; }
+.nlv-mark { flex: none; font: 800 15px "Baloo 2", sans-serif; padding: 2px 12px; border-radius: 999px; background: var(--line); color: var(--mute); }
+.nlv.got .nlv-mark { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.nlv.now { box-shadow: 0 0 0 4px var(--gold), 0 5px 0 rgba(0,0,0,.12); }
+.nlv.now .nlv-mark { background: var(--gold); color: #3a2a00; }
+.nlv.next { border: 3px dashed var(--gold); }
+.nlv.next .nlv-mark { background: #fff6d6; color: #8a5a00; }
+.numi-card { cursor: pointer; }
+.numi-card:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) { .numis-glow, .numis-big, .numis-bar i { animation: none !important; } }
+.nlv-q { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--line); color: var(--mute); font: 800 30px "Baloo 2", sans-serif; }

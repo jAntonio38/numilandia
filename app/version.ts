@@ -18,6 +18,7 @@ export const CHANGELOG: Release[] = [
     notes: [
       "Corregido: al empezar algunas islas se oía la voz robótica del teléfono. Ahora las voces grabadas se preparan desde el principio, se cargan de una en una y, si alguna tarda, se reintenta sin cambiar a la voz robótica.",
       "En «Para familias» → Ayuda se ve si alguna voz no cargó en este teléfono (para avisarnos).",
+      "Nueva pantalla «Mi Numi»: toca la tarjeta de Numi en el inicio para verlo en grande, cuánto falta para que crezca y todo lo que gana en cada nivel.",
     ],
   },
   {

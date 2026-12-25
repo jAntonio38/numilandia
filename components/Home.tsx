@@ -39,10 +39,11 @@ interface Props {
   stickers: number;
   onPick: (s: SectionId) => void;
   onAlbum: () => void;
+  onNumi: () => void;
 }
 
 /** Pantalla de inicio: saludo de la guía, Numi que crece, el álbum y los apartados (primero los de su edad). */
-export function Home({ profile, guide, stars, stickers, onPick, onAlbum }: Props) {
+export function Home({ profile, guide, stars, stickers, onPick, onAlbum, onNumi }: Props) {
   const lv = numiLevel(stars);
   const small = profile.age <= 5;
   const cards: Record<string, ReactNode> = {
@@ -169,14 +170,14 @@ export function Home({ profile, guide, stars, stickers, onPick, onAlbum }: Props
         </div>
       </div>
       <div className="perks">
-        <div className="perk numi-card">
+        <button type="button" className="perk numi-card" onClick={onNumi} aria-label={`Mi Numi: ${lv.name}. Ver cómo crece`}>
           <NumiGrow stars={stars} className="perk-numi" />
           <div>
             <b>{lv.name}</b>
             <div className="lvbar"><i style={{ width: `${Math.round(lv.pct * 100)}%` }} /></div>
             <small>{lv.next ? `${lv.next - stars} estrellas para que crezca` : "¡Llegó al nivel más alto!"}</small>
           </div>
-        </div>
+        </button>
         <button type="button" className="perk album-btn" onClick={onAlbum}>
           <span className="perk-e" aria-hidden="true">📒</span>
           <div><b>Mi álbum</b><small>{stickers} {stickers === 1 ? "estampa" : "estampas"}</small></div>
