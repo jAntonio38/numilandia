@@ -187,6 +187,12 @@ async function speakRecorded(parts: string[], my: number): Promise<boolean> {
 const NO_VOICE = "Este teléfono no tiene voz en español activada. Actívala en Ajustes > Idioma > Salida de texto a voz.";
 
 /** Lee en voz alta las partes dadas, una tras otra. Corta lo que estuviera sonando. */
+/** ¿Están grabadas todas estas frases? (para usar la voz del guía cuando la tiene). */
+export async function hasClips(keys: string[]): Promise<boolean> {
+  const c = clips ?? (await loadClips());
+  return !!c && keys.every((k) => k in c);
+}
+
 export async function speak(parts: Array<string | null | undefined>) {
   const list = parts.filter((p): p is string => !!p);
   // Las frases de los guías solo existen grabadas: la voz del teléfono no las lee.

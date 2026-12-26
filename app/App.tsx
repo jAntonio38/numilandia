@@ -302,7 +302,7 @@ export default function App() {
           />
         )}
         {view === "learn" && sec && secId === "tab" && (
-          <Learn n={Number(sec.topics[learnT].id.slice(1))} onPractice={() => start(learnT)} onBack={goMap} />
+          <Learn n={Number(sec.topics[learnT].id.slice(1))} guide={guide} onPractice={() => start(learnT)} onBack={goMap} />
         )}
         {view === "play" && sec && run && (
           <Play

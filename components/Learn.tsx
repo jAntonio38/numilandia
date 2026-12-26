@@ -1,20 +1,24 @@
 import { useEffect, useState } from "react";
-import { isSpeaking, onVoice, speak, hush } from "../app/voice";
+import { hasClips, isSpeaking, onVoice, speak, hush } from "../app/voice";
 
 interface Props {
   n: number;
+  /** El guía del niño (mia o leo): si tiene la tabla grabada, la lee él. */
+  guide: string;
   onPractice: () => void;
   onBack: () => void;
 }
 
 /** Repaso de una tabla antes de practicarla: la tabla completa, para verla y escucharla. */
-export function Learn({ n, onPractice, onBack }: Props) {
+export function Learn({ n, guide, onPractice, onBack }: Props) {
   const rows = Array.from({ length: 10 }, (_, i) => i + 1);
   const [speaking, setSpeaking] = useState(false);
   useEffect(() => onVoice((v) => setSpeaking(v.speaking)), []);
-  const listen = () => {
+  const listen = async () => {
     if (isSpeaking()) { hush(); return; }
-    void speak([`La tabla del ${n}.`, ...rows.map((b) => `${n} × ${b} = ${n * b}.`)]);
+    const own = [`@${guide}/t${n}`, ...rows.map((b) => `@${guide}/${n}x${b}`)];
+    if (await hasClips(own)) void speak(own);
+    else void speak([`La tabla del ${n}.`, ...rows.map((b) => `${n} × ${b} = ${n * b}.`)]);
   };
   return (
     <section className="learn">
@@ -37,7 +41,7 @@ export function Learn({ n, onPractice, onBack }: Props) {
           ))}
         </ol>
         <div className="learn-btns">
-          <button type="button" className="learn-listen" onClick={listen}>{speaking ? "■ Parar" : "🔊 Escuchar la tabla"}</button>
+          <button type="button" className="learn-listen" onClick={() => void listen()}>{speaking ? "■ Parar" : "🔊 Escuchar la tabla"}</button>
           <button type="button" className="learn-go" onClick={() => { hush(); onPractice(); }}>¡A practicar!</button>
         </div>
       </div>

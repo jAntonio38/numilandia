@@ -2115,5 +2115,455 @@
     "say": "Redondea…"
    }
   ]
+ },
+ {
+  "text": "La tabla del uno.\nUno por uno, uno.\nUno por dos, dos.\nUno por tres, tres.\nUno por cuatro, cuatro.\nUno por cinco, cinco.\nUno por seis, seis.\nUno por siete, siete.\nUno por ocho, ocho.\nUno por nueve, nueve.\nUno por diez, diez.\nLa tabla del dos.\nDos por uno, dos.\nDos por dos, cuatro.\nDos por tres, seis.\nDos por cuatro, ocho.\nDos por cinco, diez.\nDos por seis, doce.\nDos por siete, catorce.\nDos por ocho, dieciséis.\nDos por nueve, dieciocho.\nDos por diez, veinte.\nLa tabla del tres.\nTres por uno, tres.\nTres por dos, seis.\nTres por tres, nueve.\nTres por cuatro, doce.\nTres por cinco, quince.\nTres por seis, dieciocho.\nTres por siete, veintiuno.\nTres por ocho, veinticuatro.\nTres por nueve, veintisiete.\nTres por diez, treinta.\nLa tabla del cuatro.\nCuatro por uno, cuatro.\nCuatro por dos, ocho.\nCuatro por tres, doce.\nCuatro por cuatro, dieciséis.\nCuatro por cinco, veinte.\nCuatro por seis, veinticuatro.\nCuatro por siete, veintiocho.\nCuatro por ocho, treinta y dos.\nCuatro por nueve, treinta y seis.\nCuatro por diez, cuarenta.\nLa tabla del cinco.\nCinco por uno, cinco.\nCinco por dos, diez.\nCinco por tres, quince.\nCinco por cuatro, veinte.\nCinco por cinco, veinticinco.\nCinco por seis, treinta.\nCinco por siete, treinta y cinco.\nCinco por ocho, cuarenta.\nCinco por nueve, cuarenta y cinco.\nCinco por diez, cincuenta.",
+  "lines": [
+   {
+    "key": "@mia/t1",
+    "say": "La tabla del uno."
+   },
+   {
+    "key": "@mia/1x1",
+    "say": "Uno por uno, uno."
+   },
+   {
+    "key": "@mia/1x2",
+    "say": "Uno por dos, dos."
+   },
+   {
+    "key": "@mia/1x3",
+    "say": "Uno por tres, tres."
+   },
+   {
+    "key": "@mia/1x4",
+    "say": "Uno por cuatro, cuatro."
+   },
+   {
+    "key": "@mia/1x5",
+    "say": "Uno por cinco, cinco."
+   },
+   {
+    "key": "@mia/1x6",
+    "say": "Uno por seis, seis."
+   },
+   {
+    "key": "@mia/1x7",
+    "say": "Uno por siete, siete."
+   },
+   {
+    "key": "@mia/1x8",
+    "say": "Uno por ocho, ocho."
+   },
+   {
+    "key": "@mia/1x9",
+    "say": "Uno por nueve, nueve."
+   },
+   {
+    "key": "@mia/1x10",
+    "say": "Uno por diez, diez."
+   },
+   {
+    "key": "@mia/t2",
+    "say": "La tabla del dos."
+   },
+   {
+    "key": "@mia/2x1",
+    "say": "Dos por uno, dos."
+   },
+   {
+    "key": "@mia/2x2",
+    "say": "Dos por dos, cuatro."
+   },
+   {
+    "key": "@mia/2x3",
+    "say": "Dos por tres, seis."
+   },
+   {
+    "key": "@mia/2x4",
+    "say": "Dos por cuatro, ocho."
+   },
+   {
+    "key": "@mia/2x5",
+    "say": "Dos por cinco, diez."
+   },
+   {
+    "key": "@mia/2x6",
+    "say": "Dos por seis, doce."
+   },
+   {
+    "key": "@mia/2x7",
+    "say": "Dos por siete, catorce."
+   },
+   {
+    "key": "@mia/2x8",
+    "say": "Dos por ocho, dieciséis."
+   },
+   {
+    "key": "@mia/2x9",
+    "say": "Dos por nueve, dieciocho."
+   },
+   {
+    "key": "@mia/2x10",
+    "say": "Dos por diez, veinte."
+   },
+   {
+    "key": "@mia/t3",
+    "say": "La tabla del tres."
+   },
+   {
+    "key": "@mia/3x1",
+    "say": "Tres por uno, tres."
+   },
+   {
+    "key": "@mia/3x2",
+    "say": "Tres por dos, seis."
+   },
+   {
+    "key": "@mia/3x3",
+    "say": "Tres por tres, nueve."
+   },
+   {
+    "key": "@mia/3x4",
+    "say": "Tres por cuatro, doce."
+   },
+   {
+    "key": "@mia/3x5",
+    "say": "Tres por cinco, quince."
+   },
+   {
+    "key": "@mia/3x6",
+    "say": "Tres por seis, dieciocho."
+   },
+   {
+    "key": "@mia/3x7",
+    "say": "Tres por siete, veintiuno."
+   },
+   {
+    "key": "@mia/3x8",
+    "say": "Tres por ocho, veinticuatro."
+   },
+   {
+    "key": "@mia/3x9",
+    "say": "Tres por nueve, veintisiete."
+   },
+   {
+    "key": "@mia/3x10",
+    "say": "Tres por diez, treinta."
+   },
+   {
+    "key": "@mia/t4",
+    "say": "La tabla del cuatro."
+   },
+   {
+    "key": "@mia/4x1",
+    "say": "Cuatro por uno, cuatro."
+   },
+   {
+    "key": "@mia/4x2",
+    "say": "Cuatro por dos, ocho."
+   },
+   {
+    "key": "@mia/4x3",
+    "say": "Cuatro por tres, doce."
+   },
+   {
+    "key": "@mia/4x4",
+    "say": "Cuatro por cuatro, dieciséis."
+   },
+   {
+    "key": "@mia/4x5",
+    "say": "Cuatro por cinco, veinte."
+   },
+   {
+    "key": "@mia/4x6",
+    "say": "Cuatro por seis, veinticuatro."
+   },
+   {
+    "key": "@mia/4x7",
+    "say": "Cuatro por siete, veintiocho."
+   },
+   {
+    "key": "@mia/4x8",
+    "say": "Cuatro por ocho, treinta y dos."
+   },
+   {
+    "key": "@mia/4x9",
+    "say": "Cuatro por nueve, treinta y seis."
+   },
+   {
+    "key": "@mia/4x10",
+    "say": "Cuatro por diez, cuarenta."
+   },
+   {
+    "key": "@mia/t5",
+    "say": "La tabla del cinco."
+   },
+   {
+    "key": "@mia/5x1",
+    "say": "Cinco por uno, cinco."
+   },
+   {
+    "key": "@mia/5x2",
+    "say": "Cinco por dos, diez."
+   },
+   {
+    "key": "@mia/5x3",
+    "say": "Cinco por tres, quince."
+   },
+   {
+    "key": "@mia/5x4",
+    "say": "Cinco por cuatro, veinte."
+   },
+   {
+    "key": "@mia/5x5",
+    "say": "Cinco por cinco, veinticinco."
+   },
+   {
+    "key": "@mia/5x6",
+    "say": "Cinco por seis, treinta."
+   },
+   {
+    "key": "@mia/5x7",
+    "say": "Cinco por siete, treinta y cinco."
+   },
+   {
+    "key": "@mia/5x8",
+    "say": "Cinco por ocho, cuarenta."
+   },
+   {
+    "key": "@mia/5x9",
+    "say": "Cinco por nueve, cuarenta y cinco."
+   },
+   {
+    "key": "@mia/5x10",
+    "say": "Cinco por diez, cincuenta."
+   }
+  ]
+ },
+ {
+  "text": "La tabla del seis.\nSeis por uno, seis.\nSeis por dos, doce.\nSeis por tres, dieciocho.\nSeis por cuatro, veinticuatro.\nSeis por cinco, treinta.\nSeis por seis, treinta y seis.\nSeis por siete, cuarenta y dos.\nSeis por ocho, cuarenta y ocho.\nSeis por nueve, cincuenta y cuatro.\nSeis por diez, sesenta.\nLa tabla del siete.\nSiete por uno, siete.\nSiete por dos, catorce.\nSiete por tres, veintiuno.\nSiete por cuatro, veintiocho.\nSiete por cinco, treinta y cinco.\nSiete por seis, cuarenta y dos.\nSiete por siete, cuarenta y nueve.\nSiete por ocho, cincuenta y seis.\nSiete por nueve, sesenta y tres.\nSiete por diez, setenta.\nLa tabla del ocho.\nOcho por uno, ocho.\nOcho por dos, dieciséis.\nOcho por tres, veinticuatro.\nOcho por cuatro, treinta y dos.\nOcho por cinco, cuarenta.\nOcho por seis, cuarenta y ocho.\nOcho por siete, cincuenta y seis.\nOcho por ocho, sesenta y cuatro.\nOcho por nueve, setenta y dos.\nOcho por diez, ochenta.\nLa tabla del nueve.\nNueve por uno, nueve.\nNueve por dos, dieciocho.\nNueve por tres, veintisiete.\nNueve por cuatro, treinta y seis.\nNueve por cinco, cuarenta y cinco.\nNueve por seis, cincuenta y cuatro.\nNueve por siete, sesenta y tres.\nNueve por ocho, setenta y dos.\nNueve por nueve, ochenta y uno.\nNueve por diez, noventa.\nLa tabla del diez.\nDiez por uno, diez.\nDiez por dos, veinte.\nDiez por tres, treinta.\nDiez por cuatro, cuarenta.\nDiez por cinco, cincuenta.\nDiez por seis, sesenta.\nDiez por siete, setenta.\nDiez por ocho, ochenta.\nDiez por nueve, noventa.\nDiez por diez, cien.",
+  "lines": [
+   {
+    "key": "@mia/t6",
+    "say": "La tabla del seis."
+   },
+   {
+    "key": "@mia/6x1",
+    "say": "Seis por uno, seis."
+   },
+   {
+    "key": "@mia/6x2",
+    "say": "Seis por dos, doce."
+   },
+   {
+    "key": "@mia/6x3",
+    "say": "Seis por tres, dieciocho."
+   },
+   {
+    "key": "@mia/6x4",
+    "say": "Seis por cuatro, veinticuatro."
+   },
+   {
+    "key": "@mia/6x5",
+    "say": "Seis por cinco, treinta."
+   },
+   {
+    "key": "@mia/6x6",
+    "say": "Seis por seis, treinta y seis."
+   },
+   {
+    "key": "@mia/6x7",
+    "say": "Seis por siete, cuarenta y dos."
+   },
+   {
+    "key": "@mia/6x8",
+    "say": "Seis por ocho, cuarenta y ocho."
+   },
+   {
+    "key": "@mia/6x9",
+    "say": "Seis por nueve, cincuenta y cuatro."
+   },
+   {
+    "key": "@mia/6x10",
+    "say": "Seis por diez, sesenta."
+   },
+   {
+    "key": "@mia/t7",
+    "say": "La tabla del siete."
+   },
+   {
+    "key": "@mia/7x1",
+    "say": "Siete por uno, siete."
+   },
+   {
+    "key": "@mia/7x2",
+    "say": "Siete por dos, catorce."
+   },
+   {
+    "key": "@mia/7x3",
+    "say": "Siete por tres, veintiuno."
+   },
+   {
+    "key": "@mia/7x4",
+    "say": "Siete por cuatro, veintiocho."
+   },
+   {
+    "key": "@mia/7x5",
+    "say": "Siete por cinco, treinta y cinco."
+   },
+   {
+    "key": "@mia/7x6",
+    "say": "Siete por seis, cuarenta y dos."
+   },
+   {
+    "key": "@mia/7x7",
+    "say": "Siete por siete, cuarenta y nueve."
+   },
+   {
+    "key": "@mia/7x8",
+    "say": "Siete por ocho, cincuenta y seis."
+   },
+   {
+    "key": "@mia/7x9",
+    "say": "Siete por nueve, sesenta y tres."
+   },
+   {
+    "key": "@mia/7x10",
+    "say": "Siete por diez, setenta."
+   },
+   {
+    "key": "@mia/t8",
+    "say": "La tabla del ocho."
+   },
+   {
+    "key": "@mia/8x1",
+    "say": "Ocho por uno, ocho."
+   },
+   {
+    "key": "@mia/8x2",
+    "say": "Ocho por dos, dieciséis."
+   },
+   {
+    "key": "@mia/8x3",
+    "say": "Ocho por tres, veinticuatro."
+   },
+   {
+    "key": "@mia/8x4",
+    "say": "Ocho por cuatro, treinta y dos."
+   },
+   {
+    "key": "@mia/8x5",
+    "say": "Ocho por cinco, cuarenta."
+   },
+   {
+    "key": "@mia/8x6",
+    "say": "Ocho por seis, cuarenta y ocho."
+   },
+   {
+    "key": "@mia/8x7",
+    "say": "Ocho por siete, cincuenta y seis."
+   },
+   {
+    "key": "@mia/8x8",
+    "say": "Ocho por ocho, sesenta y cuatro."
+   },
+   {
+    "key": "@mia/8x9",
+    "say": "Ocho por nueve, setenta y dos."
+   },
+   {
+    "key": "@mia/8x10",
+    "say": "Ocho por diez, ochenta."
+   },
+   {
+    "key": "@mia/t9",
+    "say": "La tabla del nueve."
+   },
+   {
+    "key": "@mia/9x1",
+    "say": "Nueve por uno, nueve."
+   },
+   {
+    "key": "@mia/9x2",
+    "say": "Nueve por dos, dieciocho."
+   },
+   {
+    "key": "@mia/9x3",
+    "say": "Nueve por tres, veintisiete."
+   },
+   {
+    "key": "@mia/9x4",
+    "say": "Nueve por cuatro, treinta y seis."
+   },
+   {
+    "key": "@mia/9x5",
+    "say": "Nueve por cinco, cuarenta y cinco."
+   },
+   {
+    "key": "@mia/9x6",
+    "say": "Nueve por seis, cincuenta y cuatro."
+   },
+   {
+    "key": "@mia/9x7",
+    "say": "Nueve por siete, sesenta y tres."
+   },
+   {
+    "key": "@mia/9x8",
+    "say": "Nueve por ocho, setenta y dos."
+   },
+   {
+    "key": "@mia/9x9",
+    "say": "Nueve por nueve, ochenta y uno."
+   },
+   {
+    "key": "@mia/9x10",
+    "say": "Nueve por diez, noventa."
+   },
+   {
+    "key": "@mia/t10",
+    "say": "La tabla del diez."
+   },
+   {
+    "key": "@mia/10x1",
+    "say": "Diez por uno, diez."
+   },
+   {
+    "key": "@mia/10x2",
+    "say": "Diez por dos, veinte."
+   },
+   {
+    "key": "@mia/10x3",
+    "say": "Diez por tres, treinta."
+   },
+   {
+    "key": "@mia/10x4",
+    "say": "Diez por cuatro, cuarenta."
+   },
+   {
+    "key": "@mia/10x5",
+    "say": "Diez por cinco, cincuenta."
+   },
+   {
+    "key": "@mia/10x6",
+    "say": "Diez por seis, sesenta."
+   },
+   {
+    "key": "@mia/10x7",
+    "say": "Diez por siete, setenta."
+   },
+   {
+    "key": "@mia/10x8",
+    "say": "Diez por ocho, ochenta."
+   },
+   {
+    "key": "@mia/10x9",
+    "say": "Diez por nueve, noventa."
+   },
+   {
+    "key": "@mia/10x10",
+    "say": "Diez por diez, cien."
+   }
+  ]
  }
 ]
