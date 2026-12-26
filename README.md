@@ -21,8 +21,8 @@ La primera isla de cada edad está siempre abierta; las demás se abren al ganar
 
 **Perfiles y guías.** Al empezar se elige si es niño o niña (su guía será Leo o Mía), la edad y un
 nombre opcional. Cada niño tiene su progreso (`helpers/profiles.ts`, `helpers/progress.ts`). Los guías
-(`helpers/guides.tsx`) hablan con voces grabadas de ElevenLabs: «Lulu» para Mía y «Osito Teddy» para Leo
-(frases «@mia/…» y «@leo/…» en `static/voz/clips.json`; las preguntas las sigue leyendo Ximena).
+(`helpers/guides.tsx`) hablan con voces grabadas de ElevenLabs: «Lulu» para Mía y «Chuysito» para Leo
+(frases «@mia/…» y «@leo/…» en `static/voz/clips.json`; las preguntas las sigue leyendo Ximena). Las tablas («Escuchar la tabla») las lee el guía con frases enteras (`@mia/7x8`, `@leo/t7`…).
 
 **Premios y modos.** Estampas del álbum y Numi que crece con las estrellas (`helpers/rewards.ts`,
 `components/Album.tsx`, `components/NumiGrow.tsx`), y el reto relámpago (`components/Rush.tsx`).

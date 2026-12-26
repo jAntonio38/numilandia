@@ -13,6 +13,14 @@ export interface Release {
 /** Novedades de cada versión, lo más nuevo arriba. El número es el de la compilación en GitHub. */
 export const CHANGELOG: Release[] = [
   {
+    version: "11",
+    date: "26 dic 2026",
+    notes: [
+      "Leo tiene voz nueva: ahora suena como un niño mexicano, alegre y natural.",
+      "Las tablas las lee tu guía: al tocar «Escuchar la tabla», Mía o Leo la dicen completa con su voz, fila por fila («Siete por ocho, cincuenta y seis»).",
+    ],
+  },
+  {
     version: "10",
     date: "25 dic 2026",
     notes: [
